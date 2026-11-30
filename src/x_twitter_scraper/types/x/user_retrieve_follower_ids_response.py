@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from typing import List
+from typing import List, Optional
 
 from ..._models import BaseModel
 
@@ -21,3 +21,9 @@ class UserRetrieveFollowerIdsResponse(BaseModel):
     """X user IDs, newest relationship first."""
 
     next_cursor: str
+
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """

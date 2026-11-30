@@ -205,3 +205,9 @@ class UserRetrieveListMembershipsResponse(BaseModel):
     lists: List[XList]
 
     next_cursor: str
+
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """

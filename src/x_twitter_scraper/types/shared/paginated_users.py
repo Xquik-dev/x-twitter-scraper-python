@@ -33,3 +33,9 @@ class PaginatedUsers(BaseModel):
 
     filtered_count: Optional[int] = None
     """Whole number from 0."""
+
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """

@@ -348,3 +348,9 @@ class SpaceSearchResponse(BaseModel):
 
     spaces: List[Space]
     """Public Spaces, in the order the posts share them"""
+
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """
