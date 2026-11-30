@@ -167,6 +167,14 @@ from .communities.communities import (
     CommunitiesResourceWithStreamingResponse,
     AsyncCommunitiesResourceWithStreamingResponse,
 )
+from .account_connection_links import (
+    AccountConnectionLinksResource,
+    AsyncAccountConnectionLinksResource,
+    AccountConnectionLinksResourceWithRawResponse,
+    AsyncAccountConnectionLinksResourceWithRawResponse,
+    AccountConnectionLinksResourceWithStreamingResponse,
+    AsyncAccountConnectionLinksResourceWithStreamingResponse,
+)
 from .account_connection_attempts import (
     AccountConnectionAttemptsResource,
     AsyncAccountConnectionAttemptsResource,
@@ -257,6 +265,11 @@ class XResource(SyncAPIResource):
     def account_connection_attempts(self) -> AccountConnectionAttemptsResource:
         """Connected X account management"""
         return AccountConnectionAttemptsResource(self._client)
+
+    @cached_property
+    def account_connection_links(self) -> AccountConnectionLinksResource:
+        """Connected X account management"""
+        return AccountConnectionLinksResource(self._client)
 
     @cached_property
     def bookmarks(self) -> BookmarksResource:
@@ -501,6 +514,7 @@ class XResource(SyncAPIResource):
         *,
         cursor: str | Omit = omit,
         seen_tweet_ids: str | Omit = omit,
+        page_size: int | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -516,6 +530,9 @@ class XResource(SyncAPIResource):
               pagination_token or continuation_token.
 
           seen_tweet_ids: Comma-separated tweet IDs to exclude from results. Empty entries are ignored.
+
+          page_size: Items per page, 1 to 100, default 20. Source, filters or credits can
+              return fewer. Follow next_cursor for more pages.
 
           extra_headers: Send extra headers
 
@@ -536,6 +553,7 @@ class XResource(SyncAPIResource):
                     {
                         "cursor": cursor,
                         "seen_tweet_ids": seen_tweet_ids,
+                        "page_size": page_size,
                     },
                     x_get_home_timeline_params.XGetHomeTimelineParams,
                 ),
@@ -1030,6 +1048,11 @@ class AsyncXResource(AsyncAPIResource):
         return AsyncAccountConnectionAttemptsResource(self._client)
 
     @cached_property
+    def account_connection_links(self) -> AsyncAccountConnectionLinksResource:
+        """Connected X account management"""
+        return AsyncAccountConnectionLinksResource(self._client)
+
+    @cached_property
     def bookmarks(self) -> AsyncBookmarksResource:
         """Look up, search, and analyze individual tweets"""
         return AsyncBookmarksResource(self._client)
@@ -1272,6 +1295,7 @@ class AsyncXResource(AsyncAPIResource):
         *,
         cursor: str | Omit = omit,
         seen_tweet_ids: str | Omit = omit,
+        page_size: int | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
@@ -1287,6 +1311,9 @@ class AsyncXResource(AsyncAPIResource):
               pagination_token or continuation_token.
 
           seen_tweet_ids: Comma-separated tweet IDs to exclude from results. Empty entries are ignored.
+
+          page_size: Items per page, 1 to 100, default 20. Source, filters or credits can
+              return fewer. Follow next_cursor for more pages.
 
           extra_headers: Send extra headers
 
@@ -1307,6 +1334,7 @@ class AsyncXResource(AsyncAPIResource):
                     {
                         "cursor": cursor,
                         "seen_tweet_ids": seen_tweet_ids,
+                        "page_size": page_size,
                     },
                     x_get_home_timeline_params.XGetHomeTimelineParams,
                 ),
@@ -1835,6 +1863,11 @@ class XResourceWithRawResponse:
         return AccountConnectionAttemptsResourceWithRawResponse(self._x.account_connection_attempts)
 
     @cached_property
+    def account_connection_links(self) -> AccountConnectionLinksResourceWithRawResponse:
+        """Connected X account management"""
+        return AccountConnectionLinksResourceWithRawResponse(self._x.account_connection_links)
+
+    @cached_property
     def bookmarks(self) -> BookmarksResourceWithRawResponse:
         """Look up, search, and analyze individual tweets"""
         return BookmarksResourceWithRawResponse(self._x.bookmarks)
@@ -1959,6 +1992,11 @@ class AsyncXResourceWithRawResponse:
     def account_connection_attempts(self) -> AsyncAccountConnectionAttemptsResourceWithRawResponse:
         """Connected X account management"""
         return AsyncAccountConnectionAttemptsResourceWithRawResponse(self._x.account_connection_attempts)
+
+    @cached_property
+    def account_connection_links(self) -> AsyncAccountConnectionLinksResourceWithRawResponse:
+        """Connected X account management"""
+        return AsyncAccountConnectionLinksResourceWithRawResponse(self._x.account_connection_links)
 
     @cached_property
     def bookmarks(self) -> AsyncBookmarksResourceWithRawResponse:
@@ -2087,6 +2125,11 @@ class XResourceWithStreamingResponse:
         return AccountConnectionAttemptsResourceWithStreamingResponse(self._x.account_connection_attempts)
 
     @cached_property
+    def account_connection_links(self) -> AccountConnectionLinksResourceWithStreamingResponse:
+        """Connected X account management"""
+        return AccountConnectionLinksResourceWithStreamingResponse(self._x.account_connection_links)
+
+    @cached_property
     def bookmarks(self) -> BookmarksResourceWithStreamingResponse:
         """Look up, search, and analyze individual tweets"""
         return BookmarksResourceWithStreamingResponse(self._x.bookmarks)
@@ -2211,6 +2254,11 @@ class AsyncXResourceWithStreamingResponse:
     def account_connection_attempts(self) -> AsyncAccountConnectionAttemptsResourceWithStreamingResponse:
         """Connected X account management"""
         return AsyncAccountConnectionAttemptsResourceWithStreamingResponse(self._x.account_connection_attempts)
+
+    @cached_property
+    def account_connection_links(self) -> AsyncAccountConnectionLinksResourceWithStreamingResponse:
+        """Connected X account management"""
+        return AsyncAccountConnectionLinksResourceWithStreamingResponse(self._x.account_connection_links)
 
     @cached_property
     def bookmarks(self) -> AsyncBookmarksResourceWithStreamingResponse:

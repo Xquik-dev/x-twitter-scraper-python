@@ -2,6 +2,45 @@
 
 ## Unreleased
 
+- `UserProfile` adds `work_experience`, listing public work history entries shown on an X profile with role details, dates, `company_image`, and `company_user`.
+- The docs of the extraction results call say a page holds up to 10,000 results, as the API serves. They said 1,000.
+
+## 0.22.0 (2026-11-24)
+
+This release raises the default request timeout to 80 seconds and adds the fields the API added since 0.21.0. A football game's `rankings` is required, so code that builds a game by hand must set it.
+
+- Requests now time out after 80 seconds by default, up from 60, since some API reads take longer than a minute to answer. Connections still time out after 5 seconds, and a `timeout` you pass works as before.
+- A post adds `community_unavailable` when X shows no Community for it. Its `reason` is X's reason, as X writes it. Embedded posts carry it too.
+- `client.x.sports.list_games` adds `rankings` to each game, the teams X ranks in its college football poll with their `rank`. It is empty when X ranks neither team, & for the NFL.
+
+## 0.21.0 (2026-11-17)
+
+This release lists your X connect links with the API key that made each one, and adds the analysis sources, the follower audit, the bookmark, block & mute writes, the monitor upsert and the fields the API added since 0.20.0. `AccountReauthResponse` is now the same union `client.x.accounts.create` returns, so check `status` before you read `x_username`. Several `Literal` types gain values, such as write records' `action`, `context_availability.media`, the replies stop reasons and the extraction tool types, so a `match` that lists every value needs a case for each. Code that builds response objects by hand must set the new required fields. `ExtractionJob` and the accepted `extractions.run` response gain `url`. A community `creator` always carries `verified`. The analysis answers gain `unprocessed_ids`. Media download items gain `poster_url` and `qualities`, and user insights samples gain `read`. `client.x.tweets.search` and the 3 user tweet reads can return a filtered page, which subclasses `PaginatedTweets`, so code typed for a plain page keeps working. When an answer fits no union variant exactly, it now parses into the first variant whose required fields it carries, so such an answer can read as a different class than in 0.20.0. A community's `creator` is now `CreatorUserProfile` or `CreatorUnionMember1`, so code that builds a community by hand with a plain `UserProfile` creator must switch. Each entry below names its change.
+
+- A follow removal whose `reason` is `unavailable` adds `unavailable_reason`. `not_found` means the account no longer exists, and `suspended` means X suspended it.
+- `client.x.users.retrieve_batch` adds `not_found_ids` & `suspended_ids`, and `client.x.users.retrieve_batch_tweets` adds those & `protected_ids`. They split `unavailable_ids` by X's answer.
+- `client.x.account_connection_links.list` pages through your connect links, newest first, as `AccountConnectionLinkListResponse`. Pass `next_cursor` back as `cursor` while `has_more` is true. Each link's `api_key_id` shows which key made it, so you can find and revoke the links a leaked key made.
+- `XAccountConnectionLink` & `AccountConnectionLinkCreateResponse` carry `api_key_id`, the API key that made the link, or `None` when a dashboard session made it. A link stops while that key is paused and ends once it's revoked.
+- The 6 analysis methods take `thread_of`, `replies_by`, `media_by` & `liked_by`, which read 1 post's thread or 1 account's Replies tab, Media tab or likes, and `usernames`, `list_ids` & `queries`, which read several accounts, Lists or searches as 1 search.
+- The 6 analysis answers add `unprocessed_ids`, the posts or texts the time ran out for. Send them again, and they cost nothing.
+- A tweets or users page adds `end_reason`, present on a last page that X cut short. `stalled` means X returned no new results 2 times in a row, so the list may hold more.
+- The 6 analysis methods take `topic` & `image_shows`. An AI check keeps only the posts about the topic, or whose photos show what you name, and the answer returns `topic_filter` or `image_filter` with the cutoff & counts.
+- Follower, following, verified follower, list member and list follower pages add `window_complete`, present on the last page of an empty list whose profile counts 0 accounts in it.
+- `client.x.bookmarks.list` & `client.x.get_home_timeline` take `page_size`, 1 to 100 items per page.
+- `client.x.media.download` returns `no_media_tweet_ids`, the posts with no media to save, & `failed_tweet_ids`, the posts Xquik couldn't read. Neither is charged.
+- When an answer fits no union variant exactly, it now reads as the first variant whose required fields it carries, before the looser match 0.20.0 used alone. A `client.x.accounts.create` answer with a `status` the SDK doesn't know read as `SanitizedXAccount` in 0.20.0 and now reads as the variant its fields fit.
+- `client.x.media.download`, `client.x.tweets.list`, `client.x.users.retrieve_batch` and `client.x.users.retrieve_batch_tweets` no longer document a per-call limit, as the API sets none.
+- The mentions read adds `own_threads="exclude"`, which with `replies="exclude"` also leaves out replies to the author's own posts, so the search skips every reply.
+- A tweets page adds `hidden_timeline`, present on an empty last page when X shows the account's timeline to nobody, so the page doesn't mean the account posted nothing.
+- A community's `creator` always carries `verified`, also when it is a full profile. The full profile is `CreatorUserProfile`, a `UserProfile` whose `verified` is required, so code that builds a community by hand must use it in place of `UserProfile`.
+- Replies diagnostics add the `reported_held` stop reason, which a strategy returns once the read holds every reply X reports.
+- `client.x.users.retrieve_batch_tweets` takes `page_size` up to 300 posts per user.
+- `client.monitors.upsert_by_username` creates the monitor for an account, or updates it if it exists, so the same call twice still leaves 1 monitor. `created` says which one ran.
+- `client.x.media.download` returns `unprocessed_tweet_ids`, the posts Xquik had no time to read, at no charge. Send them again.
+- `sample` on user insights and follower audits returns `read`, the posts the read covered with reposts and the pinned post included. `posts` counts the ones the averages used, so it can be lower.
+- The 25 write methods, such as `client.x.tweets.create` & `client.x.dm.send`, take `prefer`. `wait=50` asks for the answer within 50 seconds, and a write still running then answers 202 with a status link.
+- `Error` returns `required_scope`, the scope an API key needs after `insufficient_scope`, and its code type lists the API's 11 newer error codes, such as `price_changed` & `x_community_creation_closed`.
+- `client.x.users.retrieve_follower_audit` audits an account's newest followers. It gives each one a class, a score & its signals, and grades them A to F. Each follower read costs 1 credit, and the account's engagement adds 1.
 - The 6 `x.analysis` methods take `images` in `analysis`. The AI reads up to 4 images per post at no extra cost, and `False` keeps it to the text.
 - `context_availability.media` returns `images` when the AI read the post's images.
 - `ExtractionJob` and the accepted `extractions.run` response return `url`, the job's dashboard page with every row as a file.
@@ -12,12 +51,22 @@
 - Monitor follow events return `follow_kind`, which says why a removed account is back, as `refollow` or `return`.
 - Media download items return `poster_url`, a video's cover image, & `qualities`, its MP4 sizes. Code that builds an item by hand must set both.
 - Article reads return `unknown_counts`, the counts X did not send, so each 0 means unknown.
-- Extraction results return `is_deleted` on a post its author deleted after Xquik saw it.
+- Extraction results return `is_deleted` with `output_preset="flat"` on a post its author deleted after Xquik saw it.
 - `client.x.users.retrieve_insights` and `retrieve_shadowban` take `limit`, the recent posts to read.
-- Extraction results return `quoted_media`, `quoted_post`, `quoted_possibly_sensitive` & `possibly_sensitive` with `outputPreset=flat`.
+- Extraction tool types gain `user_affiliates`.
+- Extraction results return `quoted_media`, `quoted_post`, `quoted_possibly_sensitive` & `possibly_sensitive` with `output_preset="flat"`.
 - `PostMonitor.author_affiliate` returns the organization badge X shows beside the author's name.
 - `monitors.posts.create` takes `is_active`. Send `False` to create the monitor paused.
 - `q` is optional on `client.x.tweets.search` when `from_user`, `keywords` or another field forms the search.
+- `client.x.tweets.search`, `client.x.users.retrieve_tweets`, `retrieve_replies` & `retrieve_media` take `topic` & `image_shows`. An AI check keeps only the posts about the topic, or whose photos show what you name.
+- A filtered page returns `TopicFilteredTweets` or `ImageFilteredTweets`, with each post's `topic_score` or `image_score` and a `topic_filter` or `image_filter` that states the cutoff & counts. Both subclass `PaginatedTweets`, so code typed for a plain page keeps working.
+- `extractions.run` & `estimate_cost` take `topic` or `image_shows`, and `ExtractionJob` returns `topic_filter` or `image_filter`.
+- `client.x.media.download` takes `image_shows` to save only the posts whose photos show it, and returns `image_filter`.
+- `client.x.account_connection_links.create` makes a link to a page Xquik hosts, where a person connects an X account with no Xquik signup. `retrieve` reads the link & its status, and `delete` revokes it. Treat `url` as a secret, since it holds the token.
+- `client.x.accounts.create` & `reauth` take `connection_attempt_id`, an ID you generate to read the attempt's status even if the response never reaches you. A finished attempt returns `account_id`.
+- `client.x.accounts.reauth` now returns the same 3 answers as `create`, so `AccountReauthResponse` is that union. A sign-in still running or waiting on an email code no longer reads as an active account, so check `status` before you read `x_username`.
+- `client.x.tweets.create` takes `media_ids`, the IDs that `client.x.media.upload` returns. Send `media` or `media_ids`, not both.
+- `ErrorCode` gains `media_not_uploaded`.
 
 ## 0.20.0 (2026-11-04)
 

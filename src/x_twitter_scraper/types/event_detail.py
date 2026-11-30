@@ -18,6 +18,7 @@ from .shared.embedded_tweet import EmbeddedTweet
 from .shared.soft_intervention import SoftIntervention
 from .shared.content_disclosure import ContentDisclosure
 from .shared.live_event_context import LiveEventContext
+from .shared.community_unavailable import CommunityUnavailable
 
 __all__ = [
     "EventDetail",
@@ -1088,6 +1089,9 @@ class DataMonitorPost(EventDetailDataDictAccess):
     community_name: Optional[str] = FieldInfo(alias="communityName", default=None)
     """Community name. Present when X sends it with the post."""
 
+    community_unavailable: Optional[CommunityUnavailable] = FieldInfo(alias="communityUnavailable", default=None)
+    """Why X shows no Community for the post. Omitted when X names no reason."""
+
     community_note: Optional[DataMonitorPostCommunityNote] = FieldInfo(alias="communityNote", default=None)
     """Community Note presentation metadata returned by X."""
 
@@ -1358,9 +1362,16 @@ class DataMonitorFollow(EventDetailDataDictAccess):
     reason: Optional[Literal["unavailable", "unfollowed"]] = None
     """Why the account left the list, on following.removed & follower.removed.
 
-    unavailable means X no longer serves the account. unfollowed means X's follow
-    check says the follow ended. It is missing when X fails the check. Xquik sends
-    no removal while X still confirms the follow.
+    unavailable means X shows no account for it, and unavailable_reason says why.
+    unfollowed means X's follow check says the follow ended. It is missing when X
+    fails the check. Xquik sends no removal while X still confirms the follow.
+    """
+
+    unavailable_reason: Optional[Literal["not_found", "suspended"]] = FieldInfo(alias="unavailableReason", default=None)
+    """Why X shows no account, when reason is unavailable.
+
+    not_found means the account no longer exists, as X answers for a deactivated or
+    deleted account. suspended means X suspended it.
     """
 
     if TYPE_CHECKING:
