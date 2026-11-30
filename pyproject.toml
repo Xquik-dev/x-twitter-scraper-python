@@ -1,6 +1,6 @@
 [project]
 name = "x_twitter_scraper"
-version = "0.21.0"
+version = "0.22.0"
 description = "X API & Twitter API alternative for Python. Scrape Twitter with a typed Twitter scraper & tweet scraper. Python SDK for Twitter search, followers, webhooks & X automation through Xquik. Not affiliated with X Corp."
 dynamic = ["readme"]
 license = "Apache-2.0"
@@ -177,6 +177,7 @@ reportPrivateUsage = false
 
 [tool.mypy]
 pretty = true
+mypy_path = "typings"
 show_error_codes = true
 
 # Pyright checks `_files.py` and tests where mypy cannot infer types accurately.
