@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Replies diagnostics no longer return the `reported_held` stop reason, since a read now ends only when its sources end, never on the reply count X reports. `stop_reason` still lists the value, so code that checks for it keeps working.
+- `UserProfile` adds `work_experience`, listing public work history entries shown on an X profile with role details, dates, `company_image`, and `company_user`.
+- The docs of the extraction results call say a page holds up to 10,000 results, as the API serves. They said 1,000.
 
 ## 0.22.0 (2026-11-24)
 
