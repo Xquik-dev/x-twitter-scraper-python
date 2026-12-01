@@ -1,6 +1,10 @@
 # X (Twitter) API Python SDK by Xquik
 
-Xquik's X (Twitter) API Python SDK reads tweets as Pydantic models.
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
+[Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
+This Python SDK calls the Xquik API.
+
+Use this X (Twitter) API Python SDK by Xquik to read tweets as Pydantic models.
 Sync & async clients share every method.
 Public reads need no X (Twitter) developer account.
 
@@ -11,7 +15,7 @@ Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/benchmarks#benchmark-x-tweet-scraper).
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or dedup. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -53,11 +57,11 @@ Next, read the [Python SDK guide](https://docs.xquik.com/sdks/python), [API map]
 [![X (Twitter) API p99 server read time](https://img.shields.io/endpoint?url=https%3A%2F%2Fxquik.com%2Fbadges%2Frest-p99.json)](https://xquik.com/benchmarks#speed)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/13738/badge)](https://www.bestpractices.dev/projects/13738)
 
-- 4,400+ downloads of x-twitter-scraper on PyPI ([source](https://pypistats.org/packages/x-twitter-scraper)) <!-- trust:pypi-x-twitter-scraper 4476 -->
-- 5.4 s p99 REST server read time over 7 days, failures included ([source](https://xquik.com/benchmarks#speed)) <!-- trust:rest-p99 5312 -->
+- 4,400+ downloads of x-twitter-scraper on PyPI ([source](https://pypistats.org/packages/x-twitter-scraper)) <!-- trust:pypi-x-twitter-scraper 4423 -->
+- 35.8 s p99 REST server read time over 7 days, failures included ([source](https://xquik.com/benchmarks#speed)) <!-- trust:rest-p99 35734 -->
 - This repo meets the OpenSSF Best Practices passing criteria ([source](https://www.bestpractices.dev/projects/13738)) <!-- trust:openssf-x-twitter-scraper-python 1 -->
 
-Checked on 2026-11-08. See each number with its date & source on [xquik.com/benchmarks](https://xquik.com/benchmarks) or as [JSON](https://xquik.com/trust.json).
+Checked on 2026-11-30. See each number with its date & source on [xquik.com/benchmarks](https://xquik.com/benchmarks) or as [JSON](https://xquik.com/trust.json).
 
 <!-- trust:end -->
 
@@ -176,14 +180,16 @@ Set `python.analysis.typeCheckingMode` to `basic` in VS Code to catch type error
 Pass uploads as `bytes`, a [`PathLike`](https://docs.python.org/3/library/os.html#os.PathLike), or `(filename, contents, media_type)`.
 
 ```python
-from pathlib import Path
+import httpx
 from x_twitter_scraper import XTwitterScraper
 
 client = XTwitterScraper()
 
+image = httpx.get("https://xquik.com/logo.png").content
+
 client.x.media.upload(
     account="@elonmusk",
-    file=Path("/path/to/file"),
+    file=("logo.png", image, "image/png"),
     idempotency_key="upload-2026-10-15",
 )
 ```
@@ -255,7 +261,7 @@ client.with_options(max_retries=5).x.tweets.search(
 
 ### Timeouts
 
-Requests time out after 1 minute, and connections after 5 seconds.
+Requests time out after 80 seconds, and connections after 5 seconds.
 Set a float or [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/#fine-tuning-the-configuration) through `timeout`.
 Set it on the client, or on 1 request through `with_options`.
 
@@ -289,7 +295,7 @@ The SDK uses Python's [`logging`](https://docs.python.org/3/library/logging.html
 Set `X_TWITTER_SCRAPER_LOG` to `info` to enable logs.
 
 ```shell
-$ export X_TWITTER_SCRAPER_LOG=info
+export X_TWITTER_SCRAPER_LOG=info
 ```
 
 Use `debug` for request and response details.
@@ -300,11 +306,14 @@ Both missing and explicit `null` response fields map to `None`.
 Check `.model_fields_set` to distinguish them.
 
 ```py
-if response.my_field is None:
-    if "my_field" not in response.model_fields_set:
-        print('The response omitted "my_field".')
+response = client.x.tweets.search(q="from:NASA", limit=1)
+tweet = response.tweets[0]
+
+if tweet.community_note is None:
+    if "community_note" not in tweet.model_fields_set:
+        print('The response omitted "community_note".')
     else:
-        print('The response set "my_field" to null.')
+        print('The response set "community_note" to null.')
 ```
 
 ### Accessing raw response data
@@ -361,13 +370,13 @@ Client options, including retries, apply to these requests.
 ```py
 import httpx
 
-response = client.post(
-    "/foo",
+response = client.get(
+    "/x/tweets/search",
     cast_to=httpx.Response,
-    body={"my_param": True},
+    options={"params": {"q": "from:NASA", "limit": 1}},
 )
 
-print(response.headers.get("x-foo"))
+print(response.headers.get("content-type"))
 ```
 
 #### Undocumented request parameters
@@ -404,7 +413,12 @@ client = XTwitterScraper(
 Use `with_options()` to replace it for one request.
 
 ```python
-client.with_options(http_client=DefaultHttpxClient(...))
+from x_twitter_scraper import DefaultHttpxClient
+
+client.with_options(http_client=DefaultHttpxClient(timeout=30.0)).x.tweets.search(
+    q="from:NASA",
+    limit=10,
+)
 ```
 
 ### Managing HTTP resources

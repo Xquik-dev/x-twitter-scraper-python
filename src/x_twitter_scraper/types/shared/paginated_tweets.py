@@ -49,8 +49,20 @@ class PaginatedTweets(BaseModel):
 
     tweets: List[SearchTweet]
 
+    end_reason: Optional[Literal["stalled"]] = FieldInfo(alias="endReason", default=None)
+    """Present on a last page that X cut short.
+
+    `stalled` means X returned no new results 2 times in a row, so the list may hold more.
+    """
+
     filtered_count: Optional[int] = None
     """Whole number from 0."""
+
+    hidden_timeline: Optional[Literal[True]] = FieldInfo(alias="hiddenTimeline", default=None)
+    """Present on an empty last page when X shows this account's timeline to nobody.
+
+    The page is empty because of that, so it doesn't mean the account posted nothing. A retry returns the same page.
+    """
 
     read_back_to: Optional[datetime] = FieldInfo(alias="readBackTo", default=None)
     """How far back a filtered Latest search has read, in UTC.
