@@ -25,3 +25,9 @@ class XGetNotificationsResponse(BaseModel):
     next_cursor: str
 
     notifications: List[Notification]
+
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """

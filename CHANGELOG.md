@@ -4,6 +4,8 @@
 
 - `UserProfile` adds `work_experience`, listing public work history entries shown on an X profile with role details, dates, `company_image`, and `company_user`.
 - The docs of the extraction results call say a page holds up to 10,000 results, as the API serves. They said 1,000.
+- Every page with a next page adds `next_step`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `PaginatedTweets`, `PaginatedUsers`, `CommunityPage` and the 6 analysis answers.
+- `Error` adds `next_step`, which says what to do next, and `ErrorCode` adds `invalid_language`, `invalid_league`, `invalid_game_id`, `unsupported_league` and `game_not_found`.
 
 ## 0.22.0 (2026-11-24)
 

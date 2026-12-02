@@ -74,3 +74,9 @@ class BookmarkRetrieveFoldersResponse(BaseModel):
 
     next_cursor: str
     """Cursor for the next folder page"""
+
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """

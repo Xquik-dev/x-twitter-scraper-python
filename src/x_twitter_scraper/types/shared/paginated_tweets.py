@@ -64,6 +64,12 @@ class PaginatedTweets(BaseModel):
     The page is empty because of that, so it doesn't mean the account posted nothing. A retry returns the same page.
     """
 
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """
+
     read_back_to: Optional[datetime] = FieldInfo(alias="readBackTo", default=None)
     """How far back a filtered Latest search has read, in UTC.
 

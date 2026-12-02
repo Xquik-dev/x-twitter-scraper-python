@@ -91,6 +91,12 @@ class XGetTrendsHistoryResponse(BaseModel):
     snapshots: List[Snapshot]
     """1 stored list per step, oldest first. A step with no stored list is left out."""
 
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """
+
     to_time: datetime = FieldInfo(alias="toTime")
     """End of the range as Xquik read it, which the range leaves out.
 
