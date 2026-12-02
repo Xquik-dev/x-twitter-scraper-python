@@ -18,6 +18,7 @@ from .post_list_params import PostListParams as PostListParams
 from .post_create_params import PostCreateParams as PostCreateParams
 from .post_list_response import PostListResponse as PostListResponse
 from .post_update_params import PostUpdateParams as PostUpdateParams
+from .keyword_event_type import KeywordEventType as KeywordEventType
 from .keyword_list_params import KeywordListParams as KeywordListParams
 from .post_delete_response import PostDeleteResponse as PostDeleteResponse
 from .keyword_create_params import KeywordCreateParams as KeywordCreateParams
