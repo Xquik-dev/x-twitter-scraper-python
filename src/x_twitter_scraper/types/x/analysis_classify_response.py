@@ -382,5 +382,11 @@ class AnalysisClassifyResponse(BaseModel):
     image_filter: Optional[ImageFilterSummary] = FieldInfo(alias="imageFilter", default=None)
     """What the photo filter asked & how many posts it kept."""
 
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Only a page with more pages has it, and a final page leaves it out.
+    """
+
     topic_filter: Optional[TopicFilterSummary] = FieldInfo(alias="topicFilter", default=None)
     """What the topic filter asked & how many posts it kept."""

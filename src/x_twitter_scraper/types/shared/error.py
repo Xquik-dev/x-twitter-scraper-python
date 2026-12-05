@@ -40,6 +40,11 @@ ErrorCode: TypeAlias = Literal[
     "invalid_user_ids",
     "invalid_username",
     "invalid_json",
+    "invalid_language",
+    "invalid_league",
+    "invalid_game_id",
+    "unsupported_league",
+    "game_not_found",
     "insufficient_credits",
     "insufficient_scope",
     "job_not_found",
@@ -240,6 +245,15 @@ class Error(BaseModel):
 
     message: Optional[str] = None
     """Human-readable error guidance."""
+
+    next_step: Optional[str] = None
+    """What to do next.
+
+    Every JSON error answer has one, except 499 when the caller already hung up. A
+    temporary error says to wait, then send the same request again. Retry-After
+    names the wait when sent. Any other error names the change it needs and says
+    the same request fails the same way.
+    """
 
     reason: Optional[str] = None
     """Machine-readable reason.
