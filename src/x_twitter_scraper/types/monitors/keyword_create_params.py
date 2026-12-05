@@ -8,13 +8,13 @@ from typing import List
 from typing_extensions import Required, Annotated, TypedDict
 
 from ..._utils import PropertyInfo
-from ..shared.event_type import EventType
+from .keyword_event_type import KeywordEventType
 
 __all__ = ["KeywordCreateParams"]
 
 
 class KeywordCreateParams(TypedDict, total=False):
-    event_types: Required[Annotated[List[EventType], PropertyInfo(alias="eventTypes")]]
+    event_types: Required[Annotated[List[KeywordEventType], PropertyInfo(alias="eventTypes")]]
     """Array of event types to subscribe to."""
 
     query: Required[str]
