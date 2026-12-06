@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `client.drafts.list` reads `updated_at` on each draft, as `client.drafts.retrieve` does. Each listed draft is now a `DraftDetail`, which subclasses `Draft`, so code typed for `Draft` keeps working.
 - `UserProfile` adds `work_experience`, listing public work history entries shown on an X profile with role details, dates, `company_image`, and `company_user`.
 - The docs of the extraction results call say a page holds up to 10,000 results, as the API serves. They said 1,000.
 - Every page with a next page adds `next_step`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `PaginatedTweets`, `PaginatedUsers`, `CommunityPage` and the 6 analysis answers.
