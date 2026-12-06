@@ -6,8 +6,8 @@ from typing import List, Optional
 
 from pydantic import Field as FieldInfo
 
-from .draft_detail import DraftDetail
 from .._models import BaseModel
+from .draft_detail import DraftDetail
 
 __all__ = ["DraftListResponse"]
 
