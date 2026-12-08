@@ -225,6 +225,7 @@ Types
 ```python
 from x_twitter_scraper.types import (
     ExtractionJob,
+    ExtractionJobDetail,
     ExtractionRetrieveResponse,
     ExtractionListResponse,
     ExtractionCancelResponse,
