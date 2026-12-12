@@ -1420,6 +1420,15 @@ class EventDetail(BaseModel):
     Keyword monitors take the 10 post types only.
     """
 
+    author_id: Optional[str] = FieldInfo(alias="authorId", default=None)
+    """Permanent X user ID of the monitored post's author on detailed post events.
+
+    It stays the same after a username change.
+    """
+
+    author_username: Optional[str] = FieldInfo(alias="authorUsername", default=None)
+    """Current username of the monitored post's author on detailed post events."""
+
     keyword_monitor_id: Optional[str] = FieldInfo(alias="keywordMonitorId", default=None)
     """Keyword monitor ID included on detailed keyword events."""
 
@@ -1428,6 +1437,12 @@ class EventDetail(BaseModel):
 
     A rename leaves the event's label unchanged.
     """
+
+    post_id: Optional[str] = FieldInfo(alias="postId", default=None)
+    """Monitored post ID included on detailed post events."""
+
+    post_url: Optional[str] = FieldInfo(alias="postUrl", default=None)
+    """Monitored post link included on detailed post events."""
 
     query: Optional[str] = None
     """Keyword query for this detailed monitor event."""

@@ -244,6 +244,34 @@ async def test_events_filter_by_post_monitor_and_carry_the_post(asynchronous: bo
     assert event.author_username == "xquik"
 
 
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_a_post_event_read_by_id_carries_the_post(asynchronous: bool) -> None:
+    request, event = await send_with_mock_transport(
+        lambda client: client.events.retrieve("9001"),
+        lambda client: client.events.retrieve("9001"),
+        {
+            "id": "9001",
+            "type": "post.reply.new",
+            "monitorId": "31",
+            "monitorType": "post",
+            "occurredAt": "2026-10-22T11:05:00.000Z",
+            "postId": "1900000000000000000",
+            "postUrl": "https://x.com/NASA/status/1900000000000000000",
+            "authorId": "11348282",
+            "authorUsername": "NASA",
+            "data": {"replyId": "1900000000000000001"},
+        },
+        asynchronous,
+    )
+
+    assert request.url.path == "/api/v1/events/9001"
+    assert event.monitor_type == "post"
+    assert event.post_id == "1900000000000000000"
+    assert event.post_url == "https://x.com/NASA/status/1900000000000000000"
+    assert event.author_id == "11348282"
+    assert event.author_username == "NASA"
+
+
 @pytest.mark.parametrize(
     "data, field, value",
     [
