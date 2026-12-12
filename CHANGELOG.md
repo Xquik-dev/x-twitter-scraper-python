@@ -2,10 +2,13 @@
 
 ## Unreleased
 
+- Keyword monitors now use `KeywordEventType` instead of `EventType` for `event_types`. This covers `create`, `update` & the 4 keyword monitor responses. Replace `List[EventType]` with `List[KeywordEventType]`. Code that only reads the response can use `Sequence[EventType]`.
+- `client.drafts.list` now returns each draft as a `DraftDetail` with `updated_at`. Since `list` is invariant, change `List[Draft]` annotations on `page.drafts` to `List[DraftDetail]` or `Sequence[Draft]`. Code that builds a listed draft by hand must set `updated_at`.
 - `UserProfile` adds `work_experience`, listing public work history entries shown on an X profile with role details, dates, `company_image`, and `company_user`.
 - The docs of the extraction results call say a page holds up to 10,000 results, as the API serves. They said 1,000.
 - Every page with a next page adds `next_step`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `PaginatedTweets`, `PaginatedUsers`, `CommunityPage` and the 6 analysis answers.
 - `Error` adds `next_step`, which says what to do next, and `ErrorCode` adds `invalid_language`, `invalid_league`, `invalid_game_id`, `unsupported_league` and `game_not_found`.
+- `EventDetail` adds `author_id`, `author_username`, `post_id` and `post_url` on post monitor events, as `Event` does.
 
 ## 0.22.0 (2026-11-24)
 

@@ -20,7 +20,7 @@ from ..._response import (
 )
 from ..._base_client import make_request_options
 from ...types.monitors import keyword_list_params, keyword_create_params, keyword_update_params
-from ...types.shared.event_type import EventType
+from ...types.monitors.keyword_event_type import KeywordEventType
 from ...types.monitors.keyword_list_response import KeywordListResponse
 from ...types.monitors.keyword_create_response import KeywordCreateResponse
 from ...types.monitors.keyword_update_response import KeywordUpdateResponse
@@ -54,7 +54,7 @@ class KeywordsResource(SyncAPIResource):
     def create(
         self,
         *,
-        event_types: List[EventType],
+        event_types: List[KeywordEventType],
         query: str,
         name: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -134,7 +134,7 @@ class KeywordsResource(SyncAPIResource):
         self,
         id: str,
         *,
-        event_types: List[EventType] | Omit = omit,
+        event_types: List[KeywordEventType] | Omit = omit,
         is_active: bool | Omit = omit,
         name: Optional[str] | Omit = omit,
         extra_headers: Headers | None = None,
@@ -279,7 +279,7 @@ class AsyncKeywordsResource(AsyncAPIResource):
     async def create(
         self,
         *,
-        event_types: List[EventType],
+        event_types: List[KeywordEventType],
         query: str,
         name: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -359,7 +359,7 @@ class AsyncKeywordsResource(AsyncAPIResource):
         self,
         id: str,
         *,
-        event_types: List[EventType] | Omit = omit,
+        event_types: List[KeywordEventType] | Omit = omit,
         is_active: bool | Omit = omit,
         name: Optional[str] | Omit = omit,
         extra_headers: Headers | None = None,

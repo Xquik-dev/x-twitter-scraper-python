@@ -6,14 +6,14 @@ from typing import List, Optional
 
 from pydantic import Field as FieldInfo
 
-from .draft import Draft
 from .._models import BaseModel
+from .draft_detail import DraftDetail
 
 __all__ = ["DraftListResponse"]
 
 
 class DraftListResponse(BaseModel):
-    drafts: List[Draft]
+    drafts: List[DraftDetail]
 
     has_more: bool = FieldInfo(alias="hasMore")
 
