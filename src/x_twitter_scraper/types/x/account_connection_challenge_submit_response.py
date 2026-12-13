@@ -37,6 +37,8 @@ class XAccountConnectionChallenge(BaseModel):
 
     id: str
 
+    challenge_id: str = FieldInfo(alias="challengeId")
+
     expires_at: datetime = FieldInfo(alias="expiresAt")
 
     message: str

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Email challenges now expose `challenge_id` alongside `id`. Failed connection attempts include `retry_after_ms` when the API specifies a wait.
 - Keyword monitors now use `KeywordEventType` instead of `EventType` for `event_types`. This covers `create`, `update` & the 4 keyword monitor responses. Replace `List[EventType]` with `List[KeywordEventType]`. Code that only reads the response can use `Sequence[EventType]`.
 - `client.drafts.list` now returns each draft as a `DraftDetail` with `updated_at`. Since `list` is invariant, change `List[Draft]` annotations on `page.drafts` to `List[DraftDetail]` or `Sequence[Draft]`. Code that builds a listed draft by hand must set `updated_at`.
 - `UserProfile` adds `work_experience`, listing public work history entries shown on an X profile with role details, dates, `company_image`, and `company_user`.
