@@ -15,6 +15,7 @@ from .post_monitor import (
     PostMonitorBaseline as PostMonitorBaseline,
 )
 from .post_list_params import PostListParams as PostListParams
+from .keyword_event_type import KeywordEventType as KeywordEventType
 from .post_create_params import PostCreateParams as PostCreateParams
 from .post_list_response import PostListResponse as PostListResponse
 from .post_update_params import PostUpdateParams as PostUpdateParams

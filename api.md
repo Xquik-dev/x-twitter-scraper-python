@@ -166,6 +166,7 @@ Types
 
 ```python
 from x_twitter_scraper.types.monitors import (
+    KeywordEventType,
     KeywordCreateResponse,
     KeywordRetrieveResponse,
     KeywordUpdateResponse,

@@ -16,6 +16,8 @@ from x_twitter_scraper import XTwitterScraper
 from tests.mock_api_schema import model_payloads
 from x_twitter_scraper.types import (
     Monitor,
+    DraftDetail,
+    DraftListResponse,
     DraftCreateResponse,
     MonitorListResponse,
     MonitorCreateResponse,
@@ -281,6 +283,18 @@ async def test_paused_monitors_say_why(asynchronous: bool) -> None:
     )
     assert keyword_page.monitors[0].paused_at == datetime(2025, 1, 15, 12, tzinfo=timezone.utc)
     assert keyword_page.monitors[0].paused_reason == "insufficient_credits"
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_listed_drafts_say_when_they_last_changed(asynchronous: bool) -> None:
+    draft = {**minimal(DraftDetail), "updatedAt": "2025-01-16T09:30:00Z"}
+    _, page = await send_with_mock_transport(
+        lambda client: client.drafts.list(),
+        lambda client: client.drafts.list(),
+        {**minimal(DraftListResponse), "drafts": [draft]},
+        asynchronous,
+    )
+    assert page.drafts[0].updated_at == datetime(2025, 1, 16, 9, 30, tzinfo=timezone.utc)
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])

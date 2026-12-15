@@ -8,13 +8,13 @@ from typing import List, Optional
 from typing_extensions import Annotated, TypedDict
 
 from ..._utils import PropertyInfo
-from ..shared.event_type import EventType
+from .keyword_event_type import KeywordEventType
 
 __all__ = ["KeywordUpdateParams"]
 
 
 class KeywordUpdateParams(TypedDict, total=False):
-    event_types: Annotated[List[EventType], PropertyInfo(alias="eventTypes")]
+    event_types: Annotated[List[KeywordEventType], PropertyInfo(alias="eventTypes")]
     """Array of event types to subscribe to."""
 
     is_active: Annotated[bool, PropertyInfo(alias="isActive")]
