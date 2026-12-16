@@ -1989,6 +1989,7 @@ class TweetsResource(SyncAPIResource):
         metric: Literal["likes", "replies", "quotes", "bookmarks", "shares", "views"] | Omit = omit,
         omit: str | Omit = omit,
         page_size: int | Omit = omit,
+        page_budget_ms: int | Omit = omit,
         window: Literal["day", "week", "month"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -2028,6 +2029,8 @@ class TweetsResource(SyncAPIResource):
               Follow next_cursor for more pages. Aliases: limit, count, max_results, maxItems,
               max_items & per_page.
 
+          page_budget_ms: Time in milliseconds for the API to return this page.
+
           window: How far back to look. Defaults to day. Also takes 24h, 7d, 30d, daily, weekly
               and monthly.
 
@@ -2039,6 +2042,11 @@ class TweetsResource(SyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
+        if not isinstance(page_budget_ms, Omit):
+            extra_headers = {
+                "X-Xquik-Page-Budget-Ms": str(page_budget_ms),
+                **(extra_headers or dict[str, str | Omit]()),
+            }
         return self._get(
             "/x/tweets/top",
             options=make_request_options(
@@ -4430,6 +4438,7 @@ class AsyncTweetsResource(AsyncAPIResource):
         metric: Literal["likes", "replies", "quotes", "bookmarks", "shares", "views"] | Omit = omit,
         omit: str | Omit = omit,
         page_size: int | Omit = omit,
+        page_budget_ms: int | Omit = omit,
         window: Literal["day", "week", "month"] | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -4469,6 +4478,8 @@ class AsyncTweetsResource(AsyncAPIResource):
               Follow next_cursor for more pages. Aliases: limit, count, max_results, maxItems,
               max_items & per_page.
 
+          page_budget_ms: Time in milliseconds for the API to return this page.
+
           window: How far back to look. Defaults to day. Also takes 24h, 7d, 30d, daily, weekly
               and monthly.
 
@@ -4480,6 +4491,11 @@ class AsyncTweetsResource(AsyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
+        if not isinstance(page_budget_ms, Omit):
+            extra_headers = {
+                "X-Xquik-Page-Budget-Ms": str(page_budget_ms),
+                **(extra_headers or dict[str, str | Omit]()),
+            }
         return await self._get(
             "/x/tweets/top",
             options=make_request_options(
