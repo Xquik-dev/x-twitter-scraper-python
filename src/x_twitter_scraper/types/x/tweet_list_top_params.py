@@ -52,6 +52,9 @@ class TweetListTopParams(TypedDict, total=False):
     It takes the same names as fields. With fields, it drops from the kept fields.
     """
 
+    page_budget_ms: Annotated[int, PropertyInfo(alias="X-Xquik-Page-Budget-Ms")]
+    """Time in milliseconds for the API to return this page."""
+
     page_size: Annotated[int, PropertyInfo(alias="pageSize")]
     """Items per page (1-100, default 20).
 

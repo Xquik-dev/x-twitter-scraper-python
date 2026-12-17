@@ -4,18 +4,10 @@
 
 from typing import List, Optional
 
-from ..._models import BaseModel
 from ..shared.paginated_tweets import PaginatedTweets
+from ..shared.skipped_tweet_entry import SkippedTweetEntry as TweetListResponseSkipped
 
 __all__ = ["TweetListResponse", "TweetListResponseSkipped"]
-
-
-class TweetListResponseSkipped(BaseModel):
-    entry: str
-    """The entry as sent."""
-
-    reason: str
-    """Why the entry names no post."""
 
 
 class TweetListResponse(PaginatedTweets):

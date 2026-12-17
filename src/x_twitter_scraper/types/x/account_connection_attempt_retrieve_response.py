@@ -56,6 +56,9 @@ class XAccountConnectionAttemptFailed(BaseModel):
 
     reason: Optional[str] = None
 
+    retry_after_ms: Optional[int] = FieldInfo(alias="retryAfterMs", default=None)
+    """Remaining wait in milliseconds before retrying."""
+
 
 class XAccountConnectionChallenge(BaseModel):
     """Resumable account connection challenge.
@@ -64,6 +67,8 @@ class XAccountConnectionChallenge(BaseModel):
     """
 
     id: str
+
+    challenge_id: str = FieldInfo(alias="challengeId")
 
     expires_at: datetime = FieldInfo(alias="expiresAt")
 
