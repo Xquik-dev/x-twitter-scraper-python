@@ -357,5 +357,22 @@
       "POST /api/v1/x/users/{id}/remove-follower response required target",
       "POST /api/v1/x/users/{id}/remove-follower response required targetId"
     ]
+  },
+  {
+    "reason": "X no longer sends these suggestion fields, so the API stopped returning them. The SDK keeps them so code that reads them keeps working.",
+    "differences": [
+      "GET /api/v1/x/search/autocomplete response extra hashtags[].inline",
+      "GET /api/v1/x/search/autocomplete response extra hashtags[].score",
+      "GET /api/v1/x/search/autocomplete response extra hashtags[].tokens",
+      "GET /api/v1/x/search/autocomplete response extra topics[].inline",
+      "GET /api/v1/x/search/autocomplete response extra topics[].score",
+      "GET /api/v1/x/search/autocomplete response extra topics[].tokens",
+      "GET /api/v1/x/search/autocomplete response extra users[].inline",
+      "GET /api/v1/x/search/autocomplete response extra users[].isPersonaMediaGenable",
+      "GET /api/v1/x/search/autocomplete response extra users[].isVerified",
+      "GET /api/v1/x/search/autocomplete response extra users[].location",
+      "GET /api/v1/x/search/autocomplete response extra users[].score",
+      "GET /api/v1/x/search/autocomplete response extra users[].tokens"
+    ]
   }
 ]

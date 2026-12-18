@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `client.x.autocomplete_search` no longer returns `inline`, `score` or `tokens` on a suggested user, topic or hashtag, or `is_persona_media_genable`, `is_verified` or `location` on a suggested user. X stopped sending them. The types still list each one, so code that reads them keeps working and gets `None`.
 - Pass `page_budget_ms` to `client.x.tweets.list_top` to limit the time for one page.
 - Email challenges now require `challenge_id`. Failed connection attempts can include `retry_after_ms`.
 - Errors can name invalid parameters, required permissions & skipped post links. Structured errors include `reason` & `next_step` when available.
