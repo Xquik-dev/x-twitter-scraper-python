@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `client.x.tweets.list` adds `failed_ids`, the requested posts it failed to read, in request order. They cost nothing, so retry them. It is `None` when every post was read.
 - Pass `page_budget_ms` to `client.x.tweets.list_top` to limit the time for one page.
 - Email challenges now require `challenge_id`. Failed connection attempts can include `retry_after_ms`.
 - Errors can name invalid parameters, required permissions & skipped post links. Structured errors include `reason` & `next_step` when available.
