@@ -86,6 +86,26 @@ Methods
 
 - <code title="post /compose">client.compose.<a href="./src/x_twitter_scraper/resources/compose.py">create</a>(\*\*<a href="src/x_twitter_scraper/types/compose_create_params.py">params</a>) -> <a href="./src/x_twitter_scraper/types/compose_create_response.py">ComposeCreateResponse</a></code>
 
+Use `step="compose"` to plan a post or `step="refine"` to revise the plan for free.
+For drafts, set `generate=True` on either step or use `step="generate"`.
+The API tries 4 candidates by default. Set `candidate_count` to any integer from 1 to 8.
+
+For `reply` or `quote`, pass either `target_text` or the `tweet_id` of a post in your gallery.
+For `humanize`, pass a `draft`. You can compare `result.before` with the scores on the new draft.
+For `thread` or `hooks`, pass a `topic`. Both default to 3 drafts.
+Set `count` to 2 through 7 for a thread or 3 through 5 for openings.
+All five steps accept `additional_context`, `style_username` and `tone`.
+
+```python
+result = client.compose.create(step="thread", topic="Reading a query plan", count=2)
+for draft in result.drafts:
+    print(draft.text, draft.human_score, draft.detector_scores, draft.voice_gate.score)
+```
+
+A complete generation costs 1 credit. If a check fails, `drafts` is empty,
+`credits_charged` is 0 and `fallback_reason` explains why.
+Only planning, generation and scoring responses include `next_step`.
+
 # Drafts
 
 Types

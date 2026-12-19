@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `client.compose.create` adds `generate`, `reply`, `quote`, `humanize`, `thread` and `hooks`. Use `generate=True` with `compose` or `refine` to request drafts. Each result includes the credit charge and each draft includes its scores. Check the result type before reading `next_step`, which the five writing steps omit.
 - Pass `page_budget_ms` to `client.x.tweets.list_top` to limit the time for one page.
 - Email challenges now require `challenge_id`. Failed connection attempts can include `retry_after_ms`.
 - Errors can name invalid parameters, required permissions & skipped post links. Structured errors include `reason` & `next_step` when available.
