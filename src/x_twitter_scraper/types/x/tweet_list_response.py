@@ -11,6 +11,12 @@ __all__ = ["TweetListResponse", "TweetListResponseSkipped"]
 
 
 class TweetListResponse(PaginatedTweets):
+    failed_ids: Optional[List[str]] = None
+    """Requested post IDs that failed to load, in request order.
+
+    They cost nothing. Retry them. Absent when every post was read.
+    """
+
     skipped: Optional[List[TweetListResponseSkipped]] = None
     """Each `ids` entry that names no post, with why.
 
