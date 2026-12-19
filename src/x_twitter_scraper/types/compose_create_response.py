@@ -246,7 +246,6 @@ class ComposeRefineFallback(ComposeGenerationResult, ComposeRefineResult):
     """A failed generation can include the revised plan."""
 
 
-# Match combined responses first so both Pydantic versions keep the guidance and billing fields.
 ComposeCreateResponse: TypeAlias = Union[
     ComposePrepareFallback,
     ComposeRefineFallback,
