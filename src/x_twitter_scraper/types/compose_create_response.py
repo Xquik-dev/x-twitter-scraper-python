@@ -21,6 +21,14 @@ __all__ = [
     "ComposeRefineResultExamplePattern",
     "ComposeScoreResult",
     "ComposeScoreResultChecklist",
+    "ComposeDetectorScores",
+    "ComposeOriginalScores",
+    "ComposeVoiceGate",
+    "ComposeVerifiedDraft",
+    "ComposeGenerationResult",
+    "ComposeWritingResult",
+    "ComposePrepareFallback",
+    "ComposeRefineFallback",
 ]
 
 
@@ -170,4 +178,80 @@ class ComposeScoreResult(BaseModel):
     """Present only when every check passes."""
 
 
-ComposeCreateResponse: TypeAlias = Union[ComposePrepareResult, ComposeRefineResult, ComposeScoreResult]
+class ComposeDetectorScores(BaseModel):
+    """Each detector scores the text out of 100."""
+
+    deberta: float
+    modernbert: float
+    roberta: float
+
+
+class ComposeOriginalScores(BaseModel):
+    """Scores before the humanize step rewrites the draft."""
+
+    human_score: float = FieldInfo(alias="humanScore")
+    detector_scores: ComposeDetectorScores = FieldInfo(alias="detectorScores")
+
+
+class ComposeVoiceGate(BaseModel):
+    passed: Literal[True]
+    score: float
+
+
+class ComposeVerifiedDraft(BaseModel):
+    """A post of 35 to 280 characters that passed the voice and detector checks."""
+
+    text: str
+    human_score: float = FieldInfo(alias="humanScore")
+    """The combined score, from 55 to 100."""
+
+    detector_scores: ComposeDetectorScores = FieldInfo(alias="detectorScores")
+    voice_gate: ComposeVoiceGate = FieldInfo(alias="voiceGate")
+
+
+class ComposeGenerationResult(BaseModel):
+    """The compose, generate or refine step returns up to 8 verified drafts."""
+
+    generated: bool
+    credits_charged: Literal[0, 1] = FieldInfo(alias="creditsCharged")
+    drafts: List[ComposeVerifiedDraft]
+    next_step: str = FieldInfo(alias="nextStep")
+    fallback_reason: Optional[str] = FieldInfo(alias="fallbackReason", default=None)
+
+
+class ComposeWritingResult(BaseModel):
+    """The requested posts in reading order. An empty list costs nothing."""
+
+    step: Literal["reply", "quote", "humanize", "thread", "hooks"]
+    generated: bool
+    credits_charged: Literal[0, 1] = FieldInfo(alias="creditsCharged")
+    drafts: List[ComposeVerifiedDraft]
+    before: Optional[ComposeOriginalScores] = None
+    fallback_reason: Optional[
+        Literal[
+            "unconfigured",
+            "inference_unavailable",
+            "detector_unavailable",
+            "voice_gate_unavailable",
+            "all_candidates_rejected",
+        ]
+    ] = FieldInfo(alias="fallbackReason", default=None)
+
+
+class ComposePrepareFallback(ComposeGenerationResult, ComposePrepareResult):
+    """A failed generation can include the original plan."""
+
+
+class ComposeRefineFallback(ComposeGenerationResult, ComposeRefineResult):
+    """A failed generation can include the revised plan."""
+
+
+ComposeCreateResponse: TypeAlias = Union[
+    ComposePrepareFallback,
+    ComposeRefineFallback,
+    ComposeGenerationResult,
+    ComposeWritingResult,
+    ComposePrepareResult,
+    ComposeRefineResult,
+    ComposeScoreResult,
+]
