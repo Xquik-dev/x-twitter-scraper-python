@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `client.draws.export` and `client.extractions.export_results` accept `format="html"` in both the sync and async clients.
 - Pass `page_budget_ms` to `client.x.tweets.list_top` to limit the time for one page.
 - Email challenges now require `challenge_id`. Failed connection attempts can include `retry_after_ms`.
 - Errors can name invalid parameters, required permissions & skipped post links. Structured errors include `reason` & `next_step` when available.
