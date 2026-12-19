@@ -8,6 +8,7 @@ from typing_extensions import Literal, TypeAlias
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .skipped_tweet_entry import SkippedTweetEntry
 
 __all__ = ["Error", "ErrorCode", "ErrorValue", "ErrorValueStructuredError", "FieldError"]
 
@@ -73,6 +74,7 @@ ErrorCode: TypeAlias = Literal[
     "subscription_inactive",
     "tweet_not_found",
     "unauthenticated",
+    "unsupported_cursor_parameter",
     "unsupported_field",
     "user_not_found",
     "body_too_large",
@@ -146,7 +148,9 @@ ErrorCode: TypeAlias = Literal[
     "webhook_inactive",
     "write_tracking_unavailable",
     "x_write_unconfirmed",
+    "x_account_connect_permission_required",
     "x_account_feature_required",
+    "x_account_mismatch",
     "x_account_protected",
     "x_account_suspended",
     "x_api_rate_limited",
@@ -182,6 +186,7 @@ ErrorCode: TypeAlias = Literal[
     "x_target_not_found",
     "x_transient_error",
     "x_user_lookup_failed",
+    "x_username_taken",
     "x_video_too_large",
     "x_write_ambiguous",
     "x_write_failed",
@@ -202,6 +207,10 @@ class ErrorValueStructuredError(BaseModel):
         "permission_error",
         "rate_limit_error",
     ]
+
+    next_step: Optional[str] = None
+
+    reason: Optional[str] = None
 
 
 ErrorValue: TypeAlias = Union[ErrorCode, ErrorValueStructuredError]
@@ -255,6 +264,9 @@ class Error(BaseModel):
     the same request fails the same way.
     """
 
+    parameter: Optional[str] = None
+    """The query parameter with an invalid value."""
+
     reason: Optional[str] = None
     """Machine-readable reason.
 
@@ -263,6 +275,11 @@ class Error(BaseModel):
     tweet_not_found answer names why X shows no post, when X said, as deleted,
     author_suspended or protected.
     """
+
+    required: Optional[List[str]] = None
+    """Query parameters to send together."""
+
+    required_permission: Optional[Literal["connectsXAccounts"]] = FieldInfo(alias="requiredPermission", default=None)
 
     required_scope: Optional[Literal["write", "monitors", "exports", "billing", "full"]] = FieldInfo(
         alias="requiredScope", default=None
@@ -274,3 +291,6 @@ class Error(BaseModel):
 
     retry_after_ms: Optional[int] = FieldInfo(alias="retryAfterMs", default=None)
     """Required wait in milliseconds."""
+
+    skipped: Optional[List[SkippedTweetEntry]] = None
+    """Rejected entries when no ID or link in a batch names a post."""
