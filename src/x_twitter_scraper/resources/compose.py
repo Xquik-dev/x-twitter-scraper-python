@@ -91,7 +91,6 @@ class ComposeResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposePrepareResult | ComposeGenerationResult:
         """Plan a post for free or set generate=True to request drafts. Try 1 to 8 candidates, by default 4."""
-        ...
 
     @overload
     def create(
@@ -109,7 +108,6 @@ class ComposeResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeGenerationResult:
         """Request drafts even if generate is false. Try 1 to 8 candidates, by default 4."""
-        ...
 
     @overload
     def create(
@@ -130,7 +128,6 @@ class ComposeResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeRefineResult | ComposeGenerationResult:
         """Revise a plan for free or set generate=True to try 1 to 8 drafts. The default is 4."""
-        ...
 
     @overload
     def create(
@@ -146,7 +143,6 @@ class ComposeResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeScoreResult:
         """Check the draft text. The check ignores has_link and has_media."""
-        ...
 
     @overload
     def create(
@@ -163,7 +159,6 @@ class ComposeResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeWritingResult:
         """Reply to or quote a post by its text."""
-        ...
 
     @overload
     def create(
@@ -180,7 +175,6 @@ class ComposeResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeWritingResult:
         """Reply to or quote a post saved in your gallery."""
-        ...
 
     @overload
     def create(
@@ -197,7 +191,6 @@ class ComposeResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeWritingResult:
         """Rewrite a draft and compare its scores before and after the edit."""
-        ...
 
     @overload
     def create(
@@ -215,7 +208,6 @@ class ComposeResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeWritingResult:
         """Write 2 to 7 connected posts or 3 to 5 openings. Both default to 3."""
-        ...
 
     @required_args(["step", "topic"], ["step", "draft"], ["step", "target_text"], ["step", "tweet_id"])
     def create(
@@ -319,7 +311,6 @@ class AsyncComposeResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposePrepareResult | ComposeGenerationResult:
         """Plan a post for free or set generate=True to request drafts. Try 1 to 8 candidates, by default 4."""
-        ...
 
     @overload
     async def create(
@@ -337,7 +328,6 @@ class AsyncComposeResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeGenerationResult:
         """Request drafts even if generate is false. Try 1 to 8 candidates, by default 4."""
-        ...
 
     @overload
     async def create(
@@ -358,7 +348,6 @@ class AsyncComposeResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeRefineResult | ComposeGenerationResult:
         """Revise a plan for free or set generate=True to try 1 to 8 drafts. The default is 4."""
-        ...
 
     @overload
     async def create(
@@ -374,7 +363,6 @@ class AsyncComposeResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeScoreResult:
         """Check the draft text. The check ignores has_link and has_media."""
-        ...
 
     @overload
     async def create(
@@ -391,7 +379,6 @@ class AsyncComposeResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeWritingResult:
         """Reply to or quote a post by its text."""
-        ...
 
     @overload
     async def create(
@@ -408,7 +395,6 @@ class AsyncComposeResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeWritingResult:
         """Reply to or quote a post saved in your gallery."""
-        ...
 
     @overload
     async def create(
@@ -425,7 +411,6 @@ class AsyncComposeResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeWritingResult:
         """Rewrite a draft and compare its scores before and after the edit."""
-        ...
 
     @overload
     async def create(
@@ -443,7 +428,6 @@ class AsyncComposeResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeWritingResult:
         """Write 2 to 7 connected posts or 3 to 5 openings. Both default to 3."""
-        ...
 
     @required_args(["step", "topic"], ["step", "draft"], ["step", "target_text"], ["step", "tweet_id"])
     async def create(
