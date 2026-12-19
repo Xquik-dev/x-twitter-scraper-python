@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 import json
-from typing import Dict
+from typing import Dict, Optional
 
 import pytest
 
@@ -14,6 +14,7 @@ from x_twitter_scraper import XTwitterScraper, AsyncXTwitterScraper
 
 LINK_ID = "xlink_AAAAAAAAAAAAAAAA"
 ATTEMPT_ID = "xatt_0123456789abcdef0123456789abcdef"
+CHALLENGE_ID = "xch_8vGd8Y9JvH6dV0xA"
 RETURN_URL = "https://example.com/connected"
 LINK: Dict[str, object] = {
     "object": "x_account_connection_link",
@@ -37,6 +38,15 @@ PENDING: Dict[str, object] = {
     "id": ATTEMPT_ID,
     "status": "pending",
     "pollAfterMs": 1000,
+}
+CHALLENGE: Dict[str, object] = {
+    "object": "x_account_connection_challenge",
+    "id": CHALLENGE_ID,
+    "challengeId": CHALLENGE_ID,
+    "expiresAt": "2026-11-08T12:30:00Z",
+    "message": "Enter the code X sent to your email.",
+    "status": "requires_email_code",
+    "username": "your_x_username",
 }
 
 
@@ -161,41 +171,91 @@ def test_the_raw_and_streaming_wrappers_expose_the_links() -> None:
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
-async def test_accounts_send_the_attempt_id_and_read_a_pending_answer(asynchronous: bool) -> None:
-    request, created = await send_with_mock_transport(
-        lambda client: client.x.accounts.create(
-            email="account@example.invalid",
-            password="<ACCOUNT_PASSWORD>",
-            totp_secret="<TOTP_SECRET>",
-            username="your_x_username",
-            connection_attempt_id=ATTEMPT_ID,
-        ),
-        lambda client: client.x.accounts.create(
-            email="account@example.invalid",
-            password="<ACCOUNT_PASSWORD>",
-            totp_secret="<TOTP_SECRET>",
-            username="your_x_username",
-            connection_attempt_id=ATTEMPT_ID,
-        ),
-        PENDING,
-        asynchronous,
-        "POST",
-    )
+class TestConnectionResponses:
+    @pytest.mark.parametrize("response", [PENDING, CHALLENGE])
+    async def test_accounts_send_the_attempt_id_and_read_the_response(
+        self, asynchronous: bool, response: Dict[str, object]
+    ) -> None:
+        request, created = await send_with_mock_transport(
+            lambda client: client.x.accounts.create(
+                email="account@example.invalid",
+                password="<ACCOUNT_PASSWORD>",
+                totp_secret="<TOTP_SECRET>",
+                username="your_x_username",
+                connection_attempt_id=ATTEMPT_ID,
+            ),
+            lambda client: client.x.accounts.create(
+                email="account@example.invalid",
+                password="<ACCOUNT_PASSWORD>",
+                totp_secret="<TOTP_SECRET>",
+                username="your_x_username",
+                connection_attempt_id=ATTEMPT_ID,
+            ),
+            response,
+            asynchronous,
+            "POST",
+        )
 
-    assert json.loads(request.content)["connection_attempt_id"] == ATTEMPT_ID
-    assert created.status == "pending"
+        assert json.loads(request.content)["connection_attempt_id"] == ATTEMPT_ID
+        assert created.status == response["status"]
 
-    request, reauth = await send_with_mock_transport(
-        lambda client: client.x.accounts.reauth("42", password="<ACCOUNT_PASSWORD>", connection_attempt_id=ATTEMPT_ID),
-        lambda client: client.x.accounts.reauth("42", password="<ACCOUNT_PASSWORD>", connection_attempt_id=ATTEMPT_ID),
-        PENDING,
-        asynchronous,
-        "POST",
-    )
+        request, reauth = await send_with_mock_transport(
+            lambda client: client.x.accounts.reauth("42", password="<ACCOUNT_PASSWORD>", connection_attempt_id=ATTEMPT_ID),
+            lambda client: client.x.accounts.reauth("42", password="<ACCOUNT_PASSWORD>", connection_attempt_id=ATTEMPT_ID),
+            response,
+            asynchronous,
+            "POST",
+        )
 
-    assert json.loads(request.content) == {"password": "<ACCOUNT_PASSWORD>", "connection_attempt_id": ATTEMPT_ID}
-    assert reauth.status == "pending"
-    assert reauth.id == ATTEMPT_ID
+        assert json.loads(request.content) == {"password": "<ACCOUNT_PASSWORD>", "connection_attempt_id": ATTEMPT_ID}
+        assert reauth.status == response["status"]
+        if response is PENDING:
+            assert created.id == reauth.id == ATTEMPT_ID
+        else:
+            assert created.status == "requires_email_code"
+            assert reauth.status == "requires_email_code"
+            assert created.challenge_id == created.id == CHALLENGE_ID
+            assert reauth.challenge_id == reauth.id == CHALLENGE_ID
+
+    async def test_attempt_and_submit_return_the_email_challenge_id(self, asynchronous: bool) -> None:
+        _, attempt = await send_with_mock_transport(
+            lambda client: client.x.account_connection_attempts.retrieve(ATTEMPT_ID),
+            lambda client: client.x.account_connection_attempts.retrieve(ATTEMPT_ID),
+            CHALLENGE,
+            asynchronous,
+        )
+        assert attempt.status == "requires_email_code"
+        assert attempt.challenge_id == attempt.id == CHALLENGE_ID
+
+        _, submitted = await send_with_mock_transport(
+            lambda client: client.x.account_connection_challenges.submit(CHALLENGE_ID, email_code="123456"),
+            lambda client: client.x.account_connection_challenges.submit(CHALLENGE_ID, email_code="123456"),
+            CHALLENGE,
+            asynchronous,
+            "POST",
+        )
+        assert submitted.status == "requires_email_code"
+        assert submitted.challenge_id == submitted.id == CHALLENGE_ID
+
+    @pytest.mark.parametrize("wait", [None, 300000])
+    async def test_failed_attempt_reads_the_optional_retry_delay(self, asynchronous: bool, wait: Optional[int]) -> None:
+        failure: Dict[str, object] = {
+            "object": "x_account_connection_attempt",
+            "id": ATTEMPT_ID,
+            "status": "failed",
+            "error": "service_unavailable",
+            "retryable": True,
+        }
+        if wait is not None:
+            failure["retryAfterMs"] = wait
+        _, attempt = await send_with_mock_transport(
+            lambda client: client.x.account_connection_attempts.retrieve(ATTEMPT_ID),
+            lambda client: client.x.account_connection_attempts.retrieve(ATTEMPT_ID),
+            failure,
+            asynchronous,
+        )
+        assert attempt.status == "failed"
+        assert attempt.retry_after_ms == wait
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
