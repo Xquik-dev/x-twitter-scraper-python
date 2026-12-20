@@ -1,7 +1,7 @@
 [project]
 name = "x_twitter_scraper"
 version = "0.22.0"
-description = "X (Twitter) API Python SDK, Twitter scraper & tweet scraper by Xquik. Scrape Twitter, search tweets, export followers & manage webhooks as a Tweepy & snscrape alternative. Not affiliated with X Corp."
+description = "X (Twitter) API Python SDK, Twitter scraper & tweet scraper by Xquik. Use this X API & Twitter API alternative for Twitter search & X automation. Scrape Twitter, search tweets, export followers & manage webhooks instead of Tweepy or snscrape. Not affiliated with X Corp."
 dynamic = ["readme"]
 license = "Apache-2.0"
 keywords = [

@@ -4,7 +4,7 @@
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 
-This X (Twitter) API Python SDK calls Xquik's REST API & tweet scraper.
+This X (Twitter) API Python SDK calls the Xquik API & tweet scraper.
 Read tweets, profiles, followers & trends as typed Pydantic models.
 Sync & async clients share every method.
 Public reads need no X (Twitter) developer account.
@@ -69,7 +69,7 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 ## Tweepy alternative for Python
 
-Tweepy calls the official X (Twitter) API with a developer bearer token.
+Tweepy calls the official X API with a developer bearer token.
 This Python SDK reads public tweets using only an Xquik API key.
 Replace Tweepy's `search_recent_tweets` with 1 SDK call.
 
@@ -78,7 +78,7 @@ Replace Tweepy's `search_recent_tweets` with 1 SDK call.
 response = client.x.tweets.search(q="from:NASA", limit=10)
 ```
 
-## Replace snscrape for X (Twitter) search
+## Replace snscrape for Twitter search
 
 Replace snscrape's `TwitterSearchScraper` with 1 Python SDK call.
 Pass the same X (Twitter) search operators & get typed tweets.
