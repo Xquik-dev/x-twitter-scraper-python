@@ -1,17 +1,19 @@
 # X (Twitter) API Python SDK by Xquik
 
-[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)\
-[Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
-This Python SDK calls the Xquik API.
+[![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
-Use this X (Twitter) API Python SDK by Xquik to read tweets as Pydantic models.
+[Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
+
+This X (Twitter) API Python SDK calls Xquik's REST API & tweet scraper.
+Read tweets, profiles, followers & trends as typed Pydantic models.
 Sync & async clients share every method.
 Public reads need no X (Twitter) developer account.
 
-Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
+Xquik is the world's fastest & cheapest X (Twitter) scraper service.
+It delivers the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
-Xquik charges only for delivered, unique, filter-matching results and never pads rows.
-Xquik is independent and not affiliated with X Corp.
+Xquik charges only for delivered, unique, filter-matching results & never pads rows.
+Xquik is independent & not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
@@ -29,7 +31,8 @@ pip install x_twitter_scraper
 
 ## Search tweets with the Python X (Twitter) API
 
-Set `X_TWITTER_SCRAPER_API_KEY`, then run this search.
+Create an API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
+Set `X_TWITTER_SCRAPER_API_KEY`, then run this tweet search.
 
 ```python
 import os
@@ -65,21 +68,21 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 <!-- trust:end -->
 
-## Move from Tweepy
+## Tweepy alternative for Python
 
-Tweepy calls the official X API, which needs a developer account & bearer token.
-This SDK reads public X (Twitter) data with an Xquik API key.
-This call replaces a Tweepy `search_recent_tweets` call.
+Tweepy calls the official X (Twitter) API with a developer bearer token.
+This Python SDK reads public tweets using only an Xquik API key.
+Replace Tweepy's `search_recent_tweets` with 1 SDK call.
 
 ```python
 # Tweepy: client.search_recent_tweets(query="from:NASA", max_results=10)
 response = client.x.tweets.search(q="from:NASA", limit=10)
 ```
 
-## Replace snscrape for Twitter search
+## Replace snscrape for X (Twitter) search
 
-Code built on snscrape's `TwitterSearchScraper` maps to 1 SDK call.
-The SDK takes the same X (Twitter) search operators & returns typed tweets.
+Replace snscrape's `TwitterSearchScraper` with 1 Python SDK call.
+Pass the same X (Twitter) search operators & get typed tweets.
 
 ```python
 # snscrape: TwitterSearchScraper("from:NASA since:2026-10-01").get_items()
@@ -88,7 +91,7 @@ for tweet in response.tweets:
     print(tweet.id, tweet.text)
 ```
 
-## Common Twitter & X tasks
+## Common X (Twitter) API tasks
 
 | Task | REST route | Usage |
 | --- | --- | --- |
@@ -98,10 +101,10 @@ for tweet in response.tweets:
 | Scrape following accounts | `GET /x/users/{id}/following` | Use an extraction for complete datasets. |
 | Read a home timeline | `GET /x/timeline` | Connect an X account first. |
 | Export large X datasets | `POST /extractions` | Poll status, then download results. |
-| Run giveaway draws | `POST /draws` | Pick winners from post replies. |
-| Download or upload media | `/x/media/*` | Use typed file helpers. |
-| Monitor an account | `POST /monitors` | Deliver events through HMAC webhooks. |
-| Post or reply | `POST /x/tweets` | Confirm the account and payload. |
+| Run Twitter giveaway draws | `POST /draws` | Pick winners from post replies. |
+| Download or upload X (Twitter) media | `/x/media/*` | Use typed file helpers. |
+| Monitor X (Twitter) accounts | `POST /monitors` | Deliver events through HMAC webhooks. |
+| Post or reply | `POST /x/tweets` | Confirm the account & payload. |
 
 ## AI agent workflows with MCP
 
@@ -134,9 +137,9 @@ asyncio.run(main())
 
 Both clients expose the same resources and methods.
 
-### With aiohttp
+### Use aiohttp instead of httpx
 
-The async client uses `httpx`. Install `aiohttp` for an alternative backend.
+The async client uses `httpx` by default. Install `aiohttp` for an alternative backend.
 
 ```sh
 pip install x_twitter_scraper[aiohttp]
@@ -194,7 +197,7 @@ client.x.media.upload(
 )
 ```
 
-The async client uses the same interface and reads `PathLike` content asynchronously.
+The async client shares this interface & reads `PathLike` content asynchronously.
 
 ## Handling errors
 
@@ -243,8 +246,8 @@ The SDK uses these error classes.
 The SDK retries connection errors and HTTP 408, 409, 429, and 5xx responses.
 It uses exponential backoff and attempts 2 retries by default.
 
-Set `max_retries` to change or disable retries.
-Set it on the client, or on 1 request through `with_options`.
+Pass `max_retries` to change or disable retries.
+Configure it on the client or on 1 request through `with_options`.
 
 ```python
 from x_twitter_scraper import XTwitterScraper
@@ -261,9 +264,9 @@ client.with_options(max_retries=5).x.tweets.search(
 
 ### Timeouts
 
-Requests time out after 80 seconds, and connections after 5 seconds.
-Set a float or [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/#fine-tuning-the-configuration) through `timeout`.
-Set it on the client, or on 1 request through `with_options`.
+Requests time out after 80 seconds, & connections after 5 seconds.
+Pass a float or [`httpx.Timeout`](https://www.python-httpx.org/advanced/timeouts/#fine-tuning-the-configuration) to `timeout`.
+Configure it on the client or on 1 request through `with_options`.
 
 ```python
 import httpx
@@ -410,7 +413,7 @@ client = XTwitterScraper(
 )
 ```
 
-Use `with_options()` to replace it for one request.
+Use `with_options()` to replace it for 1 request.
 
 ```python
 from x_twitter_scraper import DefaultHttpxClient
@@ -462,11 +465,16 @@ print(x_twitter_scraper.__version__)
 ### Do I need an X (Twitter) developer account?
 
 No. Public reads need only an Xquik API key.
-Private reads & X account actions need a connected X account.
+Private reads & X (Twitter) account actions need a connected account.
 
 ### Is this the official X API?
 
 No. Xquik runs its own REST API. This SDK calls that API, not the official X API.
+
+### How does Xquik X (Twitter) API pricing work?
+
+Xquik charges only for delivered, unique, filter-matching results.
+See [Billing & Pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
 
 ## More Xquik tools
 
