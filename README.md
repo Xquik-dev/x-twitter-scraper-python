@@ -9,8 +9,7 @@ Read tweets, profiles, followers & trends as typed Pydantic models.
 Sync & async clients share every method.
 Public reads need no X (Twitter) developer account.
 
-Xquik is the world's fastest & cheapest X (Twitter) scraper service.
-It delivers the most complete X (Twitter) data.
+Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
 Xquik charges only for delivered, unique, filter-matching results & never pads rows.
 Xquik is independent & not affiliated with X Corp.
@@ -474,7 +473,7 @@ No. Xquik runs its own REST API. This SDK calls that API, not the official X API
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik charges only for delivered, unique, filter-matching results.
-See [Billing & Pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
+See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) for current plans & live prices.
 
 ## More Xquik tools
 
