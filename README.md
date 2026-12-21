@@ -69,8 +69,8 @@ Checked on 2026-12-14. See each number with its date & source on [xquik.com/en/b
 
 ## Tweepy alternative for Python
 
-Tweepy calls the official X API with a developer bearer token.
-This Python SDK reads public tweets using only an Xquik API key.
+Tweepy calls the official X API, which needs a developer account & bearer token.
+This Python SDK reads public tweets & public X (Twitter) data. It needs only an Xquik API key.
 Replace Tweepy's `search_recent_tweets` with 1 SDK call.
 
 ```python
@@ -90,7 +90,7 @@ for tweet in response.tweets:
     print(tweet.id, tweet.text)
 ```
 
-## Common X (Twitter) API tasks
+## Common Twitter & X tasks with the X (Twitter) API
 
 | Task | REST route | Usage |
 | --- | --- | --- |
@@ -464,7 +464,7 @@ print(x_twitter_scraper.__version__)
 ### Do I need an X (Twitter) developer account?
 
 No. Public reads need only an Xquik API key.
-Private reads & X (Twitter) account actions need a connected account.
+X account actions like posting & bookmarking need a connected X account.
 
 ### Is this the official X API?
 
