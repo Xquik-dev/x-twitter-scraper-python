@@ -22,3 +22,10 @@ class TweetListResponse(PaginatedTweets):
 
     Absent when every entry names a post.
     """
+
+    unprocessed_ids: Optional[List[str]] = None
+    """Requested post IDs skipped because your credits ran out, in request order.
+
+    They cost nothing. Retry them after adding credits. Absent when your credits
+    covered every post.
+    """
