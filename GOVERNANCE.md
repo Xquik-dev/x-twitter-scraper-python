@@ -50,7 +50,7 @@ Release tags must reference the reviewed default-branch commit.
 
 Python wheel and source archives must remain reproducible.
 
-## Maintainer Changes
+## Maintainer changes
 
 Sustained contributors may request maintainer consideration.
 
