@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'Xquik-dev/x-twitter-scraper-python' && github.event.deleted != true
+    if: github.repository == 'Xquik-dev/x-twitter-scraper-python' && github.ref_type == 'tag' && github.event.deleted != true
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -37,7 +37,7 @@ jobs:
         run: |
           git merge-base --is-ancestor HEAD origin/main
           version=$(uv version --short)
-          [[ "$GITHUB_REF" == refs/heads/main || "$GITHUB_REF" == "refs/tags/v$version" ]]
+          [[ "$GITHUB_REF" == "refs/tags/v$version" ]]
           grep -Fxq "__version__ = \"$version\"" src/x_twitter_scraper/_version.py
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -59,6 +59,7 @@ jobs:
 
   publish:
     needs: build
+    environment: pypi
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
