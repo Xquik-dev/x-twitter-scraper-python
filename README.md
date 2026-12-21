@@ -9,6 +9,7 @@ It is a typed Python client for the Xquik X (Twitter) data API.
 Use this Python X (Twitter) scraper to scrape tweets & export Twitter followers.
 Read tweets, profiles, followers & trends as typed Pydantic models.
 Monitor X (Twitter) account updates & receive X (Twitter) webhook events.
+Run tweet scraper jobs, bulk follower exports, and Twitter automation from scripts or services.
 Sync & async clients share every method.
 Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, with 0 credits charged on empty searches, failed calls, or filtered rows.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account or connected X account.
@@ -151,7 +152,8 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 Use the typed REST SDK in application code, or connect AI agents to the hosted Streamable HTTP remote MCP server at `https://xquik.com/mcp`.
 Code Mode exposes 4 tools (`docs`, `search`, `execute`, and `whoami`) by default.
 Claude connects at `https://xquik.com/mcp?app=claude` and ChatGPT connects at `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
-Cursor, Windsurf, and Codex connect at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
+Cursor and Windsurf connect at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
+Codex connects at `https://xquik.com/mcp` with `XQUIK_API_KEY`.
 For public documentation search, use the Docs MCP server at `https://docs.xquik.com/mcp`.
 AI agents can report bugs or request features through MCP or `POST /api/v1/support/tickets` (`client.support.tickets.create`).
 Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for setup details.
@@ -159,7 +161,9 @@ Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for setup details.
 ## Guest wallets & MPP accountless access
 
 Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund USD 10 to USD 250 with no signup.
-They cover eligible public reads at USD 0.00015 per result, including tweet search (`GET /x/tweets/search`), user timelines, profiles, followers, replies, lists, communities, trends, articles, and the 6 POST analysis routes.
+They cover eligible public reads, including tweet search (`GET /x/tweets/search`), user timelines, profiles, followers, replies, lists, communities, trends, articles, and the 6 POST analysis routes.
+Standard reads cost 1 credit per result, or USD 0.00015.
+Analyzed posts cost 2 credits, or USD 0.0003, and articles cost 5 credits, or USD 0.00075.
 
 Generate a cryptographically random UUID v4 `Idempotency-Key` before creating a wallet checkout.
 
@@ -191,6 +195,8 @@ if status.usable:
     page = guest_client.x.tweets.search(q="from:NASA", limit=10)
 ```
 
+Keep `api_key` and `X_TWITTER_SCRAPER_API_KEY` unset on a Guest Wallet client.
+When both credentials are set, the SDK sends both headers and the API reads `x-api-key` first.
 Keep guest keys and creation `Idempotency-Key` values out of source code, URLs, and logs.
 
 Direct MPP HTTP 402 with Tempo USDC covers only the 21 fixed-price `GET` operations marked with `x-payment-info` in `openapi.yaml`.
@@ -575,10 +581,11 @@ Xquik offers no free tier on marketplaces such as Apify Store or RapidAPI.
 | Pro | USD 99 a month | 770,000 credits | Unused credits carry over |
 | Business | USD 199 a month | 1,670,000 credits | Up to 20% discount vs PAYG, unused credits carry over |
 
-Standard public reads cost 1 credit per returned tweet, profile, or follower.
-Articles cost 5 credits, and AI-analyzed posts cost 2 credits.
+Standard public reads cost 1 credit per returned tweet, profile, or follower, or USD 0.00015 on pay-as-you-go top-ups.
+Articles cost 5 credits, or USD 0.00075, and AI-analyzed posts cost 2 credits, or USD 0.0003.
 Posts and replies cost 30 credits, and attached media adds 2 credits per started MB.
 Direct messages, media uploads, and standard write actions cost 10 credits.
+X sign-in costs 10 credits when a write needs a fresh sign-in.
 Active monitors cost 30 credits per active monitor-hour, check every second, and include unlimited monitor slots.
 See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for live X (Twitter) API cost.
 
