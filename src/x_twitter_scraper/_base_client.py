@@ -715,12 +715,24 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         return f"stainless-python-retry-{uuid.uuid4()}"
 
 
+def _scope_redirect_headers(response: httpx.Response, redirect: httpx.Request) -> httpx.Request:
+    target = redirect.url
+    if any(hop.url.scheme != target.scheme or hop.url.netloc != target.netloc for hop in (response, *response.history)):
+        for name in ("x-api-key", "Authorization", "Idempotency-Key", "Proxy-Authorization", "Cookie"):
+            redirect.headers.pop(name, None)
+    return redirect
+
+
 class _DefaultHttpxClient(httpx.Client):
     def __init__(self, **kwargs: Any) -> None:
         kwargs.setdefault("timeout", DEFAULT_TIMEOUT)
         kwargs.setdefault("limits", DEFAULT_CONNECTION_LIMITS)
         kwargs.setdefault("follow_redirects", True)
         super().__init__(**kwargs)
+
+    @override
+    def _build_redirect_request(self, request: httpx.Request, response: httpx.Response) -> httpx.Request:
+        return _scope_redirect_headers(response, super()._build_redirect_request(request, response))
 
 
 if TYPE_CHECKING:
@@ -1182,6 +1194,10 @@ class _DefaultAsyncHttpxClient(httpx.AsyncClient):
         kwargs.setdefault("follow_redirects", True)
         super().__init__(**kwargs)
 
+    @override
+    def _build_redirect_request(self, request: httpx.Request, response: httpx.Response) -> httpx.Request:
+        return _scope_redirect_headers(response, super()._build_redirect_request(request, response))
+
 
 try:
     import httpx_aiohttp
@@ -1199,6 +1215,10 @@ else:
             kwargs.setdefault("follow_redirects", True)
 
             super().__init__(**kwargs)
+
+        @override
+        def _build_redirect_request(self, request: httpx.Request, response: httpx.Response) -> httpx.Request:
+            return _scope_redirect_headers(response, super()._build_redirect_request(request, response))
 
 
 if TYPE_CHECKING:
