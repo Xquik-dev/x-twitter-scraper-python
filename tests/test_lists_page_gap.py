@@ -4,46 +4,78 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Tuple, Optional
+import json
+from http import HTTPStatus
 
 import pytest
 
-from tests.utils import send_with_mock_transport
+from x_twitter_scraper import XTwitterScraper, AsyncXTwitterScraper
+from tests.mock_api_server import RESPONSES
+from x_twitter_scraper.types.x import (
+    UserRetrieveListsResponse,
+    ListRetrieveSearchResponse,
+    UserRetrieveListMembershipsResponse,
+)
 
-READS: List[Tuple[str, Dict[str, object], str]] = [
-    ("x.lists.retrieve_search", {"q": "nasa"}, "/api/v1/x/lists/search"),
-    ("x.users.retrieve_lists", {"id": "44"}, "/api/v1/x/users/44/lists"),
-    ("x.users.retrieve_list_memberships", {"id": "44"}, "/api/v1/x/users/44/list-memberships"),
-]
-
-
-def call(client: object, method: str, arguments: Dict[str, object]) -> Any:
-    target: Any = client
-    for name in method.split("."):
-        target = getattr(target, name)
-    return target(**arguments)
+pytestmark = pytest.mark.parametrize(
+    ("extra", "expected"), [({}, None), ({"hasGap": True}, True), ({"hasGap": "true"}, None)]
+)
 
 
-@pytest.mark.parametrize("asynchronous", [False, True])
-@pytest.mark.parametrize(("method", "arguments", "path"), READS)
-@pytest.mark.parametrize(("gap", "expected"), [({"hasGap": True}, True), ({}, None)])
-async def test_a_lists_page_says_when_list_details_failed_to_load(
-    method: str,
-    arguments: Dict[str, object],
-    path: str,
-    gap: Dict[str, object],
-    expected: Optional[bool],
-    asynchronous: bool,
+def page_body(list_id: str, extra: dict[str, object]) -> dict[str, object]:
+    return {
+        "lists": [{"id": list_id, "name": "NASA Centers"}],
+        "has_next_page": False,
+        "next_cursor": "",
+        **extra,
+    }
+
+
+@pytest.fixture(autouse=True)
+def list_pages(monkeypatch: pytest.MonkeyPatch, extra: dict[str, object]) -> None:
+    for model, list_id in (
+        (ListRetrieveSearchResponse, "11"),
+        (UserRetrieveListsResponse, "22"),
+        (UserRetrieveListMembershipsResponse, "33"),
+    ):
+        body = page_body(list_id, extra)
+        monkeypatch.setitem(RESPONSES, model, (HTTPStatus.OK, json.dumps(body).encode(), "application/json"))
+
+
+def assert_pages(
+    search: ListRetrieveSearchResponse,
+    owned: UserRetrieveListsResponse,
+    memberships: UserRetrieveListMembershipsResponse,
+    extra: dict[str, object],
+    expected: bool | None,
 ) -> None:
-    page = {"lists": [{"id": "4143408", "name": "NASA Centers"}], "has_next_page": False, "next_cursor": ""}
+    for page, list_id in ((search, "11"), (owned, "22"), (memberships, "33")):
+        assert page.has_gap is expected
+        assert [(item.id, item.member_count) for item in page.lists] == [(list_id, None)]
+        assert page.to_dict() == page_body(list_id, extra)
 
-    request, result = await send_with_mock_transport(
-        lambda client: call(client, method, arguments),
-        lambda client: call(client, method, arguments),
-        {**page, **gap},
-        asynchronous,
+
+@pytest.mark.parametrize("client", [False, True], indirect=True, ids=["loose", "strict"])
+def test_list_pages(client: XTwitterScraper, extra: dict[str, object], expected: bool | None) -> None:
+    assert_pages(
+        client.x.lists.retrieve_search(q="nasa"),
+        client.x.users.retrieve_lists(id="44"),
+        client.x.users.retrieve_list_memberships(id="44"),
+        extra,
+        expected,
     )
 
-    assert request.url.path == path
-    assert result.has_gap is expected
-    assert [(found.id, found.member_count) for found in result.lists] == [("4143408", None)]
+
+@pytest.mark.parametrize(
+    "async_client", [False, True, {"http_client": "aiohttp"}], indirect=True, ids=["loose", "strict", "aiohttp"]
+)
+async def test_async_list_pages(
+    async_client: AsyncXTwitterScraper, extra: dict[str, object], expected: bool | None
+) -> None:
+    assert_pages(
+        await async_client.x.lists.retrieve_search(q="nasa"),
+        await async_client.x.users.retrieve_lists(id="44"),
+        await async_client.x.users.retrieve_list_memberships(id="44"),
+        extra,
+        expected,
+    )

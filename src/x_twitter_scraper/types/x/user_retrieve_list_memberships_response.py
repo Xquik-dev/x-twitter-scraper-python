@@ -4,11 +4,11 @@
 
 from typing import List, Optional
 from datetime import datetime
-from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from ._list_page import ListPage
 from ..shared.user_profile import UserProfile
 
 __all__ = [
@@ -195,7 +195,7 @@ class XList(BaseModel):
     """List page on x.com."""
 
 
-class UserRetrieveListMembershipsResponse(BaseModel):
+class UserRetrieveListMembershipsResponse(ListPage):
     """One page of public X Lists.
 
     Follow next_cursor while the response reports more pages. Each returned List costs 1 credit.
@@ -206,12 +206,6 @@ class UserRetrieveListMembershipsResponse(BaseModel):
     lists: List[XList]
 
     next_cursor: str
-
-    has_gap: Optional[Literal[True]] = FieldInfo(alias="hasGap", default=None)
-    """
-    Present and true when a temporary failure kept the details of at least one
-    returned List from loading, so some of its optional fields may be missing.
-    """
 
     next_step: Optional[str] = None
     """What to do next.
