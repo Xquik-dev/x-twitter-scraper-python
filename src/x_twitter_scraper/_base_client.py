@@ -716,7 +716,6 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
 
 def _scope_redirect_headers(response: httpx.Response, redirect: httpx.Request) -> httpx.Request:
-    # HTTPX reapplies cookies from its jar on every hop, even after a change of origin.
     target = redirect.url
     if any(hop.url.scheme != target.scheme or hop.url.netloc != target.netloc for hop in (response, *response.history)):
         for name in ("x-api-key", "Authorization", "Idempotency-Key", "Proxy-Authorization", "Cookie"):
