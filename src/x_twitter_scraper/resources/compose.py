@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any, cast
 from typing_extensions import Literal, overload
 
@@ -21,9 +22,36 @@ from .._response import (
     async_to_streamed_response_wrapper,
 )
 from .._base_client import make_request_options
-from ..types.compose_create_response import ComposeCreateResponse
+from ..types.compose_create_response import (
+    ComposeScoreResult,
+    ComposeRefineResult,
+    ComposePrepareResult,
+    ComposeWritingResult,
+    ComposeCreateResponse,
+    ComposeGenerationResult,
+)
 
 __all__ = ["ComposeResource", "AsyncComposeResource"]
+
+
+def _validate_options(
+    step: str,
+    candidate_count: int | Omit,
+    count: int | Omit,
+    target_text: str | Omit,
+    tweet_id: str | Omit,
+) -> None:
+    if step in ("reply", "quote"):
+        if isinstance(target_text, Omit) == isinstance(tweet_id, Omit):
+            raise ValueError("Provide exactly one of target_text or tweet_id")
+        if isinstance(tweet_id, str) and not re.fullmatch(r"[1-9][0-9]{0,18}", tweet_id):
+            raise ValueError("tweet_id must have 1 to 19 digits and no leading zero")
+    if not isinstance(candidate_count, Omit) and (type(candidate_count) is not int or not 1 <= candidate_count <= 8):
+        raise ValueError("candidate_count must be an integer from 1 to 8")
+    if not isinstance(count, Omit):
+        low, high = (2, 7) if step == "thread" else (3, 5)
+        if type(count) is not int or not low <= count <= high:
+            raise ValueError(f"count must be an integer from {low} to {high} for {step}")
 
 
 class ComposeResource(SyncAPIResource):
@@ -55,117 +83,142 @@ class ComposeResource(SyncAPIResource):
         topic: str,
         goal: Literal["engagement", "followers", "authority", "conversation"] | Omit = omit,
         style_username: str | Omit = omit,
+        generate: bool | Omit = omit,
+        candidate_count: int | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ComposeCreateResponse:
-        """Uses xai-org/x-algorithm facts to compose and refine text.
-
-        Score checks text. It
-        never predicts reach or engagement.
-
-        Args:
-          topic: Subject for the post.
-
-          goal: User goal used for one follow-up question.
-
-          style_username: Username from a style analysis saved to this account.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        ...
+    ) -> ComposePrepareResult | ComposeGenerationResult:
+        """Plan a post for free or set generate=True to request drafts. Try 1 to 8 candidates, by default 4."""
 
     @overload
     def create(
         self,
         *,
-        goal: Literal["engagement", "followers", "authority", "conversation"],
-        step: Literal["refine"],
-        tone: str,
+        step: Literal["generate"],
         topic: str,
+        goal: Literal["engagement", "followers", "authority", "conversation"] | Omit = omit,
+        style_username: str | Omit = omit,
+        generate: bool | Omit = omit,
+        candidate_count: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeGenerationResult:
+        """Request drafts even if generate is false. Try 1 to 8 candidates, by default 4."""
+
+    @overload
+    def create(
+        self,
+        *,
+        step: Literal["refine"],
+        topic: str,
+        goal: Literal["engagement", "followers", "authority", "conversation"],
+        tone: str,
         additional_context: str | Omit = omit,
         call_to_action: str | Omit = omit,
         media_type: Literal["photo", "video", "none"] | Omit = omit,
+        generate: bool | Omit = omit,
+        candidate_count: int | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ComposeCreateResponse:
-        """Uses xai-org/x-algorithm facts to compose and refine text.
-
-        Score checks text. It
-        never predicts reach or engagement.
-
-        Args:
-          goal: User goal interpreted against published ranking signals.
-
-          tone: Requested writing tone.
-
-          topic: Subject to refine into a post.
-
-          additional_context: Audience, constraints, sources, or other writing context.
-
-          call_to_action: Specific action the draft should request.
-
-          media_type: Planned media type.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        ...
+    ) -> ComposeRefineResult | ComposeGenerationResult:
+        """Revise a plan for free or set generate=True to try 1 to 8 drafts. The default is 4."""
 
     @overload
     def create(
         self,
         *,
-        draft: str,
         step: Literal["score"],
+        draft: str,
         has_link: bool | Omit = omit,
         has_media: bool | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ComposeCreateResponse:
-        """Uses xai-org/x-algorithm facts to compose and refine text.
+    ) -> ComposeScoreResult:
+        """Check the draft text. The check ignores has_link and has_media."""
 
-        Score checks text. It
-        never predicts reach or engagement.
-
-        Args:
-          draft: Full post text. The endpoint never assigns a ranking score.
-
-          has_link: Accepted for backward compatibility. No guidance uses it.
-
-          has_media: Accepted for backward compatibility. Text checks ignore this field.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        ...
-
-    @required_args(["step", "topic"], ["goal", "step", "tone", "topic"], ["draft", "step"])
+    @overload
     def create(
         self,
         *,
-        step: Literal["compose"] | Literal["refine"] | Literal["score"],
+        step: Literal["reply", "quote"],
+        target_text: str,
+        additional_context: str | Omit = omit,
+        style_username: str | Omit = omit,
+        tone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeWritingResult:
+        """Reply to or quote a post by its text."""
+
+    @overload
+    def create(
+        self,
+        *,
+        step: Literal["reply", "quote"],
+        tweet_id: str,
+        additional_context: str | Omit = omit,
+        style_username: str | Omit = omit,
+        tone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeWritingResult:
+        """Reply to or quote a post saved in your gallery."""
+
+    @overload
+    def create(
+        self,
+        *,
+        step: Literal["humanize"],
+        draft: str,
+        additional_context: str | Omit = omit,
+        style_username: str | Omit = omit,
+        tone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeWritingResult:
+        """Rewrite a draft and compare its scores before and after the edit."""
+
+    @overload
+    def create(
+        self,
+        *,
+        step: Literal["thread", "hooks"],
+        topic: str,
+        count: int | Omit = omit,
+        additional_context: str | Omit = omit,
+        style_username: str | Omit = omit,
+        tone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeWritingResult:
+        """Write 2 to 7 connected posts or 3 to 5 openings. Both default to 3."""
+
+    @required_args(["step", "topic"], ["step", "draft"], ["step", "target_text"], ["step", "tweet_id"])
+    def create(
+        self,
+        *,
+        step: Literal["compose", "generate", "refine", "score", "reply", "quote", "humanize", "thread", "hooks"],
+        generate: bool | Omit = omit,
+        candidate_count: int | Omit = omit,
+        target_text: str | Omit = omit,
+        tweet_id: str | Omit = omit,
+        count: int | Omit = omit,
         topic: str | Omit = omit,
         goal: Literal["engagement", "followers", "authority", "conversation"] | Omit = omit,
         style_username: str | Omit = omit,
@@ -181,6 +234,13 @@ class ComposeResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeCreateResponse:
+        """Plan or check a post for free. Each complete generation costs 1 credit.
+
+        Use generate or set generate=True on compose or refine to request drafts.
+        Choose reply or quote with either target_text or a saved tweet_id.
+        Use humanize for a rewrite, thread for connected posts or hooks for openings.
+        """
+        _validate_options(step, candidate_count, count, target_text, tweet_id)
         return cast(
             ComposeCreateResponse,
             self._post(
@@ -188,6 +248,11 @@ class ComposeResource(SyncAPIResource):
                 body=maybe_transform(
                     {
                         "step": step,
+                        "generate": generate,
+                        "candidate_count": candidate_count,
+                        "target_text": target_text,
+                        "tweet_id": tweet_id,
+                        "count": count,
                         "topic": topic,
                         "goal": goal,
                         "style_username": style_username,
@@ -238,117 +303,142 @@ class AsyncComposeResource(AsyncAPIResource):
         topic: str,
         goal: Literal["engagement", "followers", "authority", "conversation"] | Omit = omit,
         style_username: str | Omit = omit,
+        generate: bool | Omit = omit,
+        candidate_count: int | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ComposeCreateResponse:
-        """Uses xai-org/x-algorithm facts to compose and refine text.
-
-        Score checks text. It
-        never predicts reach or engagement.
-
-        Args:
-          topic: Subject for the post.
-
-          goal: User goal used for one follow-up question.
-
-          style_username: Username from a style analysis saved to this account.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        ...
+    ) -> ComposePrepareResult | ComposeGenerationResult:
+        """Plan a post for free or set generate=True to request drafts. Try 1 to 8 candidates, by default 4."""
 
     @overload
     async def create(
         self,
         *,
-        goal: Literal["engagement", "followers", "authority", "conversation"],
-        step: Literal["refine"],
-        tone: str,
+        step: Literal["generate"],
         topic: str,
+        goal: Literal["engagement", "followers", "authority", "conversation"] | Omit = omit,
+        style_username: str | Omit = omit,
+        generate: bool | Omit = omit,
+        candidate_count: int | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeGenerationResult:
+        """Request drafts even if generate is false. Try 1 to 8 candidates, by default 4."""
+
+    @overload
+    async def create(
+        self,
+        *,
+        step: Literal["refine"],
+        topic: str,
+        goal: Literal["engagement", "followers", "authority", "conversation"],
+        tone: str,
         additional_context: str | Omit = omit,
         call_to_action: str | Omit = omit,
         media_type: Literal["photo", "video", "none"] | Omit = omit,
+        generate: bool | Omit = omit,
+        candidate_count: int | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ComposeCreateResponse:
-        """Uses xai-org/x-algorithm facts to compose and refine text.
-
-        Score checks text. It
-        never predicts reach or engagement.
-
-        Args:
-          goal: User goal interpreted against published ranking signals.
-
-          tone: Requested writing tone.
-
-          topic: Subject to refine into a post.
-
-          additional_context: Audience, constraints, sources, or other writing context.
-
-          call_to_action: Specific action the draft should request.
-
-          media_type: Planned media type.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        ...
+    ) -> ComposeRefineResult | ComposeGenerationResult:
+        """Revise a plan for free or set generate=True to try 1 to 8 drafts. The default is 4."""
 
     @overload
     async def create(
         self,
         *,
-        draft: str,
         step: Literal["score"],
+        draft: str,
         has_link: bool | Omit = omit,
         has_media: bool | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> ComposeCreateResponse:
-        """Uses xai-org/x-algorithm facts to compose and refine text.
+    ) -> ComposeScoreResult:
+        """Check the draft text. The check ignores has_link and has_media."""
 
-        Score checks text. It
-        never predicts reach or engagement.
-
-        Args:
-          draft: Full post text. The endpoint never assigns a ranking score.
-
-          has_link: Accepted for backward compatibility. No guidance uses it.
-
-          has_media: Accepted for backward compatibility. Text checks ignore this field.
-
-          extra_headers: Send extra headers
-
-          extra_query: Add additional query parameters to the request
-
-          extra_body: Add additional JSON properties to the request
-
-          timeout: Override the client-level default timeout for this request, in seconds
-        """
-        ...
-
-    @required_args(["step", "topic"], ["goal", "step", "tone", "topic"], ["draft", "step"])
+    @overload
     async def create(
         self,
         *,
-        step: Literal["compose"] | Literal["refine"] | Literal["score"],
+        step: Literal["reply", "quote"],
+        target_text: str,
+        additional_context: str | Omit = omit,
+        style_username: str | Omit = omit,
+        tone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeWritingResult:
+        """Reply to or quote a post by its text."""
+
+    @overload
+    async def create(
+        self,
+        *,
+        step: Literal["reply", "quote"],
+        tweet_id: str,
+        additional_context: str | Omit = omit,
+        style_username: str | Omit = omit,
+        tone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeWritingResult:
+        """Reply to or quote a post saved in your gallery."""
+
+    @overload
+    async def create(
+        self,
+        *,
+        step: Literal["humanize"],
+        draft: str,
+        additional_context: str | Omit = omit,
+        style_username: str | Omit = omit,
+        tone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeWritingResult:
+        """Rewrite a draft and compare its scores before and after the edit."""
+
+    @overload
+    async def create(
+        self,
+        *,
+        step: Literal["thread", "hooks"],
+        topic: str,
+        count: int | Omit = omit,
+        additional_context: str | Omit = omit,
+        style_username: str | Omit = omit,
+        tone: str | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> ComposeWritingResult:
+        """Write 2 to 7 connected posts or 3 to 5 openings. Both default to 3."""
+
+    @required_args(["step", "topic"], ["step", "draft"], ["step", "target_text"], ["step", "tweet_id"])
+    async def create(
+        self,
+        *,
+        step: Literal["compose", "generate", "refine", "score", "reply", "quote", "humanize", "thread", "hooks"],
+        generate: bool | Omit = omit,
+        candidate_count: int | Omit = omit,
+        target_text: str | Omit = omit,
+        tweet_id: str | Omit = omit,
+        count: int | Omit = omit,
         topic: str | Omit = omit,
         goal: Literal["engagement", "followers", "authority", "conversation"] | Omit = omit,
         style_username: str | Omit = omit,
@@ -364,6 +454,13 @@ class AsyncComposeResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ComposeCreateResponse:
+        """Plan or check a post for free. Each complete generation costs 1 credit.
+
+        Use generate or set generate=True on compose or refine to request drafts.
+        Choose reply or quote with either target_text or a saved tweet_id.
+        Use humanize for a rewrite, thread for connected posts or hooks for openings.
+        """
+        _validate_options(step, candidate_count, count, target_text, tweet_id)
         return cast(
             ComposeCreateResponse,
             await self._post(
@@ -371,6 +468,11 @@ class AsyncComposeResource(AsyncAPIResource):
                 body=await async_maybe_transform(
                     {
                         "step": step,
+                        "generate": generate,
+                        "candidate_count": candidate_count,
+                        "target_text": target_text,
+                        "tweet_id": tweet_id,
+                        "count": count,
                         "topic": topic,
                         "goal": goal,
                         "style_username": style_username,
