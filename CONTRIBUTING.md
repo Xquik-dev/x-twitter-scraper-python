@@ -231,6 +231,12 @@ Follow [SECURITY.md](SECURITY.md) for private reporting.
 
 ## Releases
 
+GitHub Actions in this repository runs only [Release](.github/workflows/release.yml) on `v*` tags and `workflow_dispatch`.
+All pull request and pre-release checks run through `bin/check-local`.
+Every action in `release.yml` is pinned to a full 40-character commit SHA.
+Default `GITHUB_TOKEN` permissions stay disabled (`permissions: {}`), and build and verification jobs request only `contents: read`.
+Only the `publish` job requests `id-token: write` for PyPI OIDC Trusted Publishing with no stored API token.
+
 First merge a release commit into `main`.
 That commit sets the version in `pyproject.toml` and `src/x_twitter_scraper/_version.py`.
 It also adds a matching `CHANGELOG.md` section.

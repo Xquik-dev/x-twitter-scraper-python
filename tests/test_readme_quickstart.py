@@ -58,3 +58,108 @@ def test_readme_quickstart_search(respx_mock: MockRouter) -> None:
     assert result.has_next_page is False
     assert len(result.tweets) == 1
     assert result.tweets[0].text == "Hello from Elon"
+
+
+@pytest.mark.respx(base_url=base_url)
+def test_readme_timeline_uses_page_size(respx_mock: MockRouter) -> None:
+    route = respx_mock.get("/x/users/NASA/tweets").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "has_next_page": False,
+                "next_cursor": "",
+                "tweets": [
+                    {
+                        "id": "2",
+                        "bookmarkCount": 0,
+                        "likeCount": 10,
+                        "quoteCount": 0,
+                        "replyCount": 1,
+                        "retweetCount": 2,
+                        "text": "Hello from NASA",
+                        "viewCount": 50,
+                    }
+                ],
+            },
+        )
+    )
+
+    with XTwitterScraper(
+        base_url=base_url,
+        api_key="My API Key",
+    ) as client:
+        result = client.x.users.retrieve_tweets("NASA", page_size=20)
+
+    assert route.called
+
+    request = route.calls.last.request
+
+    assert request.method == "GET"
+    assert request.url.path == "/x/users/NASA/tweets"
+    assert request.url.params["pageSize"] == "20"
+
+    assert result.has_next_page is False
+    assert len(result.tweets) == 1
+    assert result.tweets[0].text == "Hello from NASA"
+
+
+@pytest.mark.respx(base_url=base_url)
+def test_readme_guest_wallet_create_and_status(respx_mock: MockRouter) -> None:
+    create_route = respx_mock.post("/guest-wallets").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "account_required": False,
+                "amount": {"amount_minor": 1000, "currency": "usd"},
+                "api_key": "My Bearer Token",
+                "authorization": {"header": "Authorization", "scheme": "Bearer"},
+                "checkout_url": "https://checkout.example.com/session/1",
+                "credential_notice": (
+                    "Store api_key and the Idempotency-Key securely before sharing checkout_url. "
+                    "No email recovery is available."
+                ),
+                "credits": "66666",
+                "expires_at": "2026-12-21T18:00:00Z",
+                "instructions": "Complete checkout, then poll status_url.",
+                "poll_after_seconds": 2,
+                "purchase_id": "gp_1",
+                "requires_user_interaction": True,
+                "status": "pending",
+                "status_url": "https://xquik.com/api/v1/guest-wallets/status",
+                "wallet_id": "gw_1",
+            },
+        )
+    )
+    status_route = respx_mock.get("/guest-wallets/status").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "balance": "66666",
+                "scope": "paid_reads",
+                "status": "active",
+                "usable": True,
+                "wallet_id": "gw_1",
+            },
+        )
+    )
+
+    with XTwitterScraper(base_url=base_url) as anon_client:
+        wallet = anon_client.guest_wallets.create(
+            amount_minor=1000,
+            currency="usd",
+            idempotency_key="00000000-0000-4000-8000-000000000001",
+        )
+
+    assert create_route.called
+    create_request = create_route.calls.last.request
+    assert create_request.headers["Idempotency-Key"] == "00000000-0000-4000-8000-000000000001"
+    assert "x-api-key" not in create_request.headers
+    assert wallet.wallet_id == "gw_1"
+
+    with XTwitterScraper(base_url=base_url, bearer_token=wallet.api_key) as guest_client:
+        status = guest_client.guest_wallets.retrieve_status()
+
+    assert status_route.called
+    status_request = status_route.calls.last.request
+    assert status_request.headers["Authorization"] == "Bearer My Bearer Token"
+    assert status.usable is True

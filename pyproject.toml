@@ -1,7 +1,7 @@
 [project]
 name = "x_twitter_scraper"
 version = "0.22.0"
-description = "X (Twitter) API Python SDK, X (Twitter) data API & Twitter scraper by Xquik from $0.00015 per result. Replace Tweepy or snscrape for Twitter search, tweet scraper jobs, follower exports, webhooks & Twitter automation. Not affiliated with X Corp."
+description = "X (Twitter) API Python SDK, X (Twitter) data API & Twitter scraper by Xquik from USD 0.00015 per result. Replace Tweepy, snscrape, or TwitterAPI.io for Twitter search, timelines, followers, webhooks & automation. Not affiliated with X Corp."
 dynamic = ["readme"]
 license = "Apache-2.0"
 keywords = [
@@ -12,7 +12,9 @@ keywords = [
   "scrape twitter",
   "twitter api python",
   "twitter api for python",
+  "python twitter api",
   "twitter scraper python",
+  "python twitter scraper",
   "twitter python",
   "x api python",
   "twitter data api",
@@ -21,11 +23,18 @@ keywords = [
   "twitter api alternative",
   "tweepy alternative",
   "snscrape alternative",
+  "twitterapi.io",
+  "twitterapi.io alternative",
+  "twitter api pricing",
+  "x api pricing",
   "twitter sdk",
   "pay per use",
   "guest wallets",
   "mpp",
   "mcp",
+  "remote mcp",
+  "twitter mcp",
+  "x mcp",
   "xquik",
 ]
 authors = [
