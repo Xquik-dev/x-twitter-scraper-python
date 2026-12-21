@@ -4,7 +4,7 @@ Read [GOVERNANCE.md](GOVERNANCE.md) before proposing major changes.
 
 Follow the shared [Xquik contribution policy][contribution-policy].
 
-## Set Up
+## Set up
 
 Install uv 0.13.1 or newer, then run these commands.
 
@@ -47,7 +47,7 @@ Keep the other headers that `platform_headers` in `src/x_twitter_scraper/_base_c
 
 Follow [Releases](#releases) to publish with GitHub Actions or a local Mac.
 
-## Verify Changes
+## Verify changes
 
 Run focused tests while editing.
 
@@ -208,7 +208,7 @@ The check reads the spec the same way as API coverage, including `XQUIK_OPENAPI_
 XQUIK_OPENAPI_SPEC=/path/to/openapi.json uv run --locked --all-extras python -m scripts.check_api_fields
 ```
 
-## Build From Source
+## Build from source
 
 Build both public distributions.
 
@@ -223,7 +223,7 @@ Install the wheel inside a clean environment for integration testing.
 Use clear Conventional Commit subjects and sign commits with `git commit --signoff`.
 Follow the shared [review policy][review-policy].
 
-## Report Security Issues
+## Report security issues
 
 Never disclose suspected vulnerabilities in public issues.
 
