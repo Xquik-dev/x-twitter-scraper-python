@@ -571,6 +571,7 @@ This SDK calls that API & tweet scraper, not the official X API.
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik is the cheapest X (Twitter) API and scraper per unique, delivered, filter-matching result.
+Compared with the official X API at $0.005/post ($5.00/1k), Xquik bills $0.00015 per unique, delivered, filter-matching post or tweet ($0.15 per 1,000) on pay-as-you-go top-ups.
 Empty searches, failed calls, retries, duplicates, and non-matching filtered rows cost 0 credits.
 Xquik offers no free tier on marketplaces such as Apify Store or RapidAPI.
 
@@ -610,6 +611,27 @@ Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-l
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X API & Twitter scraper](https://xquik.com), [X (Twitter) API docs](https://docs.xquik.com/api-reference/overview) & [docs source](https://github.com/Xquik-dev/xquik-docs).
 - [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+
+## Support tickets
+
+Report bugs or request features from scripts or AI agents through MCP or `POST /api/v1/support/tickets` (`client.support.tickets.create`).
+Opening and replying to support tickets costs 0 credits.
+Pass a unique `idempotency_key` so safe retries return the original ticket.
+
+```python
+import uuid
+from x_twitter_scraper import XTwitterScraper
+
+client = XTwitterScraper()
+ticket = client.support.tickets.create(
+    subject="Report a search pagination issue",
+    content="Include the request ID, query, and expected result count.",
+    idempotency_key=str(uuid.uuid4()),
+)
+print(ticket.public_id)
+```
+
+See the [support ticket API reference](https://docs.xquik.com/api-reference/support/create) for attachment limits and reply routes.
 
 ## Help & contributing
 
