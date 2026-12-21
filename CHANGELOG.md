@@ -2,11 +2,13 @@
 
 ## Unreleased
 
+- `client.x.lists.retrieve_search`, `client.x.users.retrieve_lists` and `client.x.users.retrieve_list_memberships` add `has_gap`. It is `True` when a temporary failure kept the details of at least one returned List from loading, so some of its optional fields may be missing. Otherwise it is `None`.
 - `client.x.tweets.list` adds `failed_ids`, the requested posts it failed to read, in request order. They cost nothing, so retry them. It is `None` when every post was read.
 - `client.compose.create` adds `generate`, `reply`, `quote`, `humanize`, `thread` and `hooks`. Use `generate=True` with `compose` or `refine` to request drafts. Each result includes the credit charge and each draft includes its scores. Check the result type before reading `next_step`, which the five writing steps omit.
 - Pass `page_budget_ms` to `client.x.tweets.list_top` to limit the time for one page.
 - Email challenges now require `challenge_id`. Failed connection attempts can include `retry_after_ms`.
 - Errors can name invalid parameters, required permissions & skipped post links. Structured errors include `reason` & `next_step` when available.
+- `client.x.tweets.list` adds `unprocessed_ids`, the requested posts it skipped because your credits ran out, in request order. They cost nothing. Retry them after you add credits. It is `None` when your credits covered every post.
 
 - Keyword monitors now use `KeywordEventType` instead of `EventType` for `event_types`. This covers `create`, `update` & the 4 keyword monitor responses. Replace `List[EventType]` with `List[KeywordEventType]`. Code that only reads the response can use `Sequence[EventType]`.
 - `client.drafts.list` now returns each draft as a `DraftDetail` with `updated_at`. Since `list` is invariant, change `List[Draft]` annotations on `page.drafts` to `List[DraftDetail]` or `Sequence[Draft]`. Code that builds a listed draft by hand must set `updated_at`.

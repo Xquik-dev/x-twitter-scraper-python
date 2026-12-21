@@ -8,6 +8,7 @@ from datetime import datetime
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from ._list_page import ListPage
 from ..shared.user_profile import UserProfile
 
 __all__ = [
@@ -194,7 +195,7 @@ class XList(BaseModel):
     """List page on x.com."""
 
 
-class ListRetrieveSearchResponse(BaseModel):
+class ListRetrieveSearchResponse(ListPage):
     """One page of public X Lists.
 
     Follow next_cursor while the response reports more pages. Each returned List costs 1 credit.
