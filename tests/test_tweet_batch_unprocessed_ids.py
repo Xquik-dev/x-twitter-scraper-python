@@ -3,22 +3,23 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+import json
+from http import HTTPStatus
 
 import pytest
 
-from tests.utils import send_with_mock_transport
+from x_twitter_scraper import XTwitterScraper, AsyncXTwitterScraper
+from tests.mock_api_server import RESPONSES
 from x_twitter_scraper.types.x import TweetListResponse
 
-pytestmark = [
-    pytest.mark.parametrize("asynchronous", [False, True]),
-    pytest.mark.parametrize("unprocessed_ids", [None, ["21", "22"]]),
-]
+pytestmark = pytest.mark.parametrize(
+    ("ids", "unprocessed_ids"),
+    [("20,24,bad", None), ("20,24,bad,23,21", ["23", "21"])],
+)
 
 
-async def test_tweet_batch_reads_the_posts_credits_did_not_cover(
-    asynchronous: bool, unprocessed_ids: Optional[List[str]]
-) -> None:
+@pytest.fixture(autouse=True)
+def batch_response(monkeypatch: pytest.MonkeyPatch, unprocessed_ids: list[str] | None) -> None:
     tweet = {
         "id": "20",
         "text": "post 20",
@@ -29,18 +30,40 @@ async def test_tweet_batch_reads_the_posts_credits_did_not_cover(
         "retweetCount": 0,
         "viewCount": 0,
     }
-    body: Dict[str, Any] = {"tweets": [tweet], "has_next_page": False, "next_cursor": ""}
+    body: dict[str, object] = {
+        "tweets": [tweet],
+        "has_next_page": False,
+        "next_cursor": "",
+        "failed_ids": ["24"],
+        "skipped": [{"entry": "bad", "reason": "invalid_tweet_id"}],
+    }
     if unprocessed_ids is not None:
         body["unprocessed_ids"] = unprocessed_ids
+    monkeypatch.setitem(RESPONSES, TweetListResponse, (HTTPStatus.OK, json.dumps(body).encode(), "application/json"))
 
-    request, response = await send_with_mock_transport(
-        lambda client: client.x.tweets.list(ids="20,21,22"),
-        lambda client: client.x.tweets.list(ids="20,21,22"),
-        body,
-        asynchronous,
-    )
 
-    assert isinstance(response, TweetListResponse)
-    assert dict(request.url.params) == {"ids": "20,21,22"}
+def assert_batch(response: TweetListResponse, unprocessed_ids: list[str] | None) -> None:
     assert response.unprocessed_ids == unprocessed_ids
+    assert response.failed_ids == ["24"]
+    assert response.skipped is not None
+    assert [item.entry for item in response.skipped] == ["bad"]
     assert [tweet.id for tweet in response.tweets] == ["20"]
+    assert ("unprocessed_ids" in response.to_dict()) is (unprocessed_ids is not None)
+
+
+@pytest.mark.parametrize("client", [False, True], indirect=True, ids=["loose", "strict"])
+def test_batch_credits(client: XTwitterScraper, ids: str, unprocessed_ids: list[str] | None) -> None:
+    response = client.x.tweets.with_raw_response.list(ids=ids)
+    assert dict(response.http_request.url.params) == {"ids": ids}
+    assert_batch(response.parse(), unprocessed_ids)
+
+
+@pytest.mark.parametrize(
+    "async_client", [False, True, {"http_client": "aiohttp"}], indirect=True, ids=["loose", "strict", "aiohttp"]
+)
+async def test_async_batch_credits(
+    async_client: AsyncXTwitterScraper, ids: str, unprocessed_ids: list[str] | None
+) -> None:
+    response = await async_client.x.tweets.with_raw_response.list(ids=ids)
+    assert dict(response.http_request.url.params) == {"ids": ids}
+    assert_batch(await response.parse(), unprocessed_ids)
