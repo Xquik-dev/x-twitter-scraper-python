@@ -62,7 +62,7 @@ Issues = "https://github.com/Xquik-dev/x-twitter-scraper-python/issues"
 Changelog = "https://github.com/Xquik-dev/x-twitter-scraper-python/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
-aiohttp = ["aiohttp>=3.14.1", "httpx_aiohttp>=0.1.9"]
+aiohttp = ["aiohttp>=3.14.1", "httpx_aiohttp>=0.3.0"]
 
 [tool.uv]
 managed = true

@@ -1036,15 +1036,15 @@ wheels = [
 
 [[package]]
 name = "httpx-aiohttp"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4c/87/3b2df9732a497403e5f4bbf2ec9f25427d53cec797e83070c503649863ef/httpx_aiohttp-0.2.0.tar.gz", hash = "sha256:d4796b981f04734f1d1db9b4d9326ea16bc994f126460b93b69036262cd4a9d8", size = 195714, upload-time = "2026-07-25T07:34:12.17Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/93/cf4dd011e5638c2c484bf5a9bf90c36d6694e17f02824588d2df05ed1d0d/httpx_aiohttp-0.3.0.tar.gz", hash = "sha256:224c71915c45621e2df6e61419a3d4754b4830274eacda444d83c3b68a4c4f90", size = 189931, upload-time = "2026-12-05T18:33:19.917Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/e2/74b6bad3a6d342aee12d8b8d825456c02d21d72319c924326d17444c5ff7/httpx_aiohttp-0.2.0-py3-none-any.whl", hash = "sha256:ccd6eb19ba18805476096e8ef0b369a6beda3955db145a538979eface2fce7ff", size = 9732, upload-time = "2026-07-25T07:34:10.939Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/84/7f7ea63e0813e53687fa22f92f349750ca8e2e42bea93ea85e0aa71a9f68/httpx_aiohttp-0.3.0-py3-none-any.whl", hash = "sha256:ad47d62dbcf419f2bc69d7d112ab3f3bed285e994e0d70e7c7fb0d59f59c6d31", size = 10771, upload-time = "2026-12-05T18:33:18.915Z" },
 ]
 
 [[package]]
@@ -2384,7 +2384,7 @@ requires-dist = [
     { name = "anyio", specifier = ">=3.5.0,<5" },
     { name = "distro", specifier = ">=1.7.0,<2" },
     { name = "httpx", specifier = ">=0.23.0,<1" },
-    { name = "httpx-aiohttp", marker = "extra == 'aiohttp'", specifier = ">=0.1.9" },
+    { name = "httpx-aiohttp", marker = "extra == 'aiohttp'", specifier = ">=0.3.0" },
     { name = "pydantic", specifier = ">=1.9.0,<3" },
     { name = "sniffio" },
     { name = "typing-extensions", specifier = ">=4.14,<5" },
