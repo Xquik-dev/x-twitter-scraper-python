@@ -715,11 +715,13 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         return f"stainless-python-retry-{uuid.uuid4()}"
 
 
-def _scope_redirect_headers(headers: httpx.Headers, source: URL, target: URL) -> httpx.Headers:
-    if source.scheme != target.scheme or source.netloc != target.netloc:
-        headers.pop("x-api-key", None)
-        headers.pop("Authorization", None)
-    return headers
+def _scope_redirect_headers(response: httpx.Response, redirect: httpx.Request) -> httpx.Request:
+    # HTTPX reapplies cookies from its jar on every hop, even after a change of origin.
+    target = redirect.url
+    if any(hop.url.scheme != target.scheme or hop.url.netloc != target.netloc for hop in (response, *response.history)):
+        for name in ("x-api-key", "Authorization", "Idempotency-Key", "Proxy-Authorization", "Cookie"):
+            redirect.headers.pop(name, None)
+    return redirect
 
 
 class _DefaultHttpxClient(httpx.Client):
@@ -730,8 +732,8 @@ class _DefaultHttpxClient(httpx.Client):
         super().__init__(**kwargs)
 
     @override
-    def _redirect_headers(self, request: httpx.Request, url: URL, method: str) -> httpx.Headers:
-        return _scope_redirect_headers(super()._redirect_headers(request, url, method), request.url, url)
+    def _build_redirect_request(self, request: httpx.Request, response: httpx.Response) -> httpx.Request:
+        return _scope_redirect_headers(response, super()._build_redirect_request(request, response))
 
 
 if TYPE_CHECKING:
@@ -1194,8 +1196,8 @@ class _DefaultAsyncHttpxClient(httpx.AsyncClient):
         super().__init__(**kwargs)
 
     @override
-    def _redirect_headers(self, request: httpx.Request, url: URL, method: str) -> httpx.Headers:
-        return _scope_redirect_headers(super()._redirect_headers(request, url, method), request.url, url)
+    def _build_redirect_request(self, request: httpx.Request, response: httpx.Response) -> httpx.Request:
+        return _scope_redirect_headers(response, super()._build_redirect_request(request, response))
 
 
 try:
@@ -1216,8 +1218,8 @@ else:
             super().__init__(**kwargs)
 
         @override
-        def _redirect_headers(self, request: httpx.Request, url: URL, method: str) -> httpx.Headers:
-            return _scope_redirect_headers(super()._redirect_headers(request, url, method), request.url, url)
+        def _build_redirect_request(self, request: httpx.Request, response: httpx.Response) -> httpx.Request:
+            return _scope_redirect_headers(response, super()._build_redirect_request(request, response))
 
 
 if TYPE_CHECKING:
