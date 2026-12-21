@@ -45,7 +45,7 @@ To rename something, add the new name beside the old one and keep the old one wo
 Each request sends `X-Xquik-SDK: python`, which Xquik reads to count SDK requests.
 Keep the other headers that `platform_headers` in `src/x_twitter_scraper/_base_client.py` sets, since changing them changes every request the SDK sends.
 
-Publish each release from a local Mac, as [Releases](#releases) describes.
+Follow [Releases](#releases) to publish with GitHub Actions or a local Mac.
 
 ## Verify Changes
 
@@ -231,12 +231,19 @@ Follow [SECURITY.md](SECURITY.md) for private reporting.
 
 ## Releases
 
-Maintainers publish releases from a local Mac. GitHub Actions does not run for this repository.
-
 First merge a release commit into `main`.
 That commit sets the version in `pyproject.toml` and `src/x_twitter_scraper/_version.py`.
 It also adds a matching `CHANGELOG.md` section.
-Then check out `main` with a clean tree and run this command.
+Push a matching `v<version>` tag to publish the wheel and source distribution.
+You can also run [Release](.github/workflows/release.yml) on the tag.
+The workflow checks both files against PyPI after publication.
+
+On PyPI, trust `Xquik-dev/x-twitter-scraper-python` and workflow `release.yml` for `x-twitter-scraper`.
+Set the environment to `pypi`. The workflow needs no API token.
+
+### Local releases
+
+To release from a Mac, check out `main` with a clean tree and run this command.
 
 ```sh
 bin/release-local
