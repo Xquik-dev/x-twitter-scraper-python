@@ -6,6 +6,8 @@ from __future__ import annotations
 import httpx
 import pytest
 from respx import MockRouter
+from aiohttp import web
+from aiohttp.test_utils import RawTestServer
 
 from x_twitter_scraper import (
     APIStatusError,
@@ -117,6 +119,29 @@ async def test_guest_wallet_key_stays_on_the_original_origin(backend: str, statu
         ("POST", f"{origin}/retry", "wallet-key"),
         ("POST", target, None),
     ]
+
+
+async def test_aiohttp_does_not_restore_cookies_across_ports() -> None:
+    sent: list[tuple[str, str | None]] = []
+
+    async def respond(request: web.BaseRequest) -> web.Response:
+        sent.append((request.path, request.headers.get("Cookie")))
+        if request.path == "/start":
+            return web.Response(status=307, headers={"Location": "/next", "Set-Cookie": "session=stored; Path=/"})
+        if request.path == "/next":
+            location = target.make_url("/finish").with_host("localhost")
+            return web.Response(status=308, headers={"Location": str(location)})
+        return web.json_response({})
+
+    async with RawTestServer(respond) as origin, RawTestServer(respond) as target:
+        async with AsyncXTwitterScraper(
+            base_url=str(origin.make_url("/").with_host("localhost")),
+            api_key="test-key",
+            http_client=DefaultAioHttpClient(trust_env=False),
+        ) as client:
+            await client.get("/start", cast_to=httpx.Response)
+
+    assert sent == [("/start", None), ("/next", "session=stored"), ("/finish", None)]
 
 
 @pytest.mark.parametrize("backend", ["sync", "async"])
