@@ -9,7 +9,7 @@ import pytest
 from respx import MockRouter
 
 from tests.conftest import base_url
-from x_twitter_scraper import XTwitterScraper
+from x_twitter_scraper import XTwitterScraper, AsyncXTwitterScraper
 
 
 @pytest.mark.respx(base_url=base_url)
@@ -163,3 +163,62 @@ def test_readme_guest_wallet_create_and_status(respx_mock: MockRouter) -> None:
     status_request = status_route.calls.last.request
     assert status_request.headers["Authorization"] == "Bearer My Bearer Token"
     assert status.usable is True
+
+
+@pytest.mark.respx(base_url=base_url)
+async def test_readme_guest_wallet_bearer_async_and_topup(respx_mock: MockRouter) -> None:
+    status_route = respx_mock.get("/guest-wallets/status").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "balance": "66666",
+                "scope": "paid_reads",
+                "status": "active",
+                "usable": True,
+                "wallet_id": "gw_1",
+            },
+        )
+    )
+    topup_route = respx_mock.post("/guest-wallets/topups").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "account_required": False,
+                "amount": {"amount_minor": 1000, "currency": "usd"},
+                "checkout_url": "https://checkout.example.com/session/2",
+                "credits": "66666",
+                "expires_at": "2026-12-21T19:00:00Z",
+                "instructions": "Complete checkout, then poll status_url.",
+                "poll_after_seconds": 2,
+                "purchase_id": "gp_2",
+                "requires_user_interaction": True,
+                "status": "pending",
+                "status_url": "https://xquik.com/api/v1/guest-wallets/status",
+                "wallet_id": "gw_1",
+            },
+        )
+    )
+
+    with XTwitterScraper(base_url=base_url, bearer_token="My Bearer Token") as guest_client:
+        sync_topup = guest_client.guest_wallets.topup(
+            amount_minor=1000,
+            currency="usd",
+            idempotency_key="00000000-0000-4000-8000-000000000002",
+        )
+
+    assert sync_topup.purchase_id == "gp_2"
+    assert topup_route.calls.last.request.headers["Authorization"] == "Bearer My Bearer Token"
+
+    async with AsyncXTwitterScraper(base_url=base_url, bearer_token="My Bearer Token") as async_guest:
+        async_status = await async_guest.guest_wallets.retrieve_status()
+        async_topup = await async_guest.guest_wallets.topup(
+            amount_minor=1000,
+            currency="usd",
+            idempotency_key="00000000-0000-4000-8000-000000000003",
+        )
+
+    assert status_route.called
+    assert status_route.calls.last.request.headers["Authorization"] == "Bearer My Bearer Token"
+    assert async_status.usable is True
+    assert async_topup.purchase_id == "gp_2"
+    assert topup_route.calls.last.request.headers["Authorization"] == "Bearer My Bearer Token"
