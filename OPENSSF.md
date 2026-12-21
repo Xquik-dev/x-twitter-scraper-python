@@ -1,4 +1,4 @@
-# OpenSSF Best Practices Evidence
+# OpenSSF badge evidence
 
 This register tracks the Gold assessment for this repository.
 
@@ -14,7 +14,7 @@ It is eligible for the OpenSSF Best Practices badge.
 
 No OpenSSF-defined ineligibility applies.
 
-## Verified Technical Controls
+## Verified technical controls
 
 | Area | Evidence |
 | --- | --- |
@@ -40,13 +40,13 @@ The matrix runs 3,029 Pydantic 2 tests.
 
 It runs 3,016 Pydantic 1 tests.
 
-## Outstanding Gold Blockers
+## Gold badge blockers
 
 Human and organizational evidence remains incomplete.
 
 Do not claim Gold while any mandatory criterion remains unmet.
 
-| Gold Requirement | Current Evidence | Required Action |
+| Gold requirement | Current evidence | Required action |
 | --- | --- | --- |
 | Access continuity | Public evidence does not prove 2 release-capable maintainers | Grant and verify another maintainer's access |
 | Bus factor | Git history shows one significant contributor | Add another significant contributor |
