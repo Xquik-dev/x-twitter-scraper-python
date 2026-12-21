@@ -1,7 +1,7 @@
 [project]
 name = "x_twitter_scraper"
 version = "0.22.0"
-description = "X (Twitter) API Python SDK, Twitter scraper & tweet scraper by Xquik. Use this X API & Twitter API alternative for Twitter search & X automation. Scrape Twitter, search tweets, export followers & manage webhooks instead of Tweepy or snscrape. Not affiliated with X Corp."
+description = "X (Twitter) API Python SDK, X (Twitter) data API & Twitter scraper by Xquik from $0.00015 per result. Replace Tweepy or snscrape for Twitter search, tweet scraper jobs, follower exports, webhooks & Twitter automation. Not affiliated with X Corp."
 dynamic = ["readme"]
 license = "Apache-2.0"
 keywords = [
@@ -16,10 +16,16 @@ keywords = [
   "twitter python",
   "x api python",
   "twitter data api",
+  "x data api",
+  "x api alternative",
   "twitter api alternative",
   "tweepy alternative",
   "snscrape alternative",
   "twitter sdk",
+  "pay per use",
+  "guest wallets",
+  "mpp",
+  "mcp",
   "xquik",
 ]
 authors = [
@@ -57,6 +63,9 @@ classifiers = [
 [project.urls]
 Homepage = "https://docs.xquik.com"
 Documentation = "https://docs.xquik.com/sdks/python"
+Signup = "https://dashboard.xquik.com/en/signup"
+Pricing = "https://docs.xquik.com/guides/billing"
+LLMs = "https://xquik.com/llms.txt"
 Repository = "https://github.com/Xquik-dev/x-twitter-scraper-python"
 Issues = "https://github.com/Xquik-dev/x-twitter-scraper-python/issues"
 Changelog = "https://github.com/Xquik-dev/x-twitter-scraper-python/blob/main/CHANGELOG.md"
