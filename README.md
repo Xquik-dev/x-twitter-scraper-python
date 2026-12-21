@@ -1,14 +1,16 @@
-# X (Twitter) API Python SDK & Twitter scraper by Xquik
+# X (Twitter) API Python SDK & Twitter Scraper by Xquik
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 
 This X (Twitter) API Python SDK calls the Xquik X (Twitter) REST API.
+It is a typed Python client for the Xquik X (Twitter) data API.
 Use this Python X (Twitter) scraper to scrape tweets & export Twitter followers.
 Read tweets, profiles, followers & trends as typed Pydantic models.
 Monitor X (Twitter) account updates & receive X (Twitter) webhook events.
 Sync & async clients share every method.
+Pay-as-you-go reads cost $0.00015 per result.
 Public reads need no X (Twitter) developer account or connected X account.
 
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
@@ -33,6 +35,7 @@ pip install x_twitter_scraper
 
 ## Search tweets with the Python X (Twitter) API
 
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
 Create an API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
 Set `X_TWITTER_SCRAPER_API_KEY` to that Xquik X (Twitter) API key.
 Then run this tweet search with the X (Twitter) search API.
@@ -113,6 +116,25 @@ for tweet in response.tweets:
 
 Use the typed REST SDK in application code. Add `https://xquik.com/mcp` to MCP clients.
 Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for current authentication support.
+
+## Guest wallet & MPP accountless access
+
+Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) start at $10 with no signup.
+Eligible public reads cost $0.00015 per result through the Bearer flow.
+Pass the key through `bearer_token`, then check status or top up.
+
+```python
+import os
+from x_twitter_scraper import XTwitterScraper
+
+guest_client = XTwitterScraper(
+    bearer_token=os.environ.get("X_TWITTER_SCRAPER_BEARER_TOKEN"),
+)
+wallet = guest_client.guest_wallets.retrieve_status()
+```
+
+Keep guest keys out of source code, URLs, and logs.
+For per-call HTTP 402 reads with Tempo USDC, follow the [MPP quickstart](https://docs.xquik.com/mpp/quickstart).
 
 ## Async usage
 
@@ -508,6 +530,7 @@ Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-l
 - More Twitter integrations for [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
 - X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
 - [Xquik X API & Twitter scraper](https://xquik.com), [X (Twitter) API docs](https://docs.xquik.com/api-reference/overview) & [docs source](https://github.com/Xquik-dev/xquik-docs).
+- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
 
 ## Help & contributing
 
