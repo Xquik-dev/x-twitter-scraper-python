@@ -6,7 +6,7 @@
 
 This X (Twitter) API Python SDK calls the Xquik X (Twitter) REST API.
 It is a typed Python client for the Xquik X (Twitter) data API.
-Use this Python X (Twitter) scraper to scrape tweets & export Twitter followers.
+Use this Python X (Twitter) scraper to scrape tweets and posts & export Twitter followers.
 Read tweets, profiles, followers & trends as typed Pydantic models.
 Monitor X (Twitter) account updates & receive X (Twitter) webhook events.
 Run tweet scraper jobs, bulk follower exports, and Twitter automation from scripts or services.
@@ -154,8 +154,9 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 Use the typed REST SDK in application code, or connect AI agents to the hosted Streamable HTTP remote MCP server at `https://xquik.com/mcp`.
 Code Mode exposes 4 tools (`docs`, `search`, `execute`, and `whoami`) by default.
 Claude connects at `https://xquik.com/mcp?app=claude` and ChatGPT connects at `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
-Cursor and Windsurf connect at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
-Codex connects at `https://xquik.com/mcp` with `XQUIK_API_KEY`.
+Claude Code, Cursor, and Windsurf connect at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
+In Claude Code, run `claude mcp login xquik` or `/mcp` to complete OAuth 2.1 sign-in.
+Codex connects at `https://xquik.com/mcp` with `XQUIK_API_KEY` only, without OAuth 2.1.
 For public documentation search, use the Docs MCP server at `https://docs.xquik.com/mcp`.
 AI agents can report bugs or request features through MCP or `POST /api/v1/support/tickets` (`client.support.tickets.create`), documented under [Create a support ticket](#create-a-support-ticket).
 Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for setup details.
@@ -167,6 +168,8 @@ They cover eligible public reads, including tweet search (`GET /x/tweets/search`
 Standard reads cost 1 credit per result, or USD 0.00015.
 Analyzed posts cost 2 credits, or USD 0.0003, and articles cost 5 credits, or USD 0.00075.
 
+Confirm the USD amount with the user before creating a hosted checkout.
+A `401` or `402` response never starts a checkout.
 Generate a cryptographically random UUID v4 `Idempotency-Key` before creating a wallet checkout.
 
 ```sh
@@ -177,8 +180,8 @@ curl -fsS -X POST https://xquik.com/api/v1/guest-wallets \
   -d '{"amount_minor": 1000, "currency": "usd"}'
 ```
 
-Create the hosted checkout after the user confirms the USD amount, then store `wallet.api_key` and `Idempotency-Key` as secrets.
-Share only `wallet.checkout_url` with the user, and poll `retrieve_status()` until `usable` is `True`.
+Store `wallet.api_key` and `Idempotency-Key` as secrets and share only `wallet.checkout_url` with the user.
+Poll `retrieve_status()` until `usable` is `True`.
 
 ```python
 import os
@@ -288,7 +291,9 @@ from x_twitter_scraper import XTwitterScraper
 
 client = XTwitterScraper()
 
-image = httpx.get("https://xquik.com/logo.png").content
+response = httpx.get("https://xquik.com/logo.png")
+response.raise_for_status()
+image = response.content
 
 client.x.media.upload(
     account="@elonmusk",
@@ -584,11 +589,13 @@ Hosted Apify Actors require a paid Apify plan.
 | Plan or option | Price | Included credits | Effective read rate |
 | --- | --- | --- | --- |
 | Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 per result (USD 0.15 per 1,000), credits never expire |
-| Starter | USD 20 a month | 140,000 credits | USD 0.000143 per result (USD 0.143 per 1,000), unused credits carry over |
-| Pro | USD 99 a month | 770,000 credits | USD 0.000129 per result (USD 0.129 per 1,000), unused credits carry over |
-| Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.000119 per result (USD 0.119 per 1,000, up to 20% off PAYG), unused credits carry over |
+| Starter | USD 20 a month | 140,000 credits | USD 0.000143 per result (USD 0.143 per 1,000, saves 4% versus PAYG), unused credits carry over |
+| Pro | USD 99 a month | 770,000 credits | USD 0.000129 per result (USD 0.129 per 1,000, saves 14% versus PAYG), unused credits carry over |
+| Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.000119 per result (USD 0.119 per 1,000, saves 20% versus PAYG), unused credits carry over |
 
 Standard public reads cost 1 credit per returned tweet, profile, or follower, or USD 0.00015 on pay-as-you-go top-ups.
+Trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return, or USD 0.00015 per request on PAYG.
+On 2026-12-07, the official X API listed USD 0.005 per post read and USD 0.01 per user read, compared with USD 0.00015 per result on Xquik pay-as-you-go top-ups.
 Articles cost 5 credits, or USD 0.00075, and AI-analyzed posts cost 2 credits, or USD 0.0003.
 Tweets and replies cost 30 credits, or USD 0.0045 on PAYG, and attached media adds 2 credits, or USD 0.0003, per started MB.
 Direct messages, media uploads, and standard write actions cost 10 credits, or USD 0.0015 on PAYG.
@@ -608,12 +615,14 @@ Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-l
 ## Create a support ticket
 
 Report bugs, unexpected results, missing fields, slow requests, or feature requests through MCP or `POST /api/v1/support/tickets` with a full-access Xquik API key.
+Get the user's approval before sending a report or reading private replies.
 Send a short `subject` of 1 to 500 characters and a detailed `body` of 1 to 10,000 characters (`content` in the Python SDK).
 Include the endpoint, MCP tool, or Actor, sanitized inputs, HTTP status, error code, and the `x-request-id` response header.
 Remove API keys, credentials, cookies, and private data first.
 
 Generate 1 random UUID v4 `Idempotency-Key` per ticket or reply, and reuse it only when retrying identical text and attachments.
 Never log the key or put it in the ticket body. MCP sets this header automatically.
+If a ticket submission times out, check `client.support.tickets.list()` (`GET /api/v1/support/tickets`) before retrying with a new key.
 Save `public_id` (`publicId` on the wire) to check replies with `GET /api/v1/support/tickets/{id}` and follow up with `POST /api/v1/support/tickets/{id}/messages`.
 
 ```python
@@ -654,7 +663,7 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 - [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
 - X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby) & [Java](https://github.com/Xquik-dev/x-twitter-scraper-java).
 - More X (Twitter) API SDKs for [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
+- [Twitter CLI & X CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli), an X (Twitter) CLI for terminal workflows.
 - [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
 - Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
 - Twitter integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack) & [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik).
