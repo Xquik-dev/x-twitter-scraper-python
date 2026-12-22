@@ -718,7 +718,14 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 def _scope_redirect_headers(response: httpx.Response, redirect: httpx.Request) -> httpx.Request:
     target = redirect.url
     if any(hop.url.scheme != target.scheme or hop.url.netloc != target.netloc for hop in (response, *response.history)):
-        for name in ("x-api-key", "Authorization", "Idempotency-Key", "Proxy-Authorization", "Cookie"):
+        for name in (
+            "x-api-key",
+            "Xquik-Api-Key",
+            "Authorization",
+            "Idempotency-Key",
+            "Proxy-Authorization",
+            "Cookie",
+        ):
             redirect.headers.pop(name, None)
     return redirect
 

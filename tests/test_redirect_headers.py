@@ -33,7 +33,11 @@ from x_twitter_scraper import (
 )
 async def test_redirect_headers_follow_the_origin(backend: str, origin: str, location: str, status: int) -> None:
     headers: list[httpx.Headers] = []
-    credentials = {"pRoXy-Authorization": "Basic dGVzdA==", "Cookie": "session=manual"}
+    credentials = {
+        "Xquik-Api-Key": "alias-key",
+        "pRoXy-Authorization": "Basic dGVzdA==",
+        "Cookie": "session=manual",
+    }
 
     def respond(request: httpx.Request) -> httpx.Response:
         headers.append(httpx.Headers(request.headers))
@@ -76,10 +80,12 @@ async def test_redirect_headers_follow_the_origin(backend: str, origin: str, loc
     assert headers[1]["Cookie"] == "session=stored"
     for sent in headers[:2]:
         assert sent["x-api-key"] == "test-key"
+        assert sent["Xquik-Api-Key"] == "alias-key"
         assert sent["Authorization"] == "Bearer test-token"
         assert sent["Proxy-Authorization"] == "Basic dGVzdA=="
     for sent in headers[2:]:
         assert "x-api-key" not in sent
+        assert "Xquik-Api-Key" not in sent
         assert "Authorization" not in sent
         assert "Cookie" not in sent
         assert "Proxy-Authorization" not in sent

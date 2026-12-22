@@ -455,6 +455,7 @@ def test_sigint_cleanup_holds_when_the_test_run_is_a_background_job_that_ignores
 
 def test_cleanup_kills_and_reaps_a_tracked_child_that_ignores_sigterm(tmp_path: Path) -> None:
     project, environment = cleanup_project(tmp_path, "scripts/check-reproducible")
+    environment["CLEANUP_GRACE_SECONDS"] = "1"
     result = run_cleanup(
         project,
         environment,
