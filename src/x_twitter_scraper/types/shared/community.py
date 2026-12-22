@@ -94,7 +94,10 @@ Creator: TypeAlias = Union[CreatorUserProfile, CreatorUnionMember1]
 
 
 class MembersFacepileCommunityMemberPreview(BaseModel):
-    """A member X previews by ID & profile picture only."""
+    """A member X previews by ID, username & profile picture.
+
+    The username is absent when X sends none.
+    """
 
     id: str
     """Numeric X user ID of the member"""
@@ -104,6 +107,9 @@ class MembersFacepileCommunityMemberPreview(BaseModel):
 
     profile_picture_original: Optional[str] = FieldInfo(alias="profilePictureOriginal", default=None)
     """The member's profile picture at full size"""
+
+    username: Optional[str] = None
+    """X username of the member"""
 
 
 MembersFacepile: TypeAlias = Union[UserProfile, MembersFacepileCommunityMemberPreview]
@@ -178,7 +184,8 @@ class Community(BaseModel):
     members_facepile: Optional[List[MembersFacepile]] = FieldInfo(alias="membersFacepile", default=None)
     """The members X previews beside the member count.
 
-    A keyword or topic result gives each member's ID & picture only.
+    Community details & a keyword result give each member's ID, username & picture. A
+    topic result gives the ID & picture only.
     """
 
     moderator_count: Optional[int] = None
