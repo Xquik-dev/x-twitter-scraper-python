@@ -49,19 +49,20 @@ cleanup_descendants() {
 }
 
 cleanup_stop_children() {
-  local pid child tries tree=() alive=()
+  local pid child deadline tree=() alive=()
   for pid in ${cleanup_pids[@]+"${cleanup_pids[@]}"}; do
     tree+=("$pid")
     while read -r child; do tree+=("$child"); done < <(cleanup_descendants "$pid")
   done
   ((${#tree[@]})) || return 0
   kill -TERM "${tree[@]}" 2>/dev/null || true
-  for ((tries = 0; tries < 100; tries++)); do
+  deadline=$((SECONDS + ${CLEANUP_GRACE_SECONDS:-10}))
+  while true; do
     alive=()
     for pid in "${tree[@]}"; do
       if kill -0 "$pid" 2>/dev/null; then alive+=("$pid"); fi
     done
-    ((${#alive[@]})) || break
+    ((${#alive[@]} && SECONDS < deadline)) || break
     sleep 0.1
   done
   for pid in ${alive[@]+"${alive[@]}"}; do kill -KILL "$pid" 2>/dev/null || true; done
