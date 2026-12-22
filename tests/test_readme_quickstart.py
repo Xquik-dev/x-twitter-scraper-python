@@ -222,3 +222,38 @@ async def test_readme_guest_wallet_bearer_async_and_topup(respx_mock: MockRouter
     assert async_status.usable is True
     assert async_topup.purchase_id == "gp_2"
     assert topup_route.calls.last.request.headers["Authorization"] == "Bearer My Bearer Token"
+
+
+@pytest.mark.respx(base_url=base_url)
+def test_readme_support_ticket_create_and_reply(respx_mock: MockRouter) -> None:
+    create_route = respx_mock.post("/support/tickets").mock(
+        return_value=httpx.Response(
+            201,
+            json={"publicId": "tkt_a1b2c3d4e5f6a1b2c3d4e5f6", "attachments": []},
+        )
+    )
+    reply_route = respx_mock.post("/support/tickets/tkt_a1b2c3d4e5f6a1b2c3d4e5f6/messages").mock(
+        return_value=httpx.Response(
+            201,
+            json={"publicId": "tkt_a1b2c3d4e5f6a1b2c3d4e5f6", "attachments": []},
+        )
+    )
+
+    with XTwitterScraper(base_url=base_url, api_key="My API Key") as client:
+        ticket = client.support.tickets.create(
+            subject="Unexpected search pagination end",
+            content="GET /api/v1/x/tweets/search stopped early on page 2. x-request-id: req_example.",
+            idempotency_key="00000000-0000-4000-8000-000000000010",
+        )
+        reply = client.support.tickets.reply(
+            ticket.public_id,
+            content="Adding the sanitized query parameters and timestamp.",
+            idempotency_key="00000000-0000-4000-8000-000000000011",
+        )
+
+    assert create_route.called
+    assert create_route.calls.last.request.headers["Idempotency-Key"] == "00000000-0000-4000-8000-000000000010"
+    assert ticket.public_id == "tkt_a1b2c3d4e5f6a1b2c3d4e5f6"
+    assert reply_route.called
+    assert reply_route.calls.last.request.headers["Idempotency-Key"] == "00000000-0000-4000-8000-000000000011"
+    assert reply.public_id == "tkt_a1b2c3d4e5f6a1b2c3d4e5f6"

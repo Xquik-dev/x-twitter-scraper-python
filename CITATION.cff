@@ -3,10 +3,11 @@ message: If you use this SDK, cite it using this metadata.
 title: Xquik X (Twitter) API Python SDK for Twitter Search & Automation
 type: software
 abstract: >-
-  X (Twitter) API Python SDK, X (Twitter) data API client & tweet scraper for
-  Xquik from USD 0.00015 per result. Replace Tweepy, snscrape, or TwitterAPI.io
-  to search tweets, read timelines, export followers, manage media & receive
-  webhooks from Python 3.10 & later with typed sync & async clients.
+  Cheapest X (Twitter) API Python SDK, X (Twitter) data API client & tweet
+  scraper for Xquik from USD 0.00015 per result. Replace Tweepy, snscrape, or
+  TwitterAPI.io to search tweets, read timelines, export followers, manage media
+  & receive webhooks from Python 3.10 & later with typed sync & async clients.
+  Not affiliated with X Corp.
 authors:
   - name: Xquik
 version: 0.22.0
