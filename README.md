@@ -109,7 +109,19 @@ Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching resu
 Public reads require no proxies, login cookies, or connected X accounts.
 
 `client.x.tweets.search` takes `limit`.
-Timeline, quote, thread, retweeter, list, community, and follower reads such as `client.x.users.retrieve_tweets` and `client.x.users.retrieve_followers` take `page_size`.
+Timeline, quote, thread, retweeter, list, community, reply, following, and follower reads such as `client.x.users.retrieve_tweets`, `client.x.users.retrieve_followers`, `client.x.users.retrieve_following`, and `client.x.tweets.get_replies` take `page_size`.
+
+| Discontinued TwitterAPI.io route | Xquik Python SDK call | REST route |
+| --- | --- | --- |
+| `GET /twitter/tweet/advanced_search` | `client.x.tweets.search(q="from:NASA", query_type="Latest", limit=20)` | `GET /x/tweets/search` |
+| `GET /twitter/tweets` | `client.x.tweets.retrieve(tweet_id)` | `GET /x/tweets/{id}` |
+| `GET /twitter/tweet/replies` | `client.x.tweets.get_replies(tweet_id, page_size=20)` | `GET /x/tweets/{id}/replies` |
+| `GET /twitter/user/info` | `client.x.users.retrieve(username)` | `GET /x/users/{id}` |
+| `GET /twitter/user/last_tweets` | `client.x.users.retrieve_tweets(username, page_size=20)` | `GET /x/users/{id}/tweets` |
+| `GET /twitter/user/followers` | `client.x.users.retrieve_followers(username, page_size=50)` | `GET /x/users/{id}/followers` |
+| `GET /twitter/user/followings` | `client.x.users.retrieve_following(username, page_size=50)` | `GET /x/users/{id}/following` |
+| `GET /twitter/trends` | `client.x.get_trends()` | `GET /x/trends` |
+| `POST /twitter/create_tweet_v2` | `client.x.tweets.create(account="@handle", text="...", idempotency_key=str(uuid.uuid4()))` | `POST /x/tweets` |
 
 ```python
 # TwitterAPI.io (discontinued 2026-12-19): GET /twitter/tweet/advanced_search
