@@ -298,6 +298,7 @@ from x_twitter_scraper.types import (
     WebhookCreateTelegramLinkResponse,
     WebhookDeactivateResponse,
     WebhookListDeliveriesResponse,
+    WebhookReplayResponse,
     WebhookResumeResponse,
     WebhookTestResponse,
 )
@@ -311,6 +312,7 @@ Methods
 - <code title="post /webhooks/telegram">client.webhooks.<a href="./src/x_twitter_scraper/resources/webhooks.py">create_telegram_link</a>(\*\*<a href="src/x_twitter_scraper/types/webhook_create_telegram_link_params.py">params</a>) -> <a href="./src/x_twitter_scraper/types/webhook_create_telegram_link_response.py">WebhookCreateTelegramLinkResponse</a></code>
 - <code title="delete /webhooks/{id}">client.webhooks.<a href="./src/x_twitter_scraper/resources/webhooks.py">deactivate</a>(id) -> <a href="./src/x_twitter_scraper/types/webhook_deactivate_response.py">WebhookDeactivateResponse</a></code>
 - <code title="get /webhooks/{id}/deliveries">client.webhooks.<a href="./src/x_twitter_scraper/resources/webhooks.py">list_deliveries</a>(id, \*\*<a href="src/x_twitter_scraper/types/webhook_list_deliveries_params.py">params</a>) -> <a href="./src/x_twitter_scraper/types/webhook_list_deliveries_response.py">WebhookListDeliveriesResponse</a></code>
+- <code title="post /webhooks/{id}/replay">client.webhooks.<a href="./src/x_twitter_scraper/resources/webhooks.py">replay</a>(id, \*\*<a href="src/x_twitter_scraper/types/webhook_replay_params.py">params</a>) -> <a href="./src/x_twitter_scraper/types/webhook_replay_response.py">WebhookReplayResponse</a></code>
 - <code title="post /webhooks/{id}/resume">client.webhooks.<a href="./src/x_twitter_scraper/resources/webhooks.py">resume</a>(id) -> <a href="./src/x_twitter_scraper/types/webhook_resume_response.py">WebhookResumeResponse</a></code>
 - <code title="post /webhooks/{id}/test">client.webhooks.<a href="./src/x_twitter_scraper/resources/webhooks.py">test</a>(id) -> <a href="./src/x_twitter_scraper/types/webhook_test_response.py">WebhookTestResponse</a></code>
 

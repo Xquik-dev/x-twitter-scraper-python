@@ -16,6 +16,7 @@ from x_twitter_scraper.types import (
     WebhookListResponse,
     WebhookTestResponse,
     WebhookCreateResponse,
+    WebhookReplayResponse,
     WebhookResumeResponse,
     WebhookDeactivateResponse,
     WebhookListDeliveriesResponse,
@@ -283,6 +284,72 @@ class TestWebhooks:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             client.webhooks.with_raw_response.list_deliveries(
                 id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_replay(self, client: XTwitterScraper) -> None:
+        webhook = client.webhooks.replay(
+            "id",
+            from_="2026-12-10T09:00:00Z",
+            status="exhausted",
+            to="2026-12-10T10:00:00Z",
+        )
+        assert_matches_type(WebhookReplayResponse, webhook, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_replay_with_all_params(self, client: XTwitterScraper) -> None:
+        webhook = client.webhooks.replay(
+            "id",
+            from_="2026-12-10T09:00:00Z",
+            status="exhausted",
+            to="2026-12-10T10:00:00Z",
+            event_types=["tweet.new", "post.reply.new"],
+        )
+        assert_matches_type(WebhookReplayResponse, webhook, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_replay(self, client: XTwitterScraper) -> None:
+        response = client.webhooks.with_raw_response.replay(
+            "id",
+            from_="2026-12-10T09:00:00Z",
+            status="exhausted",
+            to="2026-12-10T10:00:00Z",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        webhook = response.parse()
+        assert_matches_type(WebhookReplayResponse, webhook, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_replay(self, client: XTwitterScraper) -> None:
+        with client.webhooks.with_streaming_response.replay(
+            "id",
+            from_="2026-12-10T09:00:00Z",
+            status="exhausted",
+            to="2026-12-10T10:00:00Z",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            webhook = response.parse()
+            assert_matches_type(WebhookReplayResponse, webhook, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_path_params_replay(self, client: XTwitterScraper) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            client.webhooks.with_raw_response.replay(
+                "",
+                from_="2026-12-10T09:00:00Z",
+                status="exhausted",
+                to="2026-12-10T10:00:00Z",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
@@ -630,6 +697,72 @@ class TestAsyncWebhooks:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
             await async_client.webhooks.with_raw_response.list_deliveries(
                 id="",
+            )
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_replay(self, async_client: AsyncXTwitterScraper) -> None:
+        webhook = await async_client.webhooks.replay(
+            "id",
+            from_="2026-12-10T09:00:00Z",
+            status="exhausted",
+            to="2026-12-10T10:00:00Z",
+        )
+        assert_matches_type(WebhookReplayResponse, webhook, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_replay_with_all_params(self, async_client: AsyncXTwitterScraper) -> None:
+        webhook = await async_client.webhooks.replay(
+            "id",
+            from_="2026-12-10T09:00:00Z",
+            status="exhausted",
+            to="2026-12-10T10:00:00Z",
+            event_types=["tweet.new", "post.reply.new"],
+        )
+        assert_matches_type(WebhookReplayResponse, webhook, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_replay(self, async_client: AsyncXTwitterScraper) -> None:
+        response = await async_client.webhooks.with_raw_response.replay(
+            "id",
+            from_="2026-12-10T09:00:00Z",
+            status="exhausted",
+            to="2026-12-10T10:00:00Z",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        webhook = await response.parse()
+        assert_matches_type(WebhookReplayResponse, webhook, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_replay(self, async_client: AsyncXTwitterScraper) -> None:
+        async with async_client.webhooks.with_streaming_response.replay(
+            "id",
+            from_="2026-12-10T09:00:00Z",
+            status="exhausted",
+            to="2026-12-10T10:00:00Z",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            webhook = await response.parse()
+            assert_matches_type(WebhookReplayResponse, webhook, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_path_params_replay(self, async_client: AsyncXTwitterScraper) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `id` but received ''"):
+            await async_client.webhooks.with_raw_response.replay(
+                "",
+                from_="2026-12-10T09:00:00Z",
+                status="exhausted",
+                to="2026-12-10T10:00:00Z",
             )
 
     @pytest.mark.skip(reason="Mock server tests are disabled")

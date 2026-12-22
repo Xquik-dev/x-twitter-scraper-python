@@ -5,12 +5,15 @@
 from __future__ import annotations
 
 from typing import List, Union
+from datetime import datetime
+from typing_extensions import Literal
 
 import httpx
 
 from ..types import (
     webhook_list_params,
     webhook_create_params,
+    webhook_replay_params,
     webhook_update_params,
     webhook_list_deliveries_params,
     webhook_create_telegram_link_params,
@@ -32,6 +35,7 @@ from ..types.monitors.post_monitor import PostEventType
 from ..types.webhook_list_response import WebhookListResponse
 from ..types.webhook_test_response import WebhookTestResponse
 from ..types.webhook_create_response import WebhookCreateResponse
+from ..types.webhook_replay_response import WebhookReplayResponse
 from ..types.webhook_resume_response import WebhookResumeResponse
 from ..types.webhook_deactivate_response import WebhookDeactivateResponse
 from ..types.webhook_list_deliveries_response import WebhookListDeliveriesResponse
@@ -311,6 +315,64 @@ class WebhooksResource(SyncAPIResource):
                 ),
             ),
             cast_to=WebhookListDeliveriesResponse,
+        )
+
+    def replay(
+        self,
+        id: str,
+        *,
+        from_: Union[str, datetime],
+        status: Literal["exhausted", "delivered", "all"],
+        to: Union[str, datetime],
+        event_types: List[Union[EventType, PostEventType]] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WebhookReplayResponse:
+        """
+        Queues past events of an active signed HTTPS webhook for delivery again.
+
+        Replays keep the delivery ID and restart its attempt count. The signed body has
+        `replay: true` and the original `occurredAt`, so check that marker before
+        repeating an action. Pending deliveries and scheduled retries stay unchanged.
+
+        Args:
+          from_: Start of the window, included. An ISO 8601 time with a UTC offset within the
+              last 30 days, matched against the original `occurredAt`.
+
+          status: `exhausted` replays deliveries that ended without success, `delivered` replays
+              accepted ones, and `all` replays both.
+
+          to: End of the window, excluded. An ISO 8601 time with a UTC offset.
+
+          event_types: Event types to replay. Omit it to include every type.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return self._post(
+            path_template("/webhooks/{id}/replay", id=id),
+            body=maybe_transform(
+                {
+                    "from_": from_,
+                    "status": status,
+                    "to": to,
+                    "event_types": event_types,
+                },
+                webhook_replay_params.WebhookReplayParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=WebhookReplayResponse,
         )
 
     def resume(
@@ -649,6 +711,64 @@ class AsyncWebhooksResource(AsyncAPIResource):
             cast_to=WebhookListDeliveriesResponse,
         )
 
+    async def replay(
+        self,
+        id: str,
+        *,
+        from_: Union[str, datetime],
+        status: Literal["exhausted", "delivered", "all"],
+        to: Union[str, datetime],
+        event_types: List[Union[EventType, PostEventType]] | Omit = omit,
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> WebhookReplayResponse:
+        """
+        Queues past events of an active signed HTTPS webhook for delivery again.
+
+        Replays keep the delivery ID and restart its attempt count. The signed body has
+        `replay: true` and the original `occurredAt`, so check that marker before
+        repeating an action. Pending deliveries and scheduled retries stay unchanged.
+
+        Args:
+          from_: Start of the window, included. An ISO 8601 time with a UTC offset within the
+              last 30 days, matched against the original `occurredAt`.
+
+          status: `exhausted` replays deliveries that ended without success, `delivered` replays
+              accepted ones, and `all` replays both.
+
+          to: End of the window, excluded. An ISO 8601 time with a UTC offset.
+
+          event_types: Event types to replay. Omit it to include every type.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not id:
+            raise ValueError(f"Expected a non-empty value for `id` but received {id!r}")
+        return await self._post(
+            path_template("/webhooks/{id}/replay", id=id),
+            body=await async_maybe_transform(
+                {
+                    "from_": from_,
+                    "status": status,
+                    "to": to,
+                    "event_types": event_types,
+                },
+                webhook_replay_params.WebhookReplayParams,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=WebhookReplayResponse,
+        )
+
     async def resume(
         self,
         id: str,
@@ -734,6 +854,9 @@ class WebhooksResourceWithRawResponse:
         self.list_deliveries = to_raw_response_wrapper(
             webhooks.list_deliveries,
         )
+        self.replay = to_raw_response_wrapper(
+            webhooks.replay,
+        )
         self.resume = to_raw_response_wrapper(
             webhooks.resume,
         )
@@ -763,6 +886,9 @@ class AsyncWebhooksResourceWithRawResponse:
         )
         self.list_deliveries = async_to_raw_response_wrapper(
             webhooks.list_deliveries,
+        )
+        self.replay = async_to_raw_response_wrapper(
+            webhooks.replay,
         )
         self.resume = async_to_raw_response_wrapper(
             webhooks.resume,
@@ -794,6 +920,9 @@ class WebhooksResourceWithStreamingResponse:
         self.list_deliveries = to_streamed_response_wrapper(
             webhooks.list_deliveries,
         )
+        self.replay = to_streamed_response_wrapper(
+            webhooks.replay,
+        )
         self.resume = to_streamed_response_wrapper(
             webhooks.resume,
         )
@@ -823,6 +952,9 @@ class AsyncWebhooksResourceWithStreamingResponse:
         )
         self.list_deliveries = async_to_streamed_response_wrapper(
             webhooks.list_deliveries,
+        )
+        self.replay = async_to_streamed_response_wrapper(
+            webhooks.replay,
         )
         self.resume = async_to_streamed_response_wrapper(
             webhooks.resume,
