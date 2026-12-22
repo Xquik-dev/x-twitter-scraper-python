@@ -10,8 +10,8 @@ abstract: >-
   typed sync & async clients. Not affiliated with X Corp.
 authors:
   - name: Xquik
-version: 0.22.0
-date-released: 2026-11-24
+version: 0.23.0
+date-released: 2026-12-22
 url: https://github.com/Xquik-dev/x-twitter-scraper-python
 repository-code: https://github.com/Xquik-dev/x-twitter-scraper-python
 license: Apache-2.0
