@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Leading and trailing whitespace and line breaks on an API key or bearer token are ignored, so keys read from files work. A line break or another character rejected by HTTP headers inside the value raises `XTwitterScraperError` when constructing the client, before any request is sent.
+- Debug and info logs now emit structured HTTP metadata on the SDK logger while leaving the `httpx` logger alone. Header values appear for a fixed list including `content-type`, `retry-after`, and `x-request-id`, other header and query values show as `***`, bodies are omitted, and errors log exception types without changing raised exceptions.
+
 ## 0.23.0 (2026-12-23)
 
 This release adds webhook replay, compose writing steps, batch lookup gap fields, updated redirect header handling, and the API fields added since 0.22.0. Listed drafts now return `DraftDetail` with required `updated_at`, and keyword monitors now use `KeywordEventType` for `event_types`. Email challenges require `challenge_id`, and `client.compose.create` omits `next_step` on the five writing steps.
