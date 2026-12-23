@@ -9,8 +9,8 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 from .._dict_access import ExtractionResultDictAccess
-from .extraction_job import ExtractionJob
 from .shared.tweet_media import TweetMedia
+from .extraction_job_detail import ExtractionJobDetail
 
 __all__ = ["ExtractionRetrieveResponse", "Result", "ResultQuotedPost", "ResultQuotedPostAuthor"]
 
@@ -155,8 +155,8 @@ class Result(ExtractionResultDictAccess):
 class ExtractionRetrieveResponse(BaseModel):
     has_more: bool = FieldInfo(alias="hasMore")
 
-    job: ExtractionJob
-    """Extraction job tracking status, tool type, and result count."""
+    job: ExtractionJobDetail
+    """1 extraction job with the target & search it reads."""
 
     poll_after_ms: int = FieldInfo(alias="pollAfterMs")
 
