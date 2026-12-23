@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Leading and trailing whitespace and line breaks on an API key or bearer token are ignored, so keys read from files work. A line break or another character rejected by HTTP headers inside the value raises `XTwitterScraperError` when constructing the client, before any request is sent.
+- Debug and info logs now emit structured HTTP metadata on the SDK logger while leaving the `httpx` logger alone. Header values appear for a fixed list including `content-type`, `retry-after`, and `x-request-id`, other header and query values show as `***`, bodies are omitted, and errors log exception types without changing raised exceptions.
 - On a redirect to another scheme, host, or port, PUT, PATCH, and DELETE requests with a body raise `APIConnectionError` on HTTP 301, 307, and 308, and POST requests with a body raise `APIConnectionError` on HTTP 307 and 308, without sending the redirected request. HTTP 302 and 303 turn any request into a bodyless GET, HTTP 301 does so for POST, and redirects to the same address or requests without a body are followed as before. A client built with `DefaultHttpxClient(follow_redirects=False)` also raises `APIConnectionError` on these redirects instead of `APIStatusError`.
 
 ## 0.23.0 (2026-12-23)

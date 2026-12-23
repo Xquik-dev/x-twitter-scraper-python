@@ -66,7 +66,7 @@ from ._types import (
     not_given,
 )
 from ._utils import is_dict, asyncify, is_given, lru_cache, is_mapping
-from ._compat import PYDANTIC_V1, model_copy, model_dump
+from ._compat import PYDANTIC_V1, model_copy
 from ._models import GenericModel, SecurityOptions, FinalRequestOptions, validate_type, construct_type
 from ._response import (
     APIResponse,
@@ -91,6 +91,7 @@ from ._exceptions import (
     APIResponseValidationError,
 )
 from ._utils._json import openapi_dumps
+from ._utils._logs import format_url, format_error, format_headers
 
 log: logging.Logger = logging.getLogger(__name__)
 
@@ -457,19 +458,6 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         *,
         retries_taken: int = 0,
     ) -> httpx.Request:
-        if log.isEnabledFor(logging.DEBUG):
-            log.debug(
-                "Request options: %s",
-                model_dump(
-                    options,
-                    exclude_unset=True,
-                    exclude={
-                        "content",
-                    }
-                    if PYDANTIC_V1
-                    else {},
-                ),
-            )
         kwargs: dict[str, Any] = {}
 
         json_data = options.json_data
@@ -690,7 +678,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
             log.debug("%i retries left", remaining_retries)
 
         timeout = self._calculate_retry_timeout(remaining_retries, options, response.headers if response else None)
-        log.info("Retrying request to %s in %f seconds", options.url, timeout)
+        log.info("Retrying request to %s in %f seconds", format_url(options.url), timeout)
 
         return timeout
 
@@ -902,7 +890,7 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
             if options.follow_redirects is not None:
                 kwargs["follow_redirects"] = options.follow_redirects
 
-            log.debug("Sending HTTP Request: %s %s", request.method, request.url)
+            _log_request(request, max_retries)
 
             response = None
             try:
@@ -913,9 +901,7 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
                 )
             except Exception as err:
                 is_timeout = isinstance(err, httpx.TimeoutException)
-                log.debug(
-                    "Encountered httpx.TimeoutException" if is_timeout else "Encountered Exception", exc_info=True
-                )
+                log.debug("Encountered %s", format_error(err))
                 if remaining_retries > 0:
                     self._sleep_for_retry(
                         retries_taken=retries_taken,
@@ -929,19 +915,12 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
                 error_type = APITimeoutError if is_timeout else APIConnectionError
                 raise error_type(request=request) from err
 
-            log.debug(
-                'HTTP Response: %s %s "%i %s" %s',
-                request.method,
-                request.url,
-                response.status_code,
-                response.reason_phrase,
-                response.headers,
-            )
+            _log_response(request, response)
 
             try:
                 response.raise_for_status()
             except httpx.HTTPStatusError as err:
-                log.debug("Encountered httpx.HTTPStatusError", exc_info=True)
+                log.debug("Encountered httpx.HTTPStatusError")
 
                 if remaining_retries > 0 and self._should_retry(err.response):
                     err.response.close()
@@ -1393,7 +1372,7 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
             if options.follow_redirects is not None:
                 kwargs["follow_redirects"] = options.follow_redirects
 
-            log.debug("Sending HTTP Request: %s %s", request.method, request.url)
+            _log_request(request, max_retries)
 
             response = None
             try:
@@ -1404,9 +1383,7 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
                 )
             except Exception as err:
                 is_timeout = isinstance(err, httpx.TimeoutException)
-                log.debug(
-                    "Encountered httpx.TimeoutException" if is_timeout else "Encountered Exception", exc_info=True
-                )
+                log.debug("Encountered %s", format_error(err))
                 if remaining_retries > 0:
                     await self._sleep_for_retry(
                         retries_taken=retries_taken,
@@ -1420,19 +1397,12 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
                 error_type = APITimeoutError if is_timeout else APIConnectionError
                 raise error_type(request=request) from err
 
-            log.debug(
-                'HTTP Response: %s %s "%i %s" %s',
-                request.method,
-                request.url,
-                response.status_code,
-                response.reason_phrase,
-                response.headers,
-            )
+            _log_response(request, response)
 
             try:
                 response.raise_for_status()
             except httpx.HTTPStatusError as err:
-                log.debug("Encountered httpx.HTTPStatusError", exc_info=True)
+                log.debug("Encountered httpx.HTTPStatusError")
 
                 if remaining_retries > 0 and self._should_retry(err.response):
                     await err.response.aclose()
@@ -1680,6 +1650,29 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
     ) -> AsyncPaginator[_T, AsyncPageT]:
         opts = FinalRequestOptions.construct(method=method, url=path, json_data=body, **options)
         return self._request_api_list(model, page, opts)
+
+
+def _log_request(request: httpx.Request, max_retries: int) -> None:
+    if log.isEnabledFor(logging.DEBUG):
+        log.debug(
+            "Sending HTTP Request: %s %s max_retries=%i timeout=%s",
+            request.method,
+            format_url(request.url),
+            max_retries,
+            request.extensions.get("timeout"),
+        )
+
+
+def _log_response(request: httpx.Request, response: httpx.Response) -> None:
+    if log.isEnabledFor(logging.INFO):
+        log.info(
+            'HTTP Response: %s %s "%i %s"',
+            request.method,
+            format_url(request.url),
+            response.status_code,
+            response.reason_phrase,
+        )
+        log.debug("HTTP Response headers: %s", format_headers(response.headers))
 
 
 def _validate_request_body(
