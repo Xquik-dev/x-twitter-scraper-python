@@ -1,12 +1,12 @@
 # Changelog
 
-## 0.23.0 (2026-12-22)
+## 0.23.0 (2026-12-23)
 
-This release adds webhook replay, compose writing steps, batch lookup gap fields, redirect credential scoping, and the API fields added since 0.22.0. Listed drafts now return `DraftDetail` with required `updated_at`, and keyword monitors now use `KeywordEventType` for `event_types`. Email challenges require `challenge_id`, and `client.compose.create` omits `next_step` on the five writing steps.
+This release adds webhook replay, compose writing steps, batch lookup gap fields, updated redirect header handling, and the API fields added since 0.22.0. Listed drafts now return `DraftDetail` with required `updated_at`, and keyword monitors now use `KeywordEventType` for `event_types`. Email challenges require `challenge_id`, and `client.compose.create` omits `next_step` on the five writing steps.
 
 - `client.webhooks.replay` queues past events of an active signed HTTPS webhook within the last 30 days. Pass `from_`, `to`, `status` (`exhausted`, `delivered`, or `all`), and optional `event_types`. It returns `WebhookReplayResponse` with `queued`.
 - `MembersFacepileCommunityMemberPreview` adds optional `username` for previewed Community members when X returns one.
-- Default HTTP clients strip `x-api-key`, `Xquik-Api-Key`, `Authorization`, `Idempotency-Key`, `Proxy-Authorization`, and `Cookie` when a redirect changes scheme, host, or port across any hop. The `aiohttp` extra now requires `httpx_aiohttp>=0.3.0` so redirect cookies pass the same origin check.
+- When following a redirect to a different address, default HTTP clients send the redirected request without the headers tied to the configured address, while redirects to the same address work as before. The `aiohttp` extra now requires `httpx_aiohttp>=0.3.0`.
 - `client.guest_wallets.retrieve_status` and `client.guest_wallets.topup` now accept `bearer_token` authentication in addition to `api_key`.
 - `client.x.lists.retrieve_search`, `client.x.users.retrieve_lists` and `client.x.users.retrieve_list_memberships` add `has_gap`. It is `True` when a temporary failure kept the details of at least one returned List from loading, so some of its optional fields may be missing. Otherwise it is `None`.
 - `client.x.tweets.list` adds `failed_ids`, the requested posts it failed to read, in request order. They cost nothing, so retry them. It is `None` when every post was read.

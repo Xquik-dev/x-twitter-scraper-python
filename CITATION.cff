@@ -11,7 +11,7 @@ abstract: >-
 authors:
   - name: Xquik
 version: 0.23.0
-date-released: 2026-12-22
+date-released: 2026-12-23
 url: https://github.com/Xquik-dev/x-twitter-scraper-python
 repository-code: https://github.com/Xquik-dev/x-twitter-scraper-python
 license: Apache-2.0
