@@ -718,6 +718,8 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 def _scope_redirect_headers(response: httpx.Response, redirect: httpx.Request) -> httpx.Request:
     target = redirect.url
     if any(hop.url.scheme != target.scheme or hop.url.netloc != target.netloc for hop in (response, *response.history)):
+        if redirect.headers.get("Content-Length", "0") != "0" or "Transfer-Encoding" in redirect.headers:
+            raise httpx.RemoteProtocolError("Cannot resend a request body to another origin after a redirect.", request=redirect)
         for name in (
             "x-api-key",
             "Xquik-Api-Key",

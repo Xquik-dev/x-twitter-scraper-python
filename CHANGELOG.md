@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- On a redirect to another scheme, host, or port, PUT, PATCH, and DELETE requests with a body raise `APIConnectionError` on HTTP 301, 307, and 308, and POST requests with a body raise `APIConnectionError` on HTTP 307 and 308, without sending the redirected request. HTTP 302 and 303 turn any request into a bodyless GET, HTTP 301 does so for POST, and redirects to the same address or requests without a body are followed as before. A client built with `DefaultHttpxClient(follow_redirects=False)` also raises `APIConnectionError` on these redirects instead of `APIStatusError`.
+
 ## 0.23.0 (2026-12-23)
 
 This release adds webhook replay, compose writing steps, batch lookup gap fields, updated redirect header handling, and the API fields added since 0.22.0. Listed drafts now return `DraftDetail` with required `updated_at`, and keyword monitors now use `KeywordEventType` for `event_types`. Email challenges require `challenge_id`, and `client.compose.create` omits `next_step` on the five writing steps.
