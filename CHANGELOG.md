@@ -4,6 +4,7 @@
 
 This release adds webhook replay, compose writing steps, batch lookup gap fields, updated redirect header handling, and the API fields added since 0.22.0. Listed drafts now return `DraftDetail` with required `updated_at`, and keyword monitors now use `KeywordEventType` for `event_types`. Email challenges require `challenge_id`, and `client.compose.create` omits `next_step` on the five writing steps.
 
+- Clients configured with a custom `base_url` or `X_TWITTER_SCRAPER_BASE_URL` starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`. Requests sent to those addresses raise `AuthenticationError` (HTTP 401). The default base URL is not affected.
 - `client.webhooks.replay` queues past events of an active signed HTTPS webhook within the last 30 days. Pass `from_`, `to`, `status` (`exhausted`, `delivered`, or `all`), and optional `event_types`. It returns `WebhookReplayResponse` with `queued`.
 - `MembersFacepileCommunityMemberPreview` adds optional `username` for previewed Community members when X returns one.
 - When following a redirect to a different address, default HTTP clients send the redirected request without the headers tied to the configured address, while redirects to the same address work as before. The `aiohttp` extra now requires `httpx_aiohttp>=0.3.0`.
