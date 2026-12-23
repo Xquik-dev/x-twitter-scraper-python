@@ -1,16 +1,21 @@
 # Changelog
 
-## Unreleased
+## 0.23.0 (2026-12-23)
 
-- Default HTTP clients strip `x-api-key`, `Authorization`, `Idempotency-Key`, `Proxy-Authorization`, and `Cookie` when a redirect changes scheme, host, or port across any hop. The `aiohttp` extra now requires `httpx_aiohttp>=0.3.0` so redirect cookies pass the same origin check.
+This release adds webhook replay, compose writing steps, batch lookup gap fields, updated redirect header handling, and the API fields added since 0.22.0. Listed drafts now return `DraftDetail` with required `updated_at`, and keyword monitors now use `KeywordEventType` for `event_types`. Email challenges require `challenge_id`, and `client.compose.create` omits `next_step` on the five writing steps.
+
+- Clients configured with a custom `base_url` or `X_TWITTER_SCRAPER_BASE_URL` starting with `http://xquik.com` or `https://www.xquik.com` must use `https://xquik.com/api/v1`. Requests sent to those addresses raise `AuthenticationError` (HTTP 401). The default base URL is not affected.
+- `client.webhooks.replay` queues past events of an active signed HTTPS webhook within the last 30 days. Pass `from_`, `to`, `status` (`exhausted`, `delivered`, or `all`), and optional `event_types`. It returns `WebhookReplayResponse` with `queued`.
+- `MembersFacepileCommunityMemberPreview` adds optional `username` for previewed Community members when X returns one.
+- When following a redirect to a different address, default HTTP clients send the redirected request without the headers tied to the configured address, while redirects to the same address work as before. This applies to `DefaultHttpxClient`, `DefaultAsyncHttpxClient`, and `DefaultAioHttpClient`, while a plain `httpx.Client` or `httpx.AsyncClient` passed as `http_client` keeps httpx's default redirect behavior. The `aiohttp` extra now requires `httpx_aiohttp>=0.3.0`.
 - `client.guest_wallets.retrieve_status` and `client.guest_wallets.topup` now accept `bearer_token` authentication in addition to `api_key`.
 - `client.x.lists.retrieve_search`, `client.x.users.retrieve_lists` and `client.x.users.retrieve_list_memberships` add `has_gap`. It is `True` when a temporary failure kept the details of at least one returned List from loading, so some of its optional fields may be missing. Otherwise it is `None`.
 - `client.x.tweets.list` adds `failed_ids`, the requested posts it failed to read, in request order. They cost nothing, so retry them. It is `None` when every post was read.
+- `client.x.tweets.list` adds `unprocessed_ids`, the requested posts it skipped because your credits ran out, in request order. They cost nothing. Retry them after you add credits. It is `None` when your credits covered every post.
 - `client.compose.create` adds `generate`, `reply`, `quote`, `humanize`, `thread` and `hooks`. Use `generate=True` with `compose` or `refine` to request drafts. Each result includes the credit charge and each draft includes its scores. Check the result type before reading `next_step`, which the five writing steps omit.
 - Pass `page_budget_ms` to `client.x.tweets.list_top` to limit the time for one page.
 - Email challenges now require `challenge_id`. Failed connection attempts can include `retry_after_ms`.
 - Errors can name invalid parameters, required permissions & skipped post links. Structured errors include `reason` & `next_step` when available.
-- `client.x.tweets.list` adds `unprocessed_ids`, the requested posts it skipped because your credits ran out, in request order. They cost nothing. Retry them after you add credits. It is `None` when your credits covered every post.
 - Keyword monitors now use `KeywordEventType` instead of `EventType` for `event_types`. This covers `create`, `update` & the 4 keyword monitor responses. Replace `List[EventType]` with `List[KeywordEventType]`. Code that only reads the response can use `Sequence[EventType]`.
 - `client.drafts.list` now returns each draft as a `DraftDetail` with `updated_at`. Since `list` is invariant, change `List[Draft]` annotations on `page.drafts` to `List[DraftDetail]` or `Sequence[Draft]`. Code that builds a listed draft by hand must set `updated_at`.
 - `UserProfile` adds `work_experience`, listing public work history entries shown on an X profile with role details, dates, `company_image`, and `company_user`.
@@ -18,6 +23,7 @@
 - Every page with a next page adds `next_step`, which says how to get that page. A last page leaves it out. This covers the 59 page reads, such as `PaginatedTweets`, `PaginatedUsers`, `CommunityPage` and the 6 analysis answers.
 - `Error` adds `next_step`, which says what to do next, and `ErrorCode` adds `invalid_language`, `invalid_league`, `invalid_game_id`, `unsupported_league` and `game_not_found`.
 - `EventDetail` adds `author_id`, `author_username`, `post_id` and `post_url` on post monitor events, as `Event` does.
+- Maintainer check scripts bound `cleanup_stop_children` by elapsed wall time instead of fixed poll counts so signal cleanup finishes within test timeouts on loaded machines.
 
 ## 0.22.0 (2026-11-24)
 

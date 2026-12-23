@@ -231,9 +231,9 @@ Follow [SECURITY.md](SECURITY.md) for private reporting.
 
 ## Releases
 
-GitHub Actions in this repository runs only [Release](.github/workflows/release.yml) on `v*` tags and `workflow_dispatch`.
+GitHub Actions in this repository runs only [Release](.github/workflows/publish-pypi.yml) on `v*` tags and `workflow_dispatch`.
 All pull request and pre-release checks run through `bin/check-local`.
-Every action in `release.yml` is pinned to a full 40-character commit SHA.
+Every action in `publish-pypi.yml` is pinned to a full 40-character commit SHA.
 Default `GITHUB_TOKEN` permissions stay disabled (`permissions: {}`), and build and verification jobs request only `contents: read`.
 Only the `publish` job requests `id-token: write` for PyPI OIDC Trusted Publishing with no stored API token.
 
@@ -241,10 +241,10 @@ First merge a release commit into `main`.
 That commit sets the version in `pyproject.toml` and `src/x_twitter_scraper/_version.py`.
 It also adds a matching `CHANGELOG.md` section.
 Push a matching `v<version>` tag to publish the wheel and source distribution.
-You can also run [Release](.github/workflows/release.yml) on the tag.
+You can also run [Release](.github/workflows/publish-pypi.yml) on `main` to run its tests without publishing.
 The workflow checks both files against PyPI after publication.
 
-On PyPI, trust `Xquik-dev/x-twitter-scraper-python` and workflow `release.yml` for `x-twitter-scraper`.
+On PyPI, trust `Xquik-dev/x-twitter-scraper-python` and workflow `publish-pypi.yml` for `x-twitter-scraper`.
 Set the environment to `pypi`. The workflow needs no API token.
 
 ### Local releases
