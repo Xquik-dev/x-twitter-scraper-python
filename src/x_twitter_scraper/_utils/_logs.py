@@ -2,11 +2,48 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+from __future__ import annotations
+
 import os
 import logging
+from urllib.parse import quote
+
+import httpx
 
 logger: logging.Logger = logging.getLogger("x_twitter_scraper")
-httpx_logger: logging.Logger = logging.getLogger("httpx")
+
+_HEADERS_LOGGED_BY_VALUE = frozenset(
+    {
+        "content-length",
+        "content-type",
+        "date",
+        "retry-after",
+        "retry-after-ms",
+        "x-request-id",
+        "x-should-retry",
+    }
+)
+
+
+def format_headers(headers: httpx.Headers) -> dict[str, str]:
+    return {name: value if name in _HEADERS_LOGGED_BY_VALUE else "***" for name, value in headers.items()}
+
+
+def format_url(value: str | httpx.URL) -> str:
+    """Keep the origin, path and query parameter names of a URL."""
+    url = httpx.URL(value)
+    query = "&".join(f"{quote(name, safe='')}=***" for name in url.params)
+    return str(url.copy_with(userinfo=b"", query=query.encode() if query else None, fragment=None))
+
+
+def format_error(error: BaseException) -> str:
+    """Name an error and up to 4 of its causes."""
+    names: list[str] = []
+    cause: BaseException | None = error
+    while cause is not None and len(names) < 5:
+        names.append(type(cause).__name__)
+        cause = cause.__cause__
+    return " from ".join(names)
 
 
 def _basic_config() -> None:
@@ -21,8 +58,6 @@ def setup_logging() -> None:
     if env == "debug":
         _basic_config()
         logger.setLevel(logging.DEBUG)
-        httpx_logger.setLevel(logging.DEBUG)
     elif env == "info":
         _basic_config()
         logger.setLevel(logging.INFO)
-        httpx_logger.setLevel(logging.INFO)

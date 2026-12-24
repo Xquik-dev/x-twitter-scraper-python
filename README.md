@@ -418,7 +418,7 @@ Set `X_TWITTER_SCRAPER_LOG` to `info` to enable logs.
 export X_TWITTER_SCRAPER_LOG=info
 ```
 
-Use `debug` for request and response details.
+Use `debug` to log request and response metadata on the SDK logger, including method, path, query parameter names, status, and header names. Values outside the built-in header list show as `***`, and bodies are omitted.
 
 ### Distinguishing `None`, `null` & missing fields
 

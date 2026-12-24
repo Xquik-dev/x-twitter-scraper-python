@@ -13,6 +13,7 @@ from x_twitter_scraper import (
     APIStatusError,
     RequestOptions,
     XTwitterScraper,
+    APIConnectionError,
     DefaultHttpxClient,
     AsyncXTwitterScraper,
     DefaultAioHttpClient,
@@ -94,7 +95,7 @@ async def test_redirect_headers_follow_the_origin(backend: str, origin: str, loc
 
 @pytest.mark.parametrize("backend", ["sync", "async", "aiohttp"])
 @pytest.mark.parametrize("status", [307, 308])
-async def test_guest_wallet_key_stays_on_the_original_origin(backend: str, status: int) -> None:
+async def test_guest_wallet_request_stays_on_the_original_origin(backend: str, status: int) -> None:
     origin = "https://api.example.test"
     target = "https://other.example.test/finish"
     sent: list[tuple[str, str, str | None]] = []
@@ -109,21 +110,26 @@ async def test_guest_wallet_key_stays_on_the_original_origin(backend: str, statu
 
     transport = httpx.MockTransport(respond)
     if backend == "sync":
-        with XTwitterScraper(base_url=origin, http_client=DefaultHttpxClient(transport=transport)) as client:
-            client.guest_wallets.with_raw_response.create(
-                amount_minor=1000, currency="usd", idempotency_key="wallet-key"
-            )
+        with XTwitterScraper(
+            base_url=origin, max_retries=0, http_client=DefaultHttpxClient(transport=transport)
+        ) as client:
+            with pytest.raises(APIConnectionError):
+                client.guest_wallets.with_raw_response.create(
+                    amount_minor=1000, currency="usd", idempotency_key="wallet-key"
+                )
     else:
         http_client = DefaultAioHttpClient if backend == "aiohttp" else DefaultAsyncHttpxClient
-        async with AsyncXTwitterScraper(base_url=origin, http_client=http_client(transport=transport)) as async_client:
-            await async_client.guest_wallets.with_raw_response.create(
-                amount_minor=1000, currency="usd", idempotency_key="wallet-key"
-            )
+        async with AsyncXTwitterScraper(
+            base_url=origin, max_retries=0, http_client=http_client(transport=transport)
+        ) as async_client:
+            with pytest.raises(APIConnectionError):
+                await async_client.guest_wallets.with_raw_response.create(
+                    amount_minor=1000, currency="usd", idempotency_key="wallet-key"
+                )
 
     assert sent == [
         ("POST", f"{origin}/guest-wallets", "wallet-key"),
         ("POST", f"{origin}/retry", "wallet-key"),
-        ("POST", target, None),
     ]
 
 

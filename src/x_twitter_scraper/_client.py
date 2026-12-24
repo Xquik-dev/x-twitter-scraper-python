@@ -31,7 +31,7 @@ from ._models import SecurityOptions
 from ._version import __version__
 from ._constants import DEFAULT_BASE_URL
 from ._streaming import Stream as Stream, AsyncStream as AsyncStream
-from ._exceptions import APIStatusError
+from ._exceptions import APIStatusError, XTwitterScraperError
 from ._base_client import (
     DEFAULT_MAX_RETRIES,
     SyncAPIClient,
@@ -88,6 +88,16 @@ __all__ = [
 ]
 
 
+def _credential(name: str, value: str | None) -> str | None:
+    """Trim a credential and check that an HTTP header can hold it."""
+    if value is None:
+        return None
+    value = value.strip()
+    if not (value.isascii() and value.isprintable()):
+        raise XTwitterScraperError(f"`{name}` contains a line break or another character that HTTP headers reject")
+    return value
+
+
 class XTwitterScraper(SyncAPIClient):
     api_key: str | None
     bearer_token: str | None
@@ -113,11 +123,11 @@ class XTwitterScraper(SyncAPIClient):
         """
         if api_key is None:
             api_key = os.environ.get("X_TWITTER_SCRAPER_API_KEY")
-        self.api_key = api_key
+        self.api_key = _credential("api_key", api_key)
 
         if bearer_token is None:
             bearer_token = os.environ.get("X_TWITTER_SCRAPER_BEARER_TOKEN")
-        self.bearer_token = bearer_token
+        self.bearer_token = _credential("bearer_token", bearer_token)
 
         if base_url is None:
             base_url = os.environ.get("X_TWITTER_SCRAPER_BASE_URL")
@@ -432,11 +442,11 @@ class AsyncXTwitterScraper(AsyncAPIClient):
         """
         if api_key is None:
             api_key = os.environ.get("X_TWITTER_SCRAPER_API_KEY")
-        self.api_key = api_key
+        self.api_key = _credential("api_key", api_key)
 
         if bearer_token is None:
             bearer_token = os.environ.get("X_TWITTER_SCRAPER_BEARER_TOKEN")
-        self.bearer_token = bearer_token
+        self.bearer_token = _credential("bearer_token", bearer_token)
 
         if base_url is None:
             base_url = os.environ.get("X_TWITTER_SCRAPER_BASE_URL")
