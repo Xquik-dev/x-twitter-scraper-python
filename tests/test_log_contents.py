@@ -18,8 +18,8 @@ from x_twitter_scraper import (
     XTwitterScraper,
     APIConnectionError,
     DefaultHttpxClient,
-    XTwitterScraperError,
     AsyncXTwitterScraper,
+    XTwitterScraperError,
     DefaultAsyncHttpxClient,
 )
 from x_twitter_scraper._utils import _logs
