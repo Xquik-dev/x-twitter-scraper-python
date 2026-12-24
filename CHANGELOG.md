@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `client.x.tweets.translate` now returns `translation` as `None` when X has no translation or the post is already in that language. A new `message` says which, and both cost nothing. Existing code keeps running, while type checkers ask to handle `None` before reading `translation.text`.
+
 ## 0.23.0 (2026-12-23)
 
 This release adds webhook replay, compose writing steps, batch lookup gap fields, updated redirect header handling, and the API fields added since 0.22.0. Listed drafts now return `DraftDetail` with required `updated_at`, and keyword monitors now use `KeywordEventType` for `event_types`. Email challenges require `challenge_id`, and `client.compose.create` omits `next_step` on the five writing steps.
