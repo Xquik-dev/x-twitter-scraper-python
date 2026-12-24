@@ -182,7 +182,11 @@ def test_clients_reject_a_credential_that_headers_reject(
     client: type[XTwitterScraper] | type[AsyncXTwitterScraper], credential: str, value: str
 ) -> None:
     with pytest.raises(XTwitterScraperError, match=credential) as error:
-        client(base_url=ORIGIN, **{credential: value})
+        client(
+            base_url=ORIGIN,
+            api_key=value if credential == "api_key" else None,
+            bearer_token=value if credential == "bearer_token" else None,
+        )
 
     assert "synthetic" not in str(error.value)
 
