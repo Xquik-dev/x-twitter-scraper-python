@@ -613,7 +613,6 @@ Tweets and replies cost 30 credits, or USD 0.0045 on PAYG, and attached media ad
 Direct messages, media uploads, and standard write actions cost 10 credits, or USD 0.0015 on PAYG.
 X sign-in costs 10 credits when a write needs a fresh sign-in and is refunded if sign-in fails.
 Active monitors cost 30 credits per active monitor-hour, or USD 0.0045 on PAYG, with webhooks included and unlimited monitor slots.
-Account and keyword monitors check every second, and tweet monitors check every 2 to 4 seconds.
 See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for live X (Twitter) API cost.
 
 ### What are the X (Twitter) API rate limits?
