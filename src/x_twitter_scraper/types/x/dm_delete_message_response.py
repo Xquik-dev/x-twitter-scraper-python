@@ -23,9 +23,11 @@ class Account(BaseModel):
 
 
 class Billing(BaseModel):
-    """plannedCredits is the approved maximum.
+    """plannedCredits is the approved maximum for the write alone.
 
-    chargedCredits comes from the settled credit ledger. Pending or failed writes are not charged.
+    chargedCredits comes from the settled credit ledger for the write alone and excludes X sign-ins, even when the write
+    succeeds. A pending or failed write costs nothing, while a successful X sign-in before it stays charged in
+    signInCredits. Xquik refunds any failed sign-in and omits signInCredits when no sign-in fee remains charged.
     """
 
     charged: bool
@@ -35,6 +37,13 @@ class Billing(BaseModel):
     planned_credits: str = FieldInfo(alias="plannedCredits")
 
     status: Literal["not_charged", "pending", "charged", "charge_failed", "refunded"]
+
+    sign_in_credits: Optional[str] = FieldInfo(alias="signInCredits", default=None)
+    """Credits charged for successful X sign-ins before the write, 10 for 1 sign-in or 20 for 2.
+
+    Present only while a sign-in fee stays charged, and omitted if no sign-in was
+    charged or the fee was refunded.
+    """
 
 
 class NextAction(BaseModel):
@@ -118,10 +127,13 @@ class DmDeleteMessageResponse(BaseModel):
     ]
 
     billing: Billing
-    """plannedCredits is the approved maximum.
+    """plannedCredits is the approved maximum for the write alone.
 
-    chargedCredits comes from the settled credit ledger. Pending or failed writes
-    are not charged.
+    chargedCredits comes from the settled credit ledger for the write alone and
+    excludes X sign-ins, even when the write succeeds. A pending or failed write
+    costs nothing, while a successful X sign-in before it stays charged in
+    signInCredits. Xquik refunds any failed sign-in and omits signInCredits when no
+    sign-in fee remains charged.
     """
 
     charged: bool
