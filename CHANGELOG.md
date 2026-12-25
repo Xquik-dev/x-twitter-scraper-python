@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added optional `manual_unlock_confirmed` argument to `client.x.accounts.reauth` in both sync and async clients. Send `True` on each attempt after resolving a `locked` or `challenge` hold on x.com. Reconnects still observe the 1-hour minimum cooldown (`429` with `retryAfterMs`), suspended accounts are unaffected, and omitting the argument keeps existing behavior.
 - `client.x.tweets.translate` now returns `translation` as `None` when X has no translation or the post is already in that language. A new `message` says which, and both cost nothing. Existing code keeps running, while type checkers ask to handle `None` before reading `translation.text`.
 
 ## 0.23.1 (2026-12-24)

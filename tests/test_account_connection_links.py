@@ -217,6 +217,25 @@ class TestConnectionResponses:
             assert created.challenge_id == created.id == CHALLENGE_ID
             assert reauth.challenge_id == reauth.id == CHALLENGE_ID
 
+    async def test_reauth_sends_a_confirmed_unlock_only_when_set(self, asynchronous: bool) -> None:
+        confirmed, _ = await send_with_mock_transport(
+            lambda client: client.x.accounts.reauth("42", password="<ACCOUNT_PASSWORD>", manual_unlock_confirmed=True),
+            lambda client: client.x.accounts.reauth("42", password="<ACCOUNT_PASSWORD>", manual_unlock_confirmed=True),
+            PENDING,
+            asynchronous,
+            "POST",
+        )
+        plain, _ = await send_with_mock_transport(
+            lambda client: client.x.accounts.reauth("42", password="<ACCOUNT_PASSWORD>"),
+            lambda client: client.x.accounts.reauth("42", password="<ACCOUNT_PASSWORD>"),
+            PENDING,
+            asynchronous,
+            "POST",
+        )
+
+        assert json.loads(confirmed.content) == {"password": "<ACCOUNT_PASSWORD>", "manual_unlock_confirmed": True}
+        assert json.loads(plain.content) == {"password": "<ACCOUNT_PASSWORD>"}
+
     async def test_attempt_and_submit_return_the_email_challenge_id(self, asynchronous: bool) -> None:
         _, attempt = await send_with_mock_transport(
             lambda client: client.x.account_connection_attempts.retrieve(ATTEMPT_ID),
