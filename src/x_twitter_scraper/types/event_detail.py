@@ -1128,6 +1128,24 @@ class DataMonitorPost(EventDetailDataDictAccess):
     posts.
     """
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+    """Present only when Xquik could not return one or more fields on the author or an
+    embedded post that X has for that account, naming paths such as
+    author.followers or quoted_tweet.author.createdAt.
+
+    Omitted on complete rows, and never lists fields the account does not have or
+    that X withholds. Optional author fields such as description, location, or
+    pinnedTweetIds may also be missing without appearing here. A row with
+    failedFields costs 0 credits only when its lookup was sent and failed, or
+    received no answer from X in time. If the page ran out of time before the lookup
+    finished, or Xquik was too busy to send the lookup, the row still lists
+    failedFields and is charged as usual. On a charged row, failedFields means only
+    part of the profile was returned, and the row costs the same as a basic row. A
+    smaller page size, a longer page budget, or fewer requests at the same time
+    makes either case less likely. Every returned row still counts toward page size
+    and limit.
+    """
+
     geo: Optional[DataMonitorPostGeo] = None
     """Author-published point, with latitude before longitude."""
 
