@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `client.x.tweets.translate` now returns `translation` as `None` when X has no translation or the post is already in that language. A new `message` says which, and both cost nothing. Existing code keeps running, while type checkers ask to handle `None` before reading `translation.text`.
+
 ## 0.23.1 (2026-12-24)
 
 This patch release updates request-body handling on redirects to another scheme, host, or port, checks API keys when the client is built, and tightens debug log output. Debug logs show less than before. Bodies are gone, and most header and query values appear as `***`. In addition, an API key or bearer token containing a line break or another character that HTTP headers reject inside it raises `XTwitterScraperError` when the client is built rather than on the first request, while leading and trailing white space and line breaks are ignored.
