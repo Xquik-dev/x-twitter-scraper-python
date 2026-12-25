@@ -2489,7 +2489,9 @@ class TweetsResource(SyncAPIResource):
     ) -> TweetTranslateResponse:
         """
         Returns X's own translation of one public tweet into the language you pick, with
-        the links, mentions, and tags X places in the translated text.
+        the links, mentions, and tags X places in the translated text. If X has no
+        translation for the post, or it is already in that language, the answer returns
+        translation null and a message, free of charge.
 
         Args:
           language: Language code to translate into, such as `en`, `tr`, `pt-br`, or `zh-tw`. Upper
@@ -4938,7 +4940,9 @@ class AsyncTweetsResource(AsyncAPIResource):
     ) -> TweetTranslateResponse:
         """
         Returns X's own translation of one public tweet into the language you pick, with
-        the links, mentions, and tags X places in the translated text.
+        the links, mentions, and tags X places in the translated text. If X has no
+        translation for the post, or it is already in that language, the answer returns
+        translation null and a message, free of charge.
 
         Args:
           language: Language code to translate into, such as `en`, `tr`, `pt-br`, or `zh-tw`. Upper

@@ -258,9 +258,8 @@ class Translation(BaseModel):
 
 
 class TweetTranslateResponse(BaseModel):
-    translation: Translation
-    """Holds X's translation of one tweet into the requested language.
+    translation: Optional[Translation]
+    """Null when X has no translation for the post or it is already in the requested language."""
 
-    `entities` holds the links, mentions, and tags with their offsets in the
-    translated text, and is empty when the text has none.
-    """
+    message: Optional[str] = None
+    """Explains why this post returned a null translation."""
