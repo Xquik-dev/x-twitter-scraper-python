@@ -62,8 +62,6 @@ Maintainers add regression tests and run every required gate.
 
 Releases document user impact without exposing exploit details prematurely.
 
-Maintainers publish an advisory when coordinated disclosure permits.
-
 [private-report]: https://github.com/Xquik-dev/x-twitter-scraper-python/security/advisories/new
 
 Xquik is an independent third-party service. Not affiliated with X Corp. "Twitter" and "X" are trademarks of X Corp.
