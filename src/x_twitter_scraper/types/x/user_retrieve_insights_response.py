@@ -8,6 +8,7 @@ from datetime import datetime
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from ..shared.user_profile import UserProfile
 
 __all__ = ["UserRetrieveInsightsResponse", "Insights", "InsightsAverages", "InsightsSample"]
 
@@ -121,3 +122,5 @@ class UserRetrieveInsightsResponse(BaseModel):
 
     message: Optional[str] = None
     """Says why the report has counts only."""
+
+    user: Optional[UserProfile] = None
