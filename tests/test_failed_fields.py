@@ -49,3 +49,16 @@ async def test_a_post_and_its_author_name_the_fields_they_lack(
     assert tweet.failed_fields == post
     assert tweet.author is not None
     assert tweet.author.failed_fields == author
+
+
+async def test_an_article_names_the_fields_it_lacks() -> None:
+    for fields in (["author.createdAt", "author.mediaCount"], None):
+        article: Dict[str, object] = {} if fields is None else {"failedFields": fields}
+        for asynchronous in (False, True):
+            _, result = await send_with_mock_transport(
+                lambda client: client.x.get_article(tweet_id="1"),
+                lambda client: client.x.get_article(tweet_id="1"),
+                {"article": article},
+                asynchronous,
+            )
+            assert result.article.failed_fields == fields

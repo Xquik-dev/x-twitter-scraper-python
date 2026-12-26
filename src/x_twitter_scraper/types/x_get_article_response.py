@@ -122,6 +122,8 @@ class Article(BaseModel):
 
     created_at: Optional[str] = FieldInfo(alias="createdAt", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     lifecycle_state: Optional[Dict[str, object]] = FieldInfo(alias="lifecycleState", default=None)
     """Public metadata whose fields are defined by X."""
 
