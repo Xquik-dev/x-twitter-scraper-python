@@ -11,7 +11,7 @@ Read tweets, profiles, followers & trends as typed Pydantic models.
 Monitor X (Twitter) account updates & receive X (Twitter) webhook events.
 Run tweet scraper jobs, bulk follower exports, and Twitter automation from scripts or services.
 Sync & async clients share every method.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.15 per 1,000), and Business plans drop that rate to USD 0.000119 (USD 0.119 per 1,000).
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop that rate to USD 0.00012.
 Empty searches, failed calls, retries, duplicates, and filtered rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account or connected X account.
@@ -24,7 +24,7 @@ Xquik is independent & not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -600,10 +600,10 @@ Hosted Apify Actors require a paid Apify plan.
 
 | Plan or option | Price | Included credits | Effective read rate |
 | --- | --- | --- | --- |
-| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 per result (USD 0.15 per 1,000), credits never expire |
-| Starter | USD 20 a month | 140,000 credits | USD 0.000143 per result (USD 0.143 per 1,000, saves 4% versus PAYG), unused credits carry over |
-| Pro | USD 99 a month | 770,000 credits | USD 0.000129 per result (USD 0.129 per 1,000, saves 14% versus PAYG), unused credits carry over |
-| Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.000119 per result (USD 0.119 per 1,000, saves 20% versus PAYG), unused credits carry over |
+| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 per result, credits never expire |
+| Starter | USD 20 a month | 140,000 credits | USD 0.000143 per result (saves 4% versus PAYG), unused credits carry over |
+| Pro | USD 99 a month | 770,000 credits | USD 0.000129 per result (saves 14% versus PAYG), unused credits carry over |
+| Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.00012 per result (saves 20% versus PAYG), unused credits carry over |
 
 Standard public reads cost 1 credit per returned tweet, profile, or follower, or USD 0.00015 on pay-as-you-go top-ups.
 Trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return, or USD 0.00015 per request on PAYG.
