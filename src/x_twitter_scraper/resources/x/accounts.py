@@ -264,6 +264,7 @@ class AccountsResource(SyncAPIResource):
         password: str,
         connection_attempt_id: str | Omit = omit,
         email: str | Omit = omit,
+        manual_unlock_confirmed: bool | Omit = omit,
         totp_secret: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -280,6 +281,12 @@ class AccountsResource(SyncAPIResource):
               reaches you. Leave it out to get one in a pending response.
 
           email: Email for the X account (updates stored email)
+
+          manual_unlock_confirmed: Set to true on API-key calls after settling a 429 with reason locked or challenge on
+              x.com. Xquik does not store this flag, so send true on every retry, including after waiting.
+              Send true first, and wait only if that call returns 429 with retryAfterMs. These cooldowns
+              last at least 1 hour, or longer after repeated failures. The default is false, and this
+              field has no effect on suspended accounts.
 
           totp_secret: Replacement Authenticator App TOTP secret. Omit it to reuse the saved secret.
 
@@ -302,6 +309,7 @@ class AccountsResource(SyncAPIResource):
                         "password": password,
                         "connection_attempt_id": connection_attempt_id,
                         "email": email,
+                        "manual_unlock_confirmed": manual_unlock_confirmed,
                         "totp_secret": totp_secret,
                     },
                     account_reauth_params.AccountReauthParams,
@@ -548,6 +556,7 @@ class AsyncAccountsResource(AsyncAPIResource):
         password: str,
         connection_attempt_id: str | Omit = omit,
         email: str | Omit = omit,
+        manual_unlock_confirmed: bool | Omit = omit,
         totp_secret: str | Omit = omit,
         extra_headers: Headers | None = None,
         extra_query: Query | None = None,
@@ -564,6 +573,12 @@ class AsyncAccountsResource(AsyncAPIResource):
               reaches you. Leave it out to get one in a pending response.
 
           email: Email for the X account (updates stored email)
+
+          manual_unlock_confirmed: Set to true on API-key calls after settling a 429 with reason locked or challenge on
+              x.com. Xquik does not store this flag, so send true on every retry, including after waiting.
+              Send true first, and wait only if that call returns 429 with retryAfterMs. These cooldowns
+              last at least 1 hour, or longer after repeated failures. The default is false, and this
+              field has no effect on suspended accounts.
 
           totp_secret: Replacement Authenticator App TOTP secret. Omit it to reuse the saved secret.
 
@@ -586,6 +601,7 @@ class AsyncAccountsResource(AsyncAPIResource):
                         "password": password,
                         "connection_attempt_id": connection_attempt_id,
                         "email": email,
+                        "manual_unlock_confirmed": manual_unlock_confirmed,
                         "totp_secret": totp_secret,
                     },
                     account_reauth_params.AccountReauthParams,

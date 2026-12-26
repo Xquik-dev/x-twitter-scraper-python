@@ -49,6 +49,12 @@ class PaginatedTweets(BaseModel):
 
     tweets: List[SearchTweet]
 
+    complete: Optional[Literal[False]] = None
+    """Present as false only on cursor pages when X search was busy and the page ended early.
+
+    Returned posts are complete to that point, and older matches may follow. Follow the included next_cursor to continue without duplicate posts or charges. Omitted otherwise.
+    """
+
     end_reason: Optional[Literal["stalled"]] = FieldInfo(alias="endReason", default=None)
     """Present on a last page that X cut short.
 

@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from typing_extensions import Literal
 
 import httpx
 import pytest
@@ -165,7 +166,10 @@ async def test_retrieve_reads_the_charge_and_oauth_caller(asynchronous: bool) ->
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
-async def test_export_sends_the_format_and_returns_the_file(asynchronous: bool) -> None:
+@pytest.mark.parametrize("file_format", ["csv", "html"])
+async def test_export_sends_the_format_and_returns_the_file(
+    file_format: Literal["csv", "html"], asynchronous: bool
+) -> None:
     requests: list[httpx.Request] = []
 
     def respond(request: httpx.Request) -> httpx.Response:
@@ -177,16 +181,16 @@ async def test_export_sends_the_format_and_returns_the_file(asynchronous: bool) 
         async with AsyncXTwitterScraper(
             api_key="isolated-test", http_client=httpx.AsyncClient(transport=transport)
         ) as async_client:
-            async_file = await async_client.activity.export(format="csv", status="failed,running")
+            async_file = await async_client.activity.export(format=file_format, status="failed,running")
             content = await async_file.read()
     else:
         with XTwitterScraper(api_key="isolated-test", http_client=httpx.Client(transport=transport)) as client:
-            content = client.activity.export(format="csv", status="failed,running").read()
+            content = client.activity.export(format=file_format, status="failed,running").read()
 
     assert content == CSV
     assert len(requests) == 1
     assert requests[0].url.path == "/api/v1/activity"
-    assert dict(requests[0].url.params) == {"format": "csv", "status": "failed,running"}
+    assert dict(requests[0].url.params) == {"format": file_format, "status": "failed,running"}
     assert requests[0].headers["Accept"] == "application/octet-stream"
 
 

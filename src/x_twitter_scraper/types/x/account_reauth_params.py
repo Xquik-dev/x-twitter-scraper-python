@@ -22,5 +22,14 @@ class AccountReauthParams(TypedDict, total=False):
     email: str
     """Email for the X account (updates stored email)"""
 
+    manual_unlock_confirmed: bool
+    """
+    Set to true on API-key calls after settling a 429 with reason locked or challenge on x.com.
+
+    Xquik does not store this flag, so send true on every retry, including after waiting. Send true first, and
+    wait only if that call returns 429 with retryAfterMs. These cooldowns last at least 1 hour, or longer after
+    repeated failures. The default is false, and this field has no effect on suspended accounts.
+    """
+
     totp_secret: str
     """Replacement Authenticator App TOTP secret. Omit it to reuse the saved secret."""

@@ -3180,6 +3180,8 @@ class QuotedTweetQuotedTweetQuotedTweet(BaseModel):
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     geo: Optional[Geo] = None
 
     grok_share_attachment: Optional[Dict[str, object]] = FieldInfo(alias="grokShareAttachment", default=None)
@@ -3972,6 +3974,8 @@ class QuotedTweetQuotedTweetRetweetedTweet(BaseModel):
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     geo: Optional[Geo] = None
 
     grok_share_attachment: Optional[Dict[str, object]] = FieldInfo(alias="grokShareAttachment", default=None)
@@ -4256,6 +4260,8 @@ class QuotedTweetQuotedTweet(BaseModel):
     """Lists hashtags, symbols, links, and mentions from tweet text."""
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
+
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
 
     geo: Optional[Geo] = None
 
@@ -5522,6 +5528,8 @@ class QuotedTweetRetweetedTweetQuotedTweet(BaseModel):
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     geo: Optional[Geo] = None
 
     grok_share_attachment: Optional[Dict[str, object]] = FieldInfo(alias="grokShareAttachment", default=None)
@@ -6314,6 +6322,8 @@ class QuotedTweetRetweetedTweetRetweetedTweet(BaseModel):
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     geo: Optional[Geo] = None
 
     grok_share_attachment: Optional[Dict[str, object]] = FieldInfo(alias="grokShareAttachment", default=None)
@@ -6598,6 +6608,8 @@ class QuotedTweetRetweetedTweet(BaseModel):
     """Lists hashtags, symbols, links, and mentions from tweet text."""
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
+
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
 
     geo: Optional[Geo] = None
 
@@ -6887,6 +6899,8 @@ class QuotedTweet(BaseModel):
     """Lists hashtags, symbols, links, and mentions from tweet text."""
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
+
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
 
     geo: Optional[Geo] = None
 
@@ -8618,6 +8632,8 @@ class RetweetedTweetQuotedTweetQuotedTweet(BaseModel):
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     geo: Optional[Geo] = None
 
     grok_share_attachment: Optional[Dict[str, object]] = FieldInfo(alias="grokShareAttachment", default=None)
@@ -9410,6 +9426,8 @@ class RetweetedTweetQuotedTweetRetweetedTweet(BaseModel):
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     geo: Optional[Geo] = None
 
     grok_share_attachment: Optional[Dict[str, object]] = FieldInfo(alias="grokShareAttachment", default=None)
@@ -9694,6 +9712,8 @@ class RetweetedTweetQuotedTweet(BaseModel):
     """Lists hashtags, symbols, links, and mentions from tweet text."""
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
+
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
 
     geo: Optional[Geo] = None
 
@@ -10962,6 +10982,8 @@ class RetweetedTweetRetweetedTweetQuotedTweet(BaseModel):
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     geo: Optional[Geo] = None
 
     grok_share_attachment: Optional[Dict[str, object]] = FieldInfo(alias="grokShareAttachment", default=None)
@@ -11754,6 +11776,8 @@ class RetweetedTweetRetweetedTweetRetweetedTweet(BaseModel):
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
 
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+
     geo: Optional[Geo] = None
 
     grok_share_attachment: Optional[Dict[str, object]] = FieldInfo(alias="grokShareAttachment", default=None)
@@ -12040,6 +12064,8 @@ class RetweetedTweetRetweetedTweet(BaseModel):
     """Lists hashtags, symbols, links, and mentions from tweet text."""
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
+
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
 
     geo: Optional[Geo] = None
 
@@ -12331,6 +12357,8 @@ class RetweetedTweet(BaseModel):
     """Lists hashtags, symbols, links, and mentions from tweet text."""
 
     exclusive_content: Optional[ExclusiveContent] = FieldInfo(alias="exclusiveContent", default=None)
+
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
 
     geo: Optional[Geo] = None
 
@@ -12638,6 +12666,24 @@ class EmbeddedTweet(BaseModel):
 
     Non-subscribers get the preview text & the subscribe link. Omitted on public
     posts.
+    """
+
+    failed_fields: Optional[List[str]] = FieldInfo(alias="failedFields", default=None)
+    """Present only when Xquik could not return one or more fields on the author or an
+    embedded post that X has for that account, naming paths such as
+    author.followers or quoted_tweet.author.createdAt.
+
+    Omitted on complete rows, and never lists fields the account does not have or
+    that X withholds. Optional author fields such as description, location, or
+    pinnedTweetIds may also be missing without appearing here. A row with
+    failedFields costs 0 credits only when its lookup was sent and failed, or
+    received no answer from X in time. If the page ran out of time before the lookup
+    finished, or Xquik was too busy to send the lookup, the row still lists
+    failedFields and is charged as usual. On a charged row, failedFields means only
+    part of the profile was returned, and the row costs the same as a basic row. A
+    smaller page size, a longer page budget, or fewer requests at the same time
+    makes either case less likely. Every returned row still counts toward page size
+    and limit.
     """
 
     geo: Optional[Geo] = None
