@@ -14,7 +14,7 @@ __all__ = ["ExtractionExportResultsParams"]
 
 
 class ExtractionExportResultsParams(TypedDict, total=False):
-    format: Required[Literal["csv", "json", "md", "md-document", "pdf", "txt", "xlsx"]]
+    format: Required[Literal["csv", "html", "json", "md", "md-document", "pdf", "txt", "xlsx"]]
     """Export file format"""
 
     business_email_only: Annotated[bool, PropertyInfo(alias="businessEmailOnly")]

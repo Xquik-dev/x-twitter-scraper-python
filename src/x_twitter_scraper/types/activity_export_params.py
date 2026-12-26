@@ -14,7 +14,7 @@ __all__ = ["ActivityExportParams"]
 
 
 class ActivityExportParams(TypedDict, total=False):
-    format: Required[Literal["csv", "json", "md", "md-document", "pdf", "txt", "xlsx"]]
+    format: Required[Literal["csv", "html", "json", "md", "md-document", "pdf", "txt", "xlsx"]]
     """File format. PDF stops at 10,000 rows."""
 
     category: str
