@@ -10,6 +10,7 @@ from typing_extensions import Literal
 from pydantic import Field as FieldInfo
 
 from ...._models import BaseModel
+from ...shared.user_profile import AffiliatesHighlightedLabel
 
 __all__ = ["JoinDeleteAllResponse", "Account", "Billing", "NextAction", "Request", "Result", "Target"]
 
@@ -85,6 +86,22 @@ class Target(BaseModel):
     id: str
 
     type: Literal["tweet", "user", "community"]
+
+    affiliates_highlighted_label: Optional[AffiliatesHighlightedLabel] = FieldInfo(
+        alias="affiliatesHighlightedLabel", default=None
+    )
+    """Organization affiliation label shown on an X profile."""
+
+    is_blue_verified: Optional[bool] = FieldInfo(alias="isBlueVerified", default=None)
+    """Whether X shows a blue verification badge"""
+
+    name: Optional[str] = None
+
+    profile_picture: Optional[str] = FieldInfo(alias="profilePicture", default=None)
+
+    username: Optional[str] = None
+
+    verified_type: Optional[str] = FieldInfo(alias="verifiedType", default=None)
 
 
 class JoinDeleteAllResponse(BaseModel):

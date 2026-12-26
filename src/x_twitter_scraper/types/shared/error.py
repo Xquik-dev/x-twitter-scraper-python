@@ -188,6 +188,7 @@ ErrorCode: TypeAlias = Literal[
     "x_user_lookup_failed",
     "x_username_taken",
     "x_video_too_large",
+    "x_video_too_long",
     "x_write_ambiguous",
     "x_write_failed",
 ]
