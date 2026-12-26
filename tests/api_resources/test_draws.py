@@ -12,6 +12,7 @@ from tests.utils import assert_matches_type
 from x_twitter_scraper import XTwitterScraper, AsyncXTwitterScraper
 from x_twitter_scraper.types import (
     DrawRunResponse,
+    DrawExportParams,
     DrawListResponse,
     DrawRetrieveResponse,
 )
@@ -116,6 +117,12 @@ class TestDraws:
         assert draw.json() == {"foo": "bar"}
         assert cast(Any, draw.is_closed) is True
         assert isinstance(draw, BinaryAPIResponse)
+
+    @parametrize
+    def test_export_html(self, client: XTwitterScraper) -> None:
+        params: DrawExportParams = {"format": "html"}
+        draw = client.draws.export(id="f4bd00a2-7b4e-4e59-8e1b-72e2c9f12345", **params)
+        assert draw.http_request.url.params["format"] == "html"
 
     @parametrize
     def test_method_export_with_all_params(self, client: XTwitterScraper) -> None:
@@ -318,6 +325,12 @@ class TestAsyncDraws:
         assert await draw.json() == {"foo": "bar"}
         assert cast(Any, draw.is_closed) is True
         assert isinstance(draw, AsyncBinaryAPIResponse)
+
+    @parametrize
+    async def test_export_html(self, async_client: AsyncXTwitterScraper) -> None:
+        params: DrawExportParams = {"format": "html"}
+        draw = await async_client.draws.export(id="f4bd00a2-7b4e-4e59-8e1b-72e2c9f12345", **params)
+        assert draw.http_request.url.params["format"] == "html"
 
     @parametrize
     async def test_method_export_with_all_params(self, async_client: AsyncXTwitterScraper) -> None:
