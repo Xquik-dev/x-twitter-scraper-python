@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `client.draws.export`, `client.extractions.export_results`, and `client.activity.export` accept `format="html"` in both the sync and async clients. Each call returns an offline HTML table that opens in a browser.
 - Added optional `manual_unlock_confirmed` argument to `client.x.accounts.reauth` in both sync and async clients. Send `True` on each attempt after resolving a `locked` or `challenge` hold on x.com. Reconnects still observe the 1-hour minimum cooldown (`429` with `retryAfterMs`), suspended accounts are unaffected, and omitting the argument keeps existing behavior.
 - `client.x.tweets.translate` now returns `translation` as `None` when X has no translation or the post is already in that language. A new `message` says which, and both cost nothing. Existing code keeps running, while type checkers ask to handle `None` before reading `translation.text`.
 

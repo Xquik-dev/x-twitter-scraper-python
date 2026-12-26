@@ -164,7 +164,7 @@ class ActivityResource(SyncAPIResource):
     def export(
         self,
         *,
-        format: Literal["csv", "json", "md", "md-document", "pdf", "txt", "xlsx"],
+        format: Literal["csv", "html", "json", "md", "md-document", "pdf", "txt", "xlsx"],
         category: str | Omit = omit,
         limit: int | Omit = omit,
         q: str | Omit = omit,
@@ -357,7 +357,7 @@ class AsyncActivityResource(AsyncAPIResource):
     async def export(
         self,
         *,
-        format: Literal["csv", "json", "md", "md-document", "pdf", "txt", "xlsx"],
+        format: Literal["csv", "html", "json", "md", "md-document", "pdf", "txt", "xlsx"],
         category: str | Omit = omit,
         limit: int | Omit = omit,
         q: str | Omit = omit,

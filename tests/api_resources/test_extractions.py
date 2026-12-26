@@ -15,6 +15,7 @@ from x_twitter_scraper.types import (
     ExtractionListResponse,
     ExtractionCancelResponse,
     ExtractionRetrieveResponse,
+    ExtractionExportResultsParams,
     ExtractionEstimateCostResponse,
 )
 from x_twitter_scraper._utils import parse_date, parse_datetime
@@ -325,6 +326,12 @@ class TestExtractions:
         assert extraction.json() == {"foo": "bar"}
         assert cast(Any, extraction.is_closed) is True
         assert isinstance(extraction, BinaryAPIResponse)
+
+    @parametrize
+    def test_export_results_html(self, client: XTwitterScraper) -> None:
+        params: ExtractionExportResultsParams = {"format": "html"}
+        extraction = client.extractions.export_results(id="L3NjAbCdEfGh", **params)
+        assert extraction.http_request.url.params["format"] == "html"
 
     @parametrize
     def test_method_export_results_with_all_params(self, client: XTwitterScraper) -> None:
@@ -856,6 +863,12 @@ class TestAsyncExtractions:
         assert await extraction.json() == {"foo": "bar"}
         assert cast(Any, extraction.is_closed) is True
         assert isinstance(extraction, AsyncBinaryAPIResponse)
+
+    @parametrize
+    async def test_export_results_html(self, async_client: AsyncXTwitterScraper) -> None:
+        params: ExtractionExportResultsParams = {"format": "html"}
+        extraction = await async_client.extractions.export_results(id="L3NjAbCdEfGh", **params)
+        assert extraction.http_request.url.params["format"] == "html"
 
     @parametrize
     async def test_method_export_results_with_all_params(self, async_client: AsyncXTwitterScraper) -> None:
