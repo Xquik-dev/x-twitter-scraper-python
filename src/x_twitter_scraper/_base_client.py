@@ -34,6 +34,7 @@ from typing import (
     cast,
     overload,
 )
+from ipaddress import IPv6Address
 from typing_extensions import Literal, override, get_origin
 
 import anyio
@@ -442,12 +443,23 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         return headers
 
     def _prepare_url(self, url: str) -> URL:
-        merge_url = URL(url)
-        if merge_url.is_relative_url:
-            merge_raw_path = self.base_url.raw_path + merge_url.raw_path.lstrip(b"/")
-            return self.base_url.copy_with(raw_path=merge_raw_path)
+        if url.startswith("//") or "\\" in url or " " in url or not url.isprintable():
+            raise ValueError("Request URLs cannot start with // or contain whitespace, controls, or backslashes.")
 
-        return merge_url
+        try:
+            target = URL(url)
+        except httpx.InvalidURL:
+            raise ValueError("Invalid request URL.") from None
+
+        base = self.base_url
+        if not target.scheme and not target.netloc:
+            return base.copy_with(raw_path=base.raw_path + target.raw_path.lstrip(b"/"))
+
+        if target.scheme not in ("http", "https") or _origin(target) != _origin(base):
+            raise ValueError("Request URL must match the scheme, host, and port of base_url.")
+        if target.userinfo or url.partition("://")[2].startswith("@"):
+            raise ValueError("Request URL must not include user information.")
+        return target
 
     def _make_sse_decoder(self) -> SSEDecoder | SSEBytesDecoder:
         return SSEDecoder()
@@ -469,6 +481,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
             else:
                 raise RuntimeError(f"Unexpected JSON data type, {type(json_data)}, cannot merge with `extra_body`")
 
+        prepared_url = self._prepare_url(options.url)
         headers = self._build_headers(options, retries_taken=retries_taken)
         params = _merge_mappings({**self._auth_query(options.security), **self.default_query}, options.params)
         content_type = headers.get("Content-Type")
@@ -490,7 +503,6 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
             if not files:
                 files = cast(HttpxRequestFiles, ForceMultipartDict())
 
-        prepared_url = self._prepare_url(options.url)
         if params and prepared_url.query:
             existing = tuple((key, value) for key, value in prepared_url.params.multi_items() if key not in params)
             query = str(httpx.QueryParams(existing))
@@ -701,6 +713,12 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
     def _idempotency_key(self) -> str:
         return f"stainless-python-retry-{uuid.uuid4()}"
+
+
+def _origin(url: URL) -> tuple[str, bytes | IPv6Address, int | None]:
+    host = IPv6Address(url.host) if b":" in url.raw_host else url.raw_host
+    port = url.port if url.port is not None else {"http": 80, "https": 443}.get(url.scheme)
+    return url.scheme, host, port
 
 
 def _scope_redirect_headers(response: httpx.Response, redirect: httpx.Request) -> httpx.Request:
