@@ -11,7 +11,7 @@ Read tweets, profiles, followers & trends as typed Pydantic models.
 Monitor X (Twitter) account updates & receive X (Twitter) webhook events.
 Run tweet scraper jobs, bulk follower exports, and Twitter automation from scripts or services.
 Sync & async clients share every method.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop that rate to USD 0.00012.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop that rate to USD 0.000119.
 Empty searches, failed calls, retries, duplicates, and filtered rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account or connected X account.
