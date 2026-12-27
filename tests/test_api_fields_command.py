@@ -685,6 +685,7 @@ REPOSITORY_SPEC: Dict[str, object] = {
                                 "required": ["account"],
                                 "properties": {
                                     "account": {"type": "string"},
+                                    "alt_text": {"type": "string"},
                                     "caption": {"type": "string"},
                                     "file": {"type": "string", "format": "binary"},
                                     "is_long_video": {"type": "boolean"},

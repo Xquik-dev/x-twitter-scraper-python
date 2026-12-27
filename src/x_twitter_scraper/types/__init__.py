@@ -42,6 +42,7 @@ from .draw_detail import DrawDetail as DrawDetail
 from .draft_detail import DraftDetail as DraftDetail
 from .event_detail import EventDetail as EventDetail
 from .style_profile import StyleProfile as StyleProfile
+from .draft_composer import DraftComposer as DraftComposer
 from .draw_list_item import DrawListItem as DrawListItem
 from .extraction_job import ExtractionJob as ExtractionJob
 from .activity_record import ActivityRecord as ActivityRecord

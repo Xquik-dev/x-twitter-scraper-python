@@ -112,6 +112,7 @@ class MediaResource(SyncAPIResource):
         *,
         account: str,
         idempotency_key: str,
+        alt_text: str | Omit = omit,
         file: FileTypes | Omit = omit,
         is_long_video: bool | Omit = omit,
         url: str | Omit = omit,
@@ -156,6 +157,7 @@ class MediaResource(SyncAPIResource):
         body = deepcopy_with_paths(
             {
                 "account": account,
+                "alt_text": alt_text,
                 "url": url,
                 "file": file,
                 "is_long_video": is_long_video,
@@ -261,6 +263,7 @@ class AsyncMediaResource(AsyncAPIResource):
         *,
         account: str,
         idempotency_key: str,
+        alt_text: str | Omit = omit,
         file: FileTypes | Omit = omit,
         is_long_video: bool | Omit = omit,
         url: str | Omit = omit,
@@ -305,6 +308,7 @@ class AsyncMediaResource(AsyncAPIResource):
         body = deepcopy_with_paths(
             {
                 "account": account,
+                "alt_text": alt_text,
                 "url": url,
                 "file": file,
                 "is_long_video": is_long_video,

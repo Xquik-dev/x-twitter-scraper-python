@@ -125,6 +125,7 @@ class TweetsResource(SyncAPIResource):
         *,
         account: str,
         idempotency_key: str,
+        alt_text: str | Omit = omit,
         community_id: str | Omit = omit,
         is_note_tweet: bool | Omit = omit,
         media: SequenceNotStr[str] | Omit = omit,
@@ -181,6 +182,7 @@ class TweetsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "account": account,
+                    "alt_text": alt_text,
                     "community_id": community_id,
                     "is_note_tweet": is_note_tweet,
                     "media": media,
@@ -2576,6 +2578,7 @@ class AsyncTweetsResource(AsyncAPIResource):
         *,
         account: str,
         idempotency_key: str,
+        alt_text: str | Omit = omit,
         community_id: str | Omit = omit,
         is_note_tweet: bool | Omit = omit,
         media: SequenceNotStr[str] | Omit = omit,
@@ -2632,6 +2635,7 @@ class AsyncTweetsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "account": account,
+                    "alt_text": alt_text,
                     "community_id": community_id,
                     "is_note_tweet": is_note_tweet,
                     "media": media,

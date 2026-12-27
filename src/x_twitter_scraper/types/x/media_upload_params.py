@@ -16,6 +16,8 @@ class MediaUploadParams(TypedDict, total=False):
     account: Required[str]
     """X account (@username or ID) uploading media"""
 
+    alt_text: str
+
     file: FileTypes
     """Media file to upload, up to 15 MB.
     A larger file gets 413 `media_too_large` before any account lookup.
