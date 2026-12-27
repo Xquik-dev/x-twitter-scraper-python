@@ -600,10 +600,10 @@ Hosted Apify Actors require a paid Apify plan.
 
 | Plan or option | Price | Included credits | Effective read rate |
 | --- | --- | --- | --- |
-| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 per result, credits never expire |
-| Starter | USD 20 a month | 140,000 credits | USD 0.000143 per result (saves 4% versus PAYG), unused credits carry over |
-| Pro | USD 99 a month | 770,000 credits | USD 0.000129 per result (saves 14% versus PAYG), unused credits carry over |
-| Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.00012 per result (saves 20% versus PAYG), unused credits carry over |
+| Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 per result (USD 0.15 per 1,000), credits never expire |
+| Starter | USD 20 a month | 140,000 credits | USD 0.000143 per result (USD 0.143 per 1,000, saves 4% versus PAYG), unused credits carry over |
+| Pro | USD 99 a month | 770,000 credits | USD 0.000129 per result (USD 0.129 per 1,000, saves 14% versus PAYG), unused credits carry over |
+| Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.000119 per result (USD 0.119 per 1,000, saves 20% versus PAYG), unused credits carry over |
 
 Standard public reads cost 1 credit per returned tweet, profile, or follower, or USD 0.00015 on pay-as-you-go top-ups.
 Trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return, or USD 0.00015 per request on PAYG.
