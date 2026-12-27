@@ -11,8 +11,8 @@ Read tweets, profiles, followers & trends as typed Pydantic models.
 Monitor X (Twitter) account updates & receive X (Twitter) webhook events.
 Run tweet scraper jobs, bulk follower exports, and Twitter automation from scripts or services.
 Sync & async clients share every method.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.15 per 1,000), and Business plans drop that rate to USD 0.000119 (USD 0.119 per 1,000).
-Empty searches, failed calls, retries, duplicates, and filtered rows cost 0 credits.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop that rate to USD 0.00012.
+Empty searches, failed requests, duplicates, and filtered rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account or connected X account.
 Connected X accounts serve only posting and write actions.
@@ -24,7 +24,7 @@ Xquik is independent & not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
-The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.15 per 1,000. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.173 per 1,000. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
+The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
 
@@ -105,7 +105,8 @@ for tweet in response.tweets:
 
 TwitterAPI.io permanently discontinued its API service on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Migrate Python pipelines to Xquik with the same `x-api-key` authentication model and the same `has_next_page`, `next_cursor`, and `cursor` pagination loop.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and empty searches, failed calls, retries, and filtered rows cost 0 credits.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result.
+Empty searches, failed requests, and filtered rows cost 0 credits.
 Public reads require no proxies, login cookies, or connected X accounts.
 
 `client.x.tweets.search` takes `limit`.
