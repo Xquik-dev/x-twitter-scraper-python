@@ -55,10 +55,11 @@ class PaginatedTweets(BaseModel):
     Returned posts are complete to that point, and older matches may follow. Follow the included next_cursor to continue without duplicate posts or charges. Omitted otherwise.
     """
 
-    end_reason: Optional[Literal["stalled"]] = FieldInfo(alias="endReason", default=None)
+    end_reason: Optional[Literal["stalled", "search_capacity"]] = FieldInfo(alias="endReason", default=None)
     """Present on a last page that X cut short.
 
     `stalled` means X returned no new results 2 times in a row, so the list may hold more.
+    `search_capacity`: X search was busy for 2 pages in a row with no new reply, so more replies may exist. Read again later without a cursor.
     """
 
     filtered_count: Optional[int] = None

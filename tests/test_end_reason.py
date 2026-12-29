@@ -29,7 +29,14 @@ def call(client: object, method: str, arguments: Dict[str, object]) -> Any:
 
 @pytest.mark.parametrize("asynchronous", [False, True])
 @pytest.mark.parametrize(("method", "arguments", "page"), READS)
-@pytest.mark.parametrize(("ending", "expected"), [({"endReason": "stalled"}, "stalled"), ({}, None)])
+@pytest.mark.parametrize(
+    ("ending", "expected"),
+    [
+        ({"endReason": "stalled"}, "stalled"),
+        ({"endReason": "search_capacity"}, "search_capacity"),
+        ({}, None),
+    ],
+)
 async def test_a_last_page_says_when_x_cut_it_short(
     method: str,
     arguments: Dict[str, object],
