@@ -31,6 +31,13 @@ class Message(BaseModel):
 
 
 class DmRetrieveHistoryResponse(BaseModel):
+    encrypted_messages_included: bool
+    """Always false.
+
+    Indicates that encrypted direct messages are excluded from this response and
+    Xquik cannot tell whether any exist.
+    """
+
     has_next_page: bool
 
     messages: List[Message]

@@ -165,6 +165,7 @@ ErrorCode: TypeAlias = Literal[
     "x_community_post_removed",
     "x_content_too_long",
     "x_daily_limit",
+    "x_dm_encryption_required",
     "x_dm_not_allowed",
     "x_dm_not_deleted",
     "x_dm_not_sent",
