@@ -13,7 +13,7 @@ async def test_dm_history_says_it_leaves_out_encrypted_messages(asynchronous: bo
         "messages": [],
         "has_next_page": False,
         "next_cursor": "",
-        "encrypted_messages_included": False,
+        "encryptedMessagesIncluded": False,
     }
     _, history = await send_with_mock_transport(
         lambda client: client.x.dm.retrieve_history("1", account="nasa"),

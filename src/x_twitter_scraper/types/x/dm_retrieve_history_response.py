@@ -31,7 +31,7 @@ class Message(BaseModel):
 
 
 class DmRetrieveHistoryResponse(BaseModel):
-    encrypted_messages_included: bool
+    encrypted_messages_included: bool = FieldInfo(alias="encryptedMessagesIncluded")
     """Always false.
 
     Indicates that encrypted direct messages are excluded from this response and
