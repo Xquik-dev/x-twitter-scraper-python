@@ -123,6 +123,13 @@ class AuditAccount(BaseModel):
     top_post_id: Optional[str] = FieldInfo(alias="topPostId")
     """The sampled post with the most engagements."""
 
+    unknown_counts: Optional[List[Literal["viewCount"]]] = FieldInfo(alias="unknownCounts", default=None)
+    """Lists ["viewCount"] when no sampled post has a view count, so averages.views
+    reads 0 as unknown while medianViews and engagementPerView are null, and is
+    omitted when any sampled post has a view count, in which case the three view
+    metrics cover only posts with views.
+    """
+
     user_id: str = FieldInfo(alias="userId")
     """ID of the profile the insights describe."""
 

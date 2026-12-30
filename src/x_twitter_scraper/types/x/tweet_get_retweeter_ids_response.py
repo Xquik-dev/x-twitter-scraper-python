@@ -4,6 +4,8 @@
 
 from typing import List, Optional
 
+from pydantic import Field as FieldInfo
+
 from ..._models import BaseModel
 
 __all__ = ["TweetGetRetweeterIdsResponse"]
@@ -16,6 +18,12 @@ class TweetGetRetweeterIdsResponse(BaseModel):
     """
 
     has_next_page: bool
+
+    hidden_users: Optional[int] = FieldInfo(alias="hiddenUsers", default=None)
+    """Number of accounts X counted on this page without returning their profiles.
+
+    When X lists no accounts for the post, this equals the repost count X reported.
+    """
 
     ids: List[str]
     """X user IDs, newest relationship first."""
