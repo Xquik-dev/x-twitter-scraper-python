@@ -184,6 +184,17 @@ class AuditSignal(BaseModel):
 
     points: int
 
+    unknown_counts: Optional[List[Literal["followers", "following", "likes", "listed", "posts"]]] = FieldInfo(
+        alias="unknownCounts", default=None
+    )
+    """
+    Counts this signal needs that X sent for none of the followers read. When
+    present, count and percent read 0, so treat them as unknown rather than zero.
+    Even when omitted, count and percent still cover all followers read, including
+    those with an unknown count, so percent can read low when some counts are
+    missing.
+    """
+
 
 class AuditVerified(BaseModel):
     count: int
@@ -221,6 +232,14 @@ class AuditedFollower(BaseModel):
     score: int
 
     signals: List[str]
+
+    unknown_counts: Optional[List[Literal["followers", "following", "likes", "posts"]]] = FieldInfo(
+        alias="unknownCounts", default=None
+    )
+    """
+    Counts X did not send for this follower. Each listed count reads 0, so treat
+    it as unknown rather than zero. No audit signal or score uses a listed count.
+    """
 
     user_name: str = FieldInfo(alias="userName")
 

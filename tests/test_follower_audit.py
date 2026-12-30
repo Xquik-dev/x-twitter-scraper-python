@@ -97,3 +97,20 @@ async def test_a_follower_audit_reads_its_report_into_typed_fields(asynchronous:
     assert audit.account.engagement_rate == 0.0047
     assert audit.account.sample.read == 22
     assert audit.account.sample.posts == 20
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_a_follower_audit_names_the_counts_x_did_not_send(asynchronous: bool) -> None:
+    follower = {**FOLLOWER, "likes": 0, "unknownCounts": ["likes"]}
+    signal = {"count": 0, "id": "noLikes", "percent": 0, "points": 1, "unknownCounts": ["likes"]}
+    _, report = await send_with_mock_transport(
+        lambda client: client.x.users.retrieve_follower_audit("11348282"),
+        lambda client: client.x.users.retrieve_follower_audit("11348282"),
+        {"audit": {**AUDIT, "signals": [signal], "followers": [follower], "topFollowers": [FOLLOWER]}},
+        asynchronous,
+    )
+
+    audit = report.audit
+    assert audit.signals[0].unknown_counts == ["likes"]
+    assert audit.followers[0].unknown_counts == ["likes"]
+    assert audit.top_followers[0].unknown_counts is None
