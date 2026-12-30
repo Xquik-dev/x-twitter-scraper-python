@@ -1,66 +1,73 @@
-# X (Twitter) API Python SDK & Twitter Scraper by Xquik
+# X (Twitter) API Python SDK and Twitter scraper
+
+Use this typed Python SDK for the X (Twitter) API to search tweets and posts, read profiles and timelines, export Twitter followers, and monitor accounts.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+
+Install [x-twitter-scraper on PyPI](https://pypi.org/project/x-twitter-scraper/) on Python 3.10 or later.
+
+```sh
+pip install x_twitter_scraper
+```
+
+```python
+from x_twitter_scraper import XTwitterScraper
+
+client = XTwitterScraper()  # Reads X_TWITTER_SCRAPER_API_KEY
+page = client.x.tweets.search(q="from:NASA", limit=10)
+for tweet in page.tweets:
+    print(tweet.id, tweet.text)
+```
+
+This output shows 1 line printed from `page.tweets`.
+
+```text
+2102761519985332442 Meet Messier 106, a spiral galaxy.
+```
+
+Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), create a key at [dashboard.xquik.com/en/api-keys](https://dashboard.xquik.com/en/api-keys), and export `X_TWITTER_SCRAPER_API_KEY`.
+Sync and async clients share every method and return typed Pydantic models.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.00012 on Business), empty or failed reads cost 0 credits, and there is no free tier on xquik.com or marketplaces.
+Read the [Python SDK guide](https://docs.xquik.com/sdks/python), [API map](api.md), or [REST reference](https://docs.xquik.com/api-reference/overview).
+
+## Tweepy alternative for Python
+
+Tweepy calls the official X API, which needs a developer account and bearer token.
+This Python SDK reads public tweets and public X (Twitter) data with 1 Xquik API key.
+Replace Tweepy's `search_recent_tweets` with 1 SDK call.
+
+```python
+# Tweepy: client.search_recent_tweets(query="from:NASA", max_results=10)
+response = client.x.tweets.search(q="from:NASA", limit=10)
+```
+
+## Replace snscrape for Twitter search
+
+Use this snscrape alternative to replace `TwitterSearchScraper` with 1 Python SDK call.
+Pass the same X (Twitter) search operators and get typed tweets.
+
+```python
+# snscrape: TwitterSearchScraper("from:NASA since:2026-10-01").get_items()
+response = client.x.tweets.search(q="from:NASA since:2026-10-01", limit=25)
+for tweet in response.tweets:
+    print(tweet.id, tweet.text)
+```
+
+## Demo and benchmarks
 
 [![Framer builds a tweet ticker with Xquik](https://img.youtube.com/vi/4UOSpoOoC3Y/maxresdefault.jpg)](https://youtu.be/4UOSpoOoC3Y?t=367)
 
 [Watch Framer build a tweet ticker with Xquik, from 6:07](https://youtu.be/4UOSpoOoC3Y?t=367).
 
-This X (Twitter) API Python SDK calls the Xquik X (Twitter) REST API.
-It is a typed Python client for the Xquik X (Twitter) data API.
-Use this Python X (Twitter) scraper to scrape tweets and posts & export Twitter followers.
-Read tweets, profiles, followers & trends as typed Pydantic models.
-Monitor X (Twitter) account updates & receive X (Twitter) webhook events.
-Run tweet scraper jobs, bulk follower exports, and Twitter automation from scripts or services.
-Sync & async clients share every method.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result, and Business plans drop that rate to USD 0.00012.
-Empty searches, failed requests, duplicates, and filtered rows cost 0 credits.
-Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
-Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account or connected X account.
-Connected X accounts serve only posting and write actions.
-
 Xquik is the world's fastest and cheapest X (Twitter) scraper service with the most complete X (Twitter) data.
 Most other Apify Actors charge before filtering or deduplication.
-Xquik charges only for delivered, unique, filter-matching results & never pads rows.
-Xquik is independent & not affiliated with X Corp.
+Xquik charges only for delivered, unique, filter-matching results and never pads rows.
+Xquik is independent and not affiliated with X Corp.
 
 <!-- trust:win:start -->
 
 The Xquik REST API read 45 tweets per second on 2026-10-15. That cost $0.00015 per tweet. The fastest of 4 rival Actors read 12.5 per second. The cheapest cost $0.000173 per tweet. [Compare each run](https://xquik.com/en/benchmarks#benchmark-x-tweet-scraper). Most rival Actors charge before they filter or drop repeats. Xquik charges only for delivered, unique, filter-matching results.
 
 <!-- trust:win:end -->
-
-## Install the X (Twitter) API for Python
-
-The SDK requires Python 3.10 or later.
-Use this X (Twitter) API in Python from scripts, notebooks & async workers.
-
-```sh
-pip install x_twitter_scraper
-```
-
-## Search tweets with the Python X (Twitter) API
-
-Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup).
-Create an API key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).
-Set `X_TWITTER_SCRAPER_API_KEY` to that Xquik X (Twitter) API key.
-Then run this tweet search with the X (Twitter) search API.
-
-```python
-import os
-from x_twitter_scraper import XTwitterScraper
-
-client = XTwitterScraper(
-    api_key=os.environ.get("X_TWITTER_SCRAPER_API_KEY"),  # Optional. The client reads this variable.
-)
-
-response = client.x.tweets.search(
-    q="from:elonmusk",
-    limit=10,
-)
-for tweet in response.tweets:
-    print(tweet.id, tweet.text)
-```
-
-Next, read the [Python SDK guide](https://docs.xquik.com/sdks/python), [API map](api.md) or [REST reference](https://docs.xquik.com/api-reference/overview).
 
 <!-- trust:start -->
 
@@ -78,35 +85,12 @@ Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/b
 
 <!-- trust:end -->
 
-## Tweepy alternative for Python
-
-Tweepy calls the official X API, which needs a developer account & bearer token.
-This Python SDK reads public tweets & public X (Twitter) data. It needs only an Xquik API key.
-Replace Tweepy's `search_recent_tweets` with 1 SDK call.
-
-```python
-# Tweepy: client.search_recent_tweets(query="from:NASA", max_results=10)
-response = client.x.tweets.search(q="from:NASA", limit=10)
-```
-
-## Replace snscrape for Twitter search
-
-Use this snscrape alternative to replace `TwitterSearchScraper` with 1 Python SDK call.
-Pass the same X (Twitter) search operators & get typed tweets.
-
-```python
-# snscrape: TwitterSearchScraper("from:NASA since:2026-10-01").get_items()
-response = client.x.tweets.search(q="from:NASA since:2026-10-01", limit=25)
-for tweet in response.tweets:
-    print(tweet.id, tweet.text)
-```
-
 ## Migrate from TwitterAPI.io in Python
 
 TwitterAPI.io permanently discontinued its API service on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Migrate Python pipelines to Xquik with the same `x-api-key` authentication model and the same `has_next_page`, `next_cursor`, and `cursor` pagination loop.
 Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result.
-Empty searches, failed requests, and filtered rows cost 0 credits.
+Empty searches, failed reads, and filtered rows cost 0 credits.
 Public reads require no proxies, login cookies, or connected X accounts.
 
 `client.x.tweets.search` takes `limit`.
@@ -147,7 +131,7 @@ followers_page = client.x.users.retrieve_followers(
 
 Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twitterapi-io) for the full endpoint mapping.
 
-## Common Twitter & X tasks with the X (Twitter) API
+## Python Twitter scraper tasks
 
 | Task | REST route | Usage |
 | --- | --- | --- |
@@ -156,7 +140,7 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 | Read an X profile timeline | `GET /x/users/{id}/tweets` | Call `client.x.users.retrieve_tweets(id, page_size=20)` and pass `cursor`. |
 | Scrape Twitter followers | `GET /x/users/{id}/followers` | Call `client.x.users.retrieve_followers(id, page_size=20)` or run an extraction. |
 | Scrape following accounts | `GET /x/users/{id}/following` | Call `client.x.users.retrieve_following(id, page_size=20)` or run an extraction. |
-| Export large X datasets | `POST /extractions` | Poll status, then download CSV, JSON, or XLSX results. |
+| Export large X datasets | `POST /extractions` | Poll status, then download CSV, XLSX, JSON, HTML, Markdown, PDF, or TXT results. |
 | Run Twitter giveaway draws | `POST /draws` | Pick winners from post replies. |
 | Download or upload X (Twitter) media | `/x/media/*` | Use typed file helpers. |
 | Monitor X (Twitter) accounts | `POST /monitors` | Deliver signed HMAC X (Twitter) webhooks. |
@@ -169,7 +153,7 @@ Code Mode exposes 4 tools (`docs`, `search`, `execute`, and `whoami`) by default
 Claude connects at `https://xquik.com/mcp?app=claude` and ChatGPT connects at `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
 Claude Code, Cursor, and Windsurf connect at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
 In Claude Code, run `claude mcp login xquik` or `/mcp` to complete OAuth 2.1 sign-in.
-Codex connects at `https://xquik.com/mcp` with `XQUIK_API_KEY` only, without OAuth 2.1.
+Codex connects at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY` as a fallback. In Codex, run `codex mcp add xquik --url https://xquik.com/mcp` and `codex mcp login xquik` to sign in.
 For public documentation search, use the Docs MCP server at `https://docs.xquik.com/mcp`.
 AI agents can report bugs or request features through MCP or `POST /api/v1/support/tickets` (`client.support.tickets.create`), documented under [Create a support ticket](#create-a-support-ticket).
 Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for setup details.
@@ -580,22 +564,40 @@ print(x_twitter_scraper.__version__)
 
 ## Questions
 
-### Do I need an X (Twitter) developer account?
+### How does this SDK differ from Tweepy?
 
-No. Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account or connected X account.
-Use an Xquik API key or a prepaid Guest Wallet for public reads.
-Connected X accounts serve only posting and write actions.
+Tweepy calls the official X API, which requires an X developer account and charges USD 0.005 per post read and USD 0.01 per user read (checked on `docs.x.com` on 2026-12-07).
+This Python SDK calls Xquik's REST API at USD 0.00015 per unique, delivered, filter-matching result on pay-as-you-go credits, with sync and async Pydantic clients.
+
+### Does snscrape still work for Twitter?
+
+No. Public Twitter scraping in `JustAnotherArchivist/snscrape` broke after X changed guest search endpoints, the repository has had no commits since 2023-11-15, and GitHub issue #996 remained open on 2026-12-30.
+Pass the same X (Twitter) search operators to `client.x.tweets.search(...)` instead.
+
+### Do I need an X (Twitter) developer account or X API key?
+
+No. Public reads need only an Xquik API key or a prepaid Guest Wallet.
+Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
+
+### How do I export Twitter followers to CSV in Python?
+
+For large follower lists, call `client.extractions.run(tool_type="follower_explorer", ...)`, poll `client.extractions.retrieve(id)`, and download CSV with `client.extractions.export_results(id, format="csv")`.
+For small pages, paginate `client.x.users.retrieve_followers(username, page_size=50)` and write the rows with Python's `csv` module.
+
+### Does the SDK include an async Python client?
+
+Yes. Import `AsyncXTwitterScraper` to await every sync resource and method on `httpx` by default, or install `pip install x_twitter_scraper[aiohttp]` and pass `http_client=DefaultAioHttpClient()`.
 
 ### Is this the official X API?
 
 No. Xquik runs an independent X (Twitter) API alternative and Xquik REST API.
-This SDK calls that API & tweet scraper, not the official X API.
+This SDK calls that API and tweet scraper, not the official X API.
 
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik is the cheapest X (Twitter) API and scraper per unique, delivered, filter-matching result.
-Empty searches, failed calls, retries, duplicates, and non-matching filtered rows cost 0 credits.
+Empty searches, failed reads, duplicates, and non-matching filtered rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Hosted Apify Actors require a paid Apify plan.
 
@@ -604,39 +606,25 @@ Hosted Apify Actors require a paid Apify plan.
 | Pay-as-you-go top-up | From USD 10 | 66,666 credits per USD 10 | USD 0.00015 per result (USD 0.15 per 1,000), credits never expire |
 | Starter | USD 20 a month | 140,000 credits | USD 0.000143 per result (USD 0.143 per 1,000, saves 4% versus PAYG), unused credits carry over |
 | Pro | USD 99 a month | 770,000 credits | USD 0.000129 per result (USD 0.129 per 1,000, saves 14% versus PAYG), unused credits carry over |
-| Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.000119 per result (USD 0.119 per 1,000, saves 20% versus PAYG), unused credits carry over |
+| Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.00012 per result (USD 0.120 per 1,000, saves 20% versus PAYG), unused credits carry over |
 
-Standard public reads cost 1 credit per returned tweet, profile, or follower, or USD 0.00015 on pay-as-you-go top-ups.
-Trend reads (`/x/trends`, `/trends`) cost 1 credit per request, however many trends they return, or USD 0.00015 per request on PAYG.
-On 2026-12-07, the official X API listed USD 0.005 per post read and USD 0.01 per user read, compared with USD 0.00015 per result on Xquik pay-as-you-go top-ups.
-Articles cost 5 credits, or USD 0.00075, and AI-analyzed posts cost 2 credits, or USD 0.0003.
-Tweets and replies cost 30 credits, or USD 0.0045 on PAYG, and attached media adds 2 credits, or USD 0.0003, per started MB.
-Direct messages, media uploads, and standard write actions cost 10 credits, or USD 0.0015 on PAYG.
-X sign-in costs 10 credits when a write needs a fresh sign-in and is refunded if sign-in fails.
-Active monitors cost 30 credits per active monitor-hour, or USD 0.0045 on PAYG, with webhooks included and unlimited monitor slots.
-Account and keyword monitors check every second, and tweet monitors check every 2 to 4 seconds.
-See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for live X (Twitter) API cost.
+Standard public reads cost 1 credit per returned tweet, profile, or follower (USD 0.00015 PAYG), and trend reads (`/x/trends`, `/trends`) cost 1 credit per request.
+On 2026-12-07, the official X API listed USD 0.005 per post read and USD 0.01 per user read.
+Articles cost 5 credits (USD 0.00075) and AI-analyzed posts cost 2 credits (USD 0.0003). Text tweets and replies cost 30 credits plus 2 credits per started media MB. DMs, media uploads, and standard writes cost 10 credits per completed write. Writes can require up to 2 fresh X sign-ins at 10 credits each. A failed sign-in is refunded, and failed writes cost 0 write credits. Completed sign-ins stay charged in `signInCredits` even if X refuses the write or the write fails.
+Active monitors cost 30 credits per active monitor-hour (USD 0.0045 PAYG) with webhooks included and unlimited monitor slots.
+Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
+See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing).
 
 ### What are the X (Twitter) API rate limits?
 
-Xquik enforces 3 standard X (Twitter) API rate limit windows per account.
-Reads allow 500 requests per second.
-Xquik changes allow 6,000 requests per 60 seconds.
-Connected X (Twitter) write actions allow 120 requests per 60 seconds.
+Standard buckets allow 500 reads per second, 6,000 resource changes per 60 seconds, and 120 connected X (Twitter) write actions per 60 seconds.
 Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-limits) for 429 recovery.
 
 ## Create a support ticket
 
-Report bugs, unexpected results, missing fields, slow requests, or feature requests through MCP or `POST /api/v1/support/tickets` with a full-access Xquik API key.
-Get the user's approval before sending a report or reading private replies.
-Send a short `subject` of 1 to 500 characters and a detailed `body` of 1 to 10,000 characters (`content` in the Python SDK).
-Include the endpoint, MCP tool, or Actor, sanitized inputs, HTTP status, error code, and the `x-request-id` response header.
-Remove API keys, credentials, cookies, and private data first.
-
-Generate 1 random UUID v4 `Idempotency-Key` per ticket or reply, and reuse it only when retrying identical text and attachments.
-Never log the key or put it in the ticket body. MCP sets this header automatically.
-If a ticket submission times out, check `client.support.tickets.list()` (`GET /api/v1/support/tickets`) before retrying with a new key.
-Save `public_id` (`publicId` on the wire) to check replies with `GET /api/v1/support/tickets/{id}` and follow up with `POST /api/v1/support/tickets/{id}/messages`.
+After user approval, report bugs or feature requests through MCP or `POST /api/v1/support/tickets` with a full-access API key (`subject` 1 to 500 characters, `body` or Python `content` 1 to 10,000 characters).
+Include the endpoint or tool, sanitized inputs, HTTP status, error code, and `x-request-id`, with all credentials removed.
+Use 1 random UUID v4 `Idempotency-Key` per ticket or reply, and reuse it only on identical retries. MCP sets this key automatically. Check `client.support.tickets.list()` on timeout, and save `public_id` (`publicId` on the wire) to poll `GET /api/v1/support/tickets/{id}` or reply with `POST /api/v1/support/tickets/{id}/messages`.
 
 ```python
 import uuid
@@ -673,17 +661,11 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 
 ## More Xquik tools
 
-- [X (Twitter) scraper API & X (Twitter) MCP server](https://github.com/Xquik-dev/x-twitter-scraper) with REST, MCP & Skill setup.
-- X (Twitter) API SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby) & [Java](https://github.com/Xquik-dev/x-twitter-scraper-java).
-- More X (Twitter) API SDKs for [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp) & [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php).
-- [Twitter CLI & X (Twitter) CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli) for terminal workflows.
-- [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search) with tested examples.
-- Twitter agent plugins for [OpenClaw](https://github.com/Xquik-dev/tweetclaw) & [Hermes Agent](https://github.com/Xquik-dev/hermes-tweet).
-- Twitter integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack) & [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik).
-- More Twitter integrations for [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase) & [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik).
-- X (Twitter) MCP for [AI agents](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode) & [Raycast](https://github.com/Xquik-dev/xquik-raycast).
-- [Xquik X API & Twitter scraper](https://xquik.com), [X (Twitter) API docs](https://docs.xquik.com/api-reference/overview) & [docs source](https://github.com/Xquik-dev/xquik-docs).
-- [Xquik docs](https://docs.xquik.com), [Xquik llms.txt](https://xquik.com/llms.txt) & [docs llms.txt](https://docs.xquik.com/llms.txt) for AI agents.
+- [X (Twitter) scraper API and MCP server](https://github.com/Xquik-dev/x-twitter-scraper)
+- SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp), and [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php)
+- [Twitter CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli), [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search), [OpenClaw plugin](https://github.com/Xquik-dev/tweetclaw), and [Hermes Agent plugin](https://github.com/Xquik-dev/hermes-tweet)
+- Integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase), [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik), [MCP](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast)
+- [Xquik home](https://xquik.com), [API docs](https://docs.xquik.com/api-reference/overview), [docs source](https://github.com/Xquik-dev/xquik-docs), [docs](https://docs.xquik.com), [xquik.com/llms.txt](https://xquik.com/llms.txt), and [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt)
 
 ## Help & contributing
 
