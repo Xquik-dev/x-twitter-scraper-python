@@ -10,6 +10,7 @@ import pytest
 
 from tests.utils import send_with_mock_transport
 from x_twitter_scraper import APIResponseValidationError
+from x_twitter_scraper._compat import PYDANTIC_V1
 
 COMMUNITY_METRICS = ("likes", "newMembers", "posts", "replies", "uniquePosters")
 TWEET_METRICS = ("bookmarks", "likes", "quotes", "replies", "reposts", "views")
@@ -104,12 +105,21 @@ async def test_tweet_insights_read_a_complete_report() -> None:
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
-async def test_the_counts_stay_required(asynchronous: bool) -> None:
+async def test_strict_validation_needs_every_count(asynchronous: bool) -> None:
     metrics: Dict[str, Optional[float]] = {name: 1 for name in TWEET_METRICS if name != "views"}
-    with pytest.raises(APIResponseValidationError):
-        await send_with_mock_transport(
+
+    async def read_views() -> Optional[float]:
+        _, response = await send_with_mock_transport(
             lambda client: client.x.tweets.get_insights("200"),
             lambda client: client.x.tweets.get_insights("200"),
             insights_payload(metrics, 4),
             asynchronous,
         )
+        return response.insights.metrics.views
+
+    if PYDANTIC_V1:
+        # Pydantic 1 has no required field that allows None.
+        assert await read_views() is None
+    else:
+        with pytest.raises(APIResponseValidationError):
+            await read_views()
