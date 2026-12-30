@@ -148,6 +148,7 @@
       "DELETE /api/v1/x/users/{id}/mute response required result",
       "DELETE /api/v1/x/users/{id}/mute response required target",
       "DELETE /api/v1/x/users/{id}/mute response required targetId",
+      "GET /api/v1/account response required monitorBilling.creditsPerMonitorHour",
       "GET /api/v1/guest-wallets/status response required latest_purchase",
       "GET /api/v1/guest-wallets/status response required latest_purchase.checkout_url",
       "GET /api/v1/guest-wallets/status response required poll_after_seconds",
