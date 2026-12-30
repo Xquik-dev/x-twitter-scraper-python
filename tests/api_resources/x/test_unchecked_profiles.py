@@ -19,7 +19,7 @@ async def test_unchecked_profiles(asynchronous: bool, unchecked: Optional[int]) 
         "filtered_count": 1,
     }
     if unchecked is not None:
-        page.update(complete=False, unchecked_count=unchecked)
+        page.update(complete=False, uncheckedCount=unchecked)
 
     _, search = await send_with_mock_transport(
         lambda client: client.x.users.retrieve_search(q="ada", max_followers=100),
@@ -59,5 +59,6 @@ async def test_unchecked_profiles(asynchronous: bool, unchecked: Optional[int]) 
     for result in (search, followers, batch):
         assert result.complete is (None if unchecked is None else False)
         assert result.unchecked_count == unchecked
+        assert ("uncheckedCount" in result.to_dict()) == (unchecked is not None)
         assert result.filtered_count == 1
         assert result.users[0].id == "1"

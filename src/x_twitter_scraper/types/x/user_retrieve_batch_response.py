@@ -5,6 +5,8 @@
 from typing import List, Optional
 from typing_extensions import Literal
 
+from pydantic import Field as FieldInfo
+
 from ..._models import BaseModel
 from ..shared.user_profile import UserProfile
 
@@ -74,7 +76,7 @@ class UserRetrieveBatchResponse(BaseModel):
     Present only when a profile filter is sent, and separate from `unchecked_count`.
     """
 
-    unchecked_count: Optional[int] = None
+    unchecked_count: Optional[int] = FieldInfo(alias="uncheckedCount", default=None)
     """Number of profiles the requested filters could not assess because a required
     count or account creation date was missing.
 

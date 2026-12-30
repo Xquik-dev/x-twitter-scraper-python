@@ -52,7 +52,7 @@ class PaginatedUsers(BaseModel):
     Only a page with more pages has it, and a final page leaves it out.
     """
 
-    unchecked_count: Optional[int] = None
+    unchecked_count: Optional[int] = FieldInfo(alias="uncheckedCount", default=None)
     """Number of profiles the requested filters could not assess because a required
     count or account creation date was missing.
 

@@ -648,7 +648,7 @@ class CommunitiesResource(SyncAPIResource):
           location_contains: Match a location substring, ignoring case.
 
           max_followers: Maximum follower count. Profiles missing a follower count
-              are omitted, cost nothing, and count toward `unchecked_count` with
+              are omitted, cost nothing, and count toward `uncheckedCount` with
               `complete` set to false.
 
           max_following: Profiles may follow at most this many accounts.
@@ -785,7 +785,7 @@ class CommunitiesResource(SyncAPIResource):
           location_contains: Match a location substring, ignoring case.
 
           max_followers: Maximum follower count. Profiles missing a follower count
-              are omitted, cost nothing, and count toward `unchecked_count` with
+              are omitted, cost nothing, and count toward `uncheckedCount` with
               `complete` set to false.
 
           max_following: Profiles may follow at most this many accounts.
@@ -1145,7 +1145,7 @@ class CommunitiesResource(SyncAPIResource):
           location_contains: Match a location substring, ignoring case.
 
           max_followers: Maximum follower count. Profiles missing a follower count
-              are omitted, cost nothing, and count toward `unchecked_count` with
+              are omitted, cost nothing, and count toward `uncheckedCount` with
               `complete` set to false.
 
           max_following: Profiles may follow at most this many accounts.
@@ -1793,7 +1793,7 @@ class AsyncCommunitiesResource(AsyncAPIResource):
           location_contains: Match a location substring, ignoring case.
 
           max_followers: Maximum follower count. Profiles missing a follower count
-              are omitted, cost nothing, and count toward `unchecked_count` with
+              are omitted, cost nothing, and count toward `uncheckedCount` with
               `complete` set to false.
 
           max_following: Profiles may follow at most this many accounts.
@@ -1930,7 +1930,7 @@ class AsyncCommunitiesResource(AsyncAPIResource):
           location_contains: Match a location substring, ignoring case.
 
           max_followers: Maximum follower count. Profiles missing a follower count
-              are omitted, cost nothing, and count toward `unchecked_count` with
+              are omitted, cost nothing, and count toward `uncheckedCount` with
               `complete` set to false.
 
           max_following: Profiles may follow at most this many accounts.
@@ -2290,7 +2290,7 @@ class AsyncCommunitiesResource(AsyncAPIResource):
           location_contains: Match a location substring, ignoring case.
 
           max_followers: Maximum follower count. Profiles missing a follower count
-              are omitted, cost nothing, and count toward `unchecked_count` with
+              are omitted, cost nothing, and count toward `uncheckedCount` with
               `complete` set to false.
 
           max_following: Profiles may follow at most this many accounts.

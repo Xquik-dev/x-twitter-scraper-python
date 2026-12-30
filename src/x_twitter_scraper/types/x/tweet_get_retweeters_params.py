@@ -72,7 +72,7 @@ class TweetGetRetweetersParams(TypedDict, total=False):
     """Maximum follower count.
 
     Profiles missing a follower count are omitted, cost nothing, and count toward
-    `unchecked_count` with `complete` set to false.
+    `uncheckedCount` with `complete` set to false.
     """
 
     max_following: Annotated[int, PropertyInfo(alias="maxFollowing")]
