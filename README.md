@@ -1,8 +1,7 @@
 # X (Twitter) API Python SDK and Twitter scraper
 
 Use this typed Python SDK for the X (Twitter) API to search tweets and posts, read profiles and timelines, export Twitter followers, and monitor accounts.
-Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account or connected X account.
-Connected X accounts serve only posting and write actions.
+Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 Install [x-twitter-scraper on PyPI](https://pypi.org/project/x-twitter-scraper/) on Python 3.10 or later.
 
@@ -577,9 +576,8 @@ Pass the same X (Twitter) search operators to `client.x.tweets.search(...)` inst
 
 ### Do I need an X (Twitter) developer account or X API key?
 
-No. Public reads and search run on Xquik's own infrastructure with no X (Twitter) developer account or connected X account.
-Use an Xquik API key or a prepaid Guest Wallet for public reads.
-Connected X accounts serve only posting and write actions.
+No. Public reads need only an Xquik API key or a prepaid Guest Wallet.
+Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
 ### How do I export Twitter followers to CSV in Python?
