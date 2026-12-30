@@ -64,9 +64,9 @@ class KeywordsResource(SyncAPIResource):
     ) -> KeywordCreateResponse:
         """Creates a keyword monitor, with no count limit.
 
-        Active monitors check every
-        second for 30 credits an hour, events & webhook deliveries included. That hourly
-        price is a monitor's only charge. Creation needs the credits of the first hour.
+        Active keyword monitors cost
+        60 credits an hour, events & webhook deliveries included. That hourly price is a
+        monitor's only charge. Creation needs the 60 credits of the first hour.
 
         Args:
           event_types: Array of event types to subscribe to.
@@ -289,9 +289,9 @@ class AsyncKeywordsResource(AsyncAPIResource):
     ) -> KeywordCreateResponse:
         """Creates a keyword monitor, with no count limit.
 
-        Active monitors check every
-        second for 30 credits an hour, events & webhook deliveries included. That hourly
-        price is a monitor's only charge. Creation needs the credits of the first hour.
+        Active keyword monitors cost
+        60 credits an hour, events & webhook deliveries included. That hourly price is a
+        monitor's only charge. Creation needs the 60 credits of the first hour.
 
         Args:
           event_types: Array of event types to subscribe to.

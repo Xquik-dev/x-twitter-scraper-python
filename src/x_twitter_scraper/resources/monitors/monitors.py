@@ -95,9 +95,10 @@ class MonitorsResource(SyncAPIResource):
     ) -> MonitorCreateResponse:
         """Creates an account monitor, with no count limit.
 
-        Active monitors check every
-        second for 30 credits an hour, events & webhook deliveries included. That hourly
-        price is a monitor's only charge. Creation needs the credits of the first hour.
+        Active account monitors check
+        every second for 40 credits an hour, events & webhook deliveries included. That
+        hourly price is a monitor's only charge. Creation needs the 40 credits of the
+        first hour.
 
         Args:
           event_types: Array of event types to subscribe to.
@@ -302,7 +303,7 @@ class MonitorsResource(SyncAPIResource):
         Send the same
         call twice & you still have 1 monitor. A new monitor answers 201 & an update
         answers 200. Both carry `created`, so you know which one ran. Creating needs the
-        credits of the first hour, then costs 30 credits an hour. A stopped monitor
+        40 credits of the first hour, then costs 40 credits an hour. A stopped monitor
         turns back on & counts as created. Updating is free & replaces the event types.
         It changes the name only when you send one.
 
@@ -385,9 +386,10 @@ class AsyncMonitorsResource(AsyncAPIResource):
     ) -> MonitorCreateResponse:
         """Creates an account monitor, with no count limit.
 
-        Active monitors check every
-        second for 30 credits an hour, events & webhook deliveries included. That hourly
-        price is a monitor's only charge. Creation needs the credits of the first hour.
+        Active account monitors check
+        every second for 40 credits an hour, events & webhook deliveries included. That
+        hourly price is a monitor's only charge. Creation needs the 40 credits of the
+        first hour.
 
         Args:
           event_types: Array of event types to subscribe to.
@@ -592,7 +594,7 @@ class AsyncMonitorsResource(AsyncAPIResource):
         Send the same
         call twice & you still have 1 monitor. A new monitor answers 201 & an update
         answers 200. Both carry `created`, so you know which one ran. Creating needs the
-        credits of the first hour, then costs 30 credits an hour. A stopped monitor
+        40 credits of the first hour, then costs 40 credits an hour. A stopped monitor
         turns back on & counts as created. Updating is free & replaces the event types.
         It changes the name only when you send one.
 

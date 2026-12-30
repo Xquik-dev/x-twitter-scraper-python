@@ -613,7 +613,7 @@ Articles cost 5 credits, or USD 0.00075, and AI-analyzed posts cost 2 credits, o
 Tweets and replies cost 30 credits, or USD 0.0045 on PAYG, and attached media adds 2 credits, or USD 0.0003, per started MB.
 Direct messages, media uploads, and standard write actions cost 10 credits, or USD 0.0015 on PAYG.
 X sign-in costs 10 credits when a write needs a fresh sign-in and is refunded if sign-in fails.
-Active monitors cost 30 credits per active monitor-hour, or USD 0.0045 on PAYG, with webhooks included and unlimited monitor slots.
+Active account and post monitors cost 40 credits per active monitor-hour, or USD 0.006 on PAYG, and active keyword monitors cost 60 credits per active monitor-hour, or USD 0.009 on PAYG, with webhooks included and unlimited monitor slots.
 Account and keyword monitors check every second, and tweet monitors check every 2 to 4 seconds.
 See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing) for live X (Twitter) API cost.
 
