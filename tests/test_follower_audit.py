@@ -88,7 +88,9 @@ async def test_a_follower_audit_reads_its_report_into_typed_fields(asynchronous:
     )
 
     audit = report.audit
+    assert audit.quality is not None
     assert audit.quality.grade == "B"
+    assert audit.copied_counts is None
     assert audit.classes[0].class_ == "likelyReal"
     assert audit.arrival_bands[0].from_ == 1
     assert audit.cohorts[0].week_start_ms == 1761523200000
@@ -114,3 +116,29 @@ async def test_a_follower_audit_names_the_counts_x_did_not_send(asynchronous: bo
     assert audit.signals[0].unknown_counts == ["likes"]
     assert audit.followers[0].unknown_counts == ["likes"]
     assert audit.top_followers[0].unknown_counts is None
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_a_follower_audit_names_the_counts_that_come_from_a_stored_copy(asynchronous: bool) -> None:
+    _, report = await send_with_mock_transport(
+        lambda client: client.x.users.retrieve_follower_audit("11348282"),
+        lambda client: client.x.users.retrieve_follower_audit("11348282"),
+        {"audit": {**AUDIT, "copiedCounts": ["likes"]}},
+        asynchronous,
+    )
+
+    assert report.audit.copied_counts == ["likes"]
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_a_follower_audit_without_followers_has_no_quality(asynchronous: bool) -> None:
+    empty = {name: value for name, value in AUDIT.items() if name != "quality"}
+    _, report = await send_with_mock_transport(
+        lambda client: client.x.users.retrieve_follower_audit("11348282"),
+        lambda client: client.x.users.retrieve_follower_audit("11348282"),
+        {"audit": {**empty, "followers": [], "topFollowers": []}},
+        asynchronous,
+    )
+
+    assert report.audit.quality is None
+    assert report.audit.followers == []

@@ -275,6 +275,15 @@ class Audit(BaseModel):
     cohorts: List[AuditCohort]
     """Followers who joined X in the same UTC week."""
 
+    copied_counts: Optional[List[Literal["likes"]]] = FieldInfo(alias="copiedCounts", default=None)
+    """
+    Counts in this audit that come from a stored copy that may be a few minutes
+    old, currently limited to likes. Present only when at least 1 follower's count
+    came from that copy, and omitted otherwise. All other fields are live. If a
+    follower's count is missing from the copy too, it appears in that follower's
+    unknown_counts as before.
+    """
+
     coverage: AuditCoverage
 
     followers: List[AuditedFollower]
@@ -283,7 +292,11 @@ class Audit(BaseModel):
 
     places: List[FollowerValueCount]
 
-    quality: AuditQuality
+    quality: Optional[AuditQuality] = None
+    """Overall quality score and grade for the followers read.
+
+    Omitted when there were no followers to read.
+    """
 
     signals: List[AuditSignal]
 
