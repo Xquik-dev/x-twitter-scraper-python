@@ -25,6 +25,7 @@ from x_twitter_scraper.types.x import (
     TweetGetInsightsResponse,
     TweetGetSubtitlesResponse,
     TweetResolveLinksResponse,
+    TweetGetRetweetersResponse,
     TweetGetRetweeterIdsResponse,
 )
 from x_twitter_scraper.types.shared import PaginatedUsers, PaginatedTweets
@@ -837,7 +838,7 @@ class TestTweets:
         tweet = client.x.tweets.get_retweeters(
             id="id",
         )
-        assert_matches_type(PaginatedUsers, tweet, path=["response"])
+        assert_matches_type(TweetGetRetweetersResponse, tweet, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -869,7 +870,7 @@ class TestTweets:
             verified_only=True,
             verified_type="verifiedType",
         )
-        assert_matches_type(PaginatedUsers, tweet, path=["response"])
+        assert_matches_type(TweetGetRetweetersResponse, tweet, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -881,7 +882,7 @@ class TestTweets:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         tweet = response.parse()
-        assert_matches_type(PaginatedUsers, tweet, path=["response"])
+        assert_matches_type(TweetGetRetweetersResponse, tweet, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -893,7 +894,7 @@ class TestTweets:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             tweet = response.parse()
-            assert_matches_type(PaginatedUsers, tweet, path=["response"])
+            assert_matches_type(TweetGetRetweetersResponse, tweet, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -2101,7 +2102,7 @@ class TestAsyncTweets:
         tweet = await async_client.x.tweets.get_retweeters(
             id="id",
         )
-        assert_matches_type(PaginatedUsers, tweet, path=["response"])
+        assert_matches_type(TweetGetRetweetersResponse, tweet, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -2133,7 +2134,7 @@ class TestAsyncTweets:
             verified_only=True,
             verified_type="verifiedType",
         )
-        assert_matches_type(PaginatedUsers, tweet, path=["response"])
+        assert_matches_type(TweetGetRetweetersResponse, tweet, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -2145,7 +2146,7 @@ class TestAsyncTweets:
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
         tweet = await response.parse()
-        assert_matches_type(PaginatedUsers, tweet, path=["response"])
+        assert_matches_type(TweetGetRetweetersResponse, tweet, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
@@ -2157,7 +2158,7 @@ class TestAsyncTweets:
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
             tweet = await response.parse()
-            assert_matches_type(PaginatedUsers, tweet, path=["response"])
+            assert_matches_type(TweetGetRetweetersResponse, tweet, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

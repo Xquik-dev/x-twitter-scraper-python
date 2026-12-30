@@ -2,8 +2,9 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from typing import Optional
+from typing import List, Optional
 from datetime import datetime
+from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
@@ -104,6 +105,13 @@ class Insights(BaseModel):
     top_post_id: Optional[str] = FieldInfo(alias="topPostId", default=None)
     """The sampled post with the most engagements."""
 
+    unknown_counts: Optional[List[Literal["viewCount"]]] = FieldInfo(alias="unknownCounts", default=None)
+    """Lists ["viewCount"] when no sampled post has a view count, so averages.views
+    reads 0 as unknown while medianViews and engagementPerView are null, and is
+    omitted when any sampled post has a view count, in which case the three view
+    metrics cover only posts with views.
+    """
+
     user_id: str = FieldInfo(alias="userId")
     """ID of the profile the insights describe."""
 
@@ -119,5 +127,14 @@ class UserRetrieveInsightsResponse(BaseModel):
     divides it, such as a profile without posts of its own.
     """
 
+    end_reason: Optional[Literal["stalled"]] = FieldInfo(alias="endReason", default=None)
+    """Set to stalled when a search request could not run or time ran out before finishing.
+
+    More results may exist, so call again later.
+    """
+
     message: Optional[str] = None
-    """Says why the report has counts only."""
+    """Summary note shown when the account's posts are private (so the report returns
+    counts only) or when the report stopped early with fewer posts than requested.
+    Omitted otherwise.
+    """

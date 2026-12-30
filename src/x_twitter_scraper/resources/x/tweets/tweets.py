@@ -81,6 +81,7 @@ from ....types.x.tweet_check_repost_response import TweetCheckRepostResponse
 from ....types.x.tweet_get_insights_response import TweetGetInsightsResponse
 from ....types.x.tweet_get_subtitles_response import TweetGetSubtitlesResponse
 from ....types.x.tweet_resolve_links_response import TweetResolveLinksResponse
+from ....types.x.tweet_get_retweeters_response import TweetGetRetweetersResponse
 from ....types.x.tweet_get_retweeter_ids_response import TweetGetRetweeterIdsResponse
 
 __all__ = ["TweetsResource", "AsyncTweetsResource"]
@@ -1593,12 +1594,11 @@ class TweetsResource(SyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> PaginatedUsers:
-        """Lists reposters.
+    ) -> TweetGetRetweetersResponse:
+        """Returns a post's reposters.
 
-        includeRetweetTimestamp adds retweeted_at in Unix seconds. Null
-        means no matching repost on the newest profile page or lookup failure. The
-        created field means account creation. Timestamp lookups add latency.
+        The created field is the account's creation time. Timestamp lookups make the
+        request slower.
 
         Args:
           bio_contains: Match any comma-separated or line-separated bio term, ignoring case.
@@ -1710,7 +1710,7 @@ class TweetsResource(SyncAPIResource):
                     tweet_get_retweeters_params.TweetGetRetweetersParams,
                 ),
             ),
-            cast_to=PaginatedUsers,
+            cast_to=TweetGetRetweetersResponse,
         )
 
     def get_subtitles(
@@ -4048,12 +4048,11 @@ class AsyncTweetsResource(AsyncAPIResource):
         extra_query: Query | None = None,
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
-    ) -> PaginatedUsers:
-        """Lists reposters.
+    ) -> TweetGetRetweetersResponse:
+        """Returns a post's reposters.
 
-        includeRetweetTimestamp adds retweeted_at in Unix seconds. Null
-        means no matching repost on the newest profile page or lookup failure. The
-        created field means account creation. Timestamp lookups add latency.
+        The created field is the account's creation time. Timestamp lookups make the
+        request slower.
 
         Args:
           bio_contains: Match any comma-separated or line-separated bio term, ignoring case.
@@ -4165,7 +4164,7 @@ class AsyncTweetsResource(AsyncAPIResource):
                     tweet_get_retweeters_params.TweetGetRetweetersParams,
                 ),
             ),
-            cast_to=PaginatedUsers,
+            cast_to=TweetGetRetweetersResponse,
         )
 
     async def get_subtitles(

@@ -23,6 +23,13 @@ class TweetListResponse(PaginatedTweets):
     Absent when every entry names a post.
     """
 
+    unavailable_ids: Optional[List[str]] = None
+    """Requested post IDs X reports as unavailable or not visible.
+
+    No post is returned for them, and they cost nothing. Reads that failed and can
+    be retried appear in failed_ids instead. Absent when empty.
+    """
+
     unprocessed_ids: Optional[List[str]] = None
     """Requested post IDs skipped because your credits ran out, in request order.
 
