@@ -188,11 +188,11 @@ class AuditSignal(BaseModel):
         alias="unknownCounts", default=None
     )
     """
-    Counts this signal needs that X sent for none of the followers read. When
-    present, count and percent read 0, so treat them as unknown rather than zero.
-    Even when omitted, count and percent still cover all followers read, including
-    those with an unknown count, so percent can read low when some counts are
-    missing.
+    Counts this signal needs that are known for fewer than half of the followers
+    read. When present, count and percent read 0, so treat them as unknown rather
+    than zero. When omitted, count is the number of followers that match this
+    signal, and percent is their share of the followers whose needed counts are
+    known.
     """
 
 
@@ -237,8 +237,8 @@ class AuditedFollower(BaseModel):
         alias="unknownCounts", default=None
     )
     """
-    Counts X did not send for this follower. Each listed count reads 0, so treat
-    it as unknown rather than zero. No audit signal or score uses a listed count.
+    Counts unavailable for this follower. Each listed count reads 0, so treat it
+    as unknown rather than zero. No audit signal or score uses a listed count.
     """
 
     user_name: str = FieldInfo(alias="userName")
