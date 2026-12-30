@@ -26,7 +26,7 @@ This output shows 1 line printed from `page.tweets`.
 
 Sign up at [dashboard.xquik.com/en/signup](https://dashboard.xquik.com/en/signup), create a key at [dashboard.xquik.com/en/api-keys](https://dashboard.xquik.com/en/api-keys), and export `X_TWITTER_SCRAPER_API_KEY`.
 Sync and async clients share every method and return typed Pydantic models.
-Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.00012 on Business), empty or failed calls cost 0 credits, and there is no free tier on xquik.com or marketplaces.
+Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result (USD 0.00012 on Business), empty or failed reads cost 0 credits, and there is no free tier on xquik.com or marketplaces.
 Read the [Python SDK guide](https://docs.xquik.com/sdks/python), [API map](api.md), or [REST reference](https://docs.xquik.com/api-reference/overview).
 
 ## Tweepy alternative for Python
@@ -90,7 +90,7 @@ Checked on 2026-12-28. See each number with its date & source on [xquik.com/en/b
 TwitterAPI.io permanently discontinued its API service on 2026-12-19 and now returns HTTP `410` (`service_discontinued`).
 Migrate Python pipelines to Xquik with the same `x-api-key` authentication model and the same `has_next_page`, `next_cursor`, and `cursor` pagination loop.
 Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result.
-Empty searches, failed requests, and filtered rows cost 0 credits.
+Empty searches, failed reads, and filtered rows cost 0 credits.
 Public reads require no proxies, login cookies, or connected X accounts.
 
 `client.x.tweets.search` takes `limit`.
@@ -140,7 +140,7 @@ Read the [TwitterAPI.io migration guide](https://docs.xquik.com/alternatives/twi
 | Read an X profile timeline | `GET /x/users/{id}/tweets` | Call `client.x.users.retrieve_tweets(id, page_size=20)` and pass `cursor`. |
 | Scrape Twitter followers | `GET /x/users/{id}/followers` | Call `client.x.users.retrieve_followers(id, page_size=20)` or run an extraction. |
 | Scrape following accounts | `GET /x/users/{id}/following` | Call `client.x.users.retrieve_following(id, page_size=20)` or run an extraction. |
-| Export large X datasets | `POST /extractions` | Poll status, then download CSV, JSON, or XLSX results. |
+| Export large X datasets | `POST /extractions` | Poll status, then download CSV, XLSX, JSON, HTML, Markdown, PDF, or TXT results. |
 | Run Twitter giveaway draws | `POST /draws` | Pick winners from post replies. |
 | Download or upload X (Twitter) media | `/x/media/*` | Use typed file helpers. |
 | Monitor X (Twitter) accounts | `POST /monitors` | Deliver signed HMAC X (Twitter) webhooks. |
@@ -153,7 +153,7 @@ Code Mode exposes 4 tools (`docs`, `search`, `execute`, and `whoami`) by default
 Claude connects at `https://xquik.com/mcp?app=claude` and ChatGPT connects at `https://xquik.com/mcp?app=chatgpt` with OAuth 2.1.
 Claude Code, Cursor, and Windsurf connect at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
 In Claude Code, run `claude mcp login xquik` or `/mcp` to complete OAuth 2.1 sign-in.
-Codex connects at `https://xquik.com/mcp` with `XQUIK_API_KEY` only, without OAuth 2.1.
+Codex connects at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY` as a fallback. In Codex, run `codex mcp add xquik --url https://xquik.com/mcp` and `codex mcp login xquik` to sign in.
 For public documentation search, use the Docs MCP server at `https://docs.xquik.com/mcp`.
 AI agents can report bugs or request features through MCP or `POST /api/v1/support/tickets` (`client.support.tickets.create`), documented under [Create a support ticket](#create-a-support-ticket).
 Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for setup details.
@@ -597,7 +597,7 @@ This SDK calls that API and tweet scraper, not the official X API.
 ### How does Xquik X (Twitter) API pricing work?
 
 Xquik is the cheapest X (Twitter) API and scraper per unique, delivered, filter-matching result.
-Empty searches, failed calls, duplicates, and non-matching filtered rows cost 0 credits.
+Empty searches, failed reads, duplicates, and non-matching filtered rows cost 0 credits.
 Xquik offers no free tier on xquik.com or on marketplaces such as Apify Store and RapidAPI.
 Hosted Apify Actors require a paid Apify plan.
 
@@ -610,7 +610,7 @@ Hosted Apify Actors require a paid Apify plan.
 
 Standard public reads cost 1 credit per returned tweet, profile, or follower (USD 0.00015 PAYG), and trend reads (`/x/trends`, `/trends`) cost 1 credit per request.
 On 2026-12-07, the official X API listed USD 0.005 per post read and USD 0.01 per user read.
-Articles cost 5 credits (USD 0.00075), AI-analyzed posts cost 2 credits (USD 0.0003), text tweets and replies cost 30 credits plus 2 credits per started media MB, and DMs, media uploads, standard writes, and fresh X sign-ins cost 10 credits (refunded if sign-in fails).
+Articles cost 5 credits (USD 0.00075) and AI-analyzed posts cost 2 credits (USD 0.0003). Text tweets and replies cost 30 credits plus 2 credits per started media MB. DMs, media uploads, and standard writes cost 10 credits per completed write. Writes can require up to 2 fresh X sign-ins at 10 credits each. A failed sign-in is refunded, and failed writes cost 0 write credits. Completed sign-ins stay charged in `signInCredits` even if X refuses the write or the write fails.
 Active monitors cost 30 credits per active monitor-hour (USD 0.0045 PAYG) with webhooks included and unlimited monitor slots.
 Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
 See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing).
@@ -624,7 +624,7 @@ Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-l
 
 After user approval, report bugs or feature requests through MCP or `POST /api/v1/support/tickets` with a full-access API key (`subject` 1 to 500 characters, `body` or Python `content` 1 to 10,000 characters).
 Include the endpoint or tool, sanitized inputs, HTTP status, error code, and `x-request-id`, with all credentials removed.
-Use 1 random UUID v4 `Idempotency-Key` per ticket or reply (reuse only on identical retries; MCP sets it automatically), check `client.support.tickets.list()` on timeout, and save `public_id` (`publicId` on the wire) to poll `GET /api/v1/support/tickets/{id}` or reply with `POST /api/v1/support/tickets/{id}/messages`.
+Use 1 random UUID v4 `Idempotency-Key` per ticket or reply, and reuse it only on identical retries. MCP sets this key automatically. Check `client.support.tickets.list()` on timeout, and save `public_id` (`publicId` on the wire) to poll `GET /api/v1/support/tickets/{id}` or reply with `POST /api/v1/support/tickets/{id}/messages`.
 
 ```python
 import uuid
