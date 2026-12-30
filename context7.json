@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Xquik Python SDK",
-  "description": "Cheapest X (Twitter) API Python SDK, X (Twitter) data API & Twitter scraper by Xquik from USD 0.00015 per result. Replace Tweepy, snscrape, or TwitterAPI.io for Twitter search, timelines, followers, tweets and posts, tweet scraper jobs, follower exports, webhooks & Twitter automation. Not affiliated with X Corp.",
+  "description": "Cheapest X (Twitter) API Python SDK, X (Twitter) data API & Twitter scraper by Xquik at USD 0.00015 per result PAYG. Replace Tweepy, snscrape, or TwitterAPI.io for Twitter search, timelines, followers, tweets and posts, tweet scraper jobs, follower exports, webhooks & Twitter automation. Not affiliated with X Corp.",
   "branch": "main",
   "excludeFolders": [
     ".devcontainer",
@@ -28,7 +28,7 @@
     "Authenticate with XTwitterScraper api_key or the X_TWITTER_SCRAPER_API_KEY environment variable. For prepaid Guest Wallets, pass bearer_token or set X_TWITTER_SCRAPER_BEARER_TOKEN.",
     "Use README.md first for install, authentication, first request, retries, raw responses, uploads, pagination, webhooks, and common workflows.",
     "Use https://docs.xquik.com/mcp/overview for remote MCP at https://xquik.com/mcp (Code Mode tools: docs, search, execute, whoami) and current authentication support. MCP access is separate from this REST SDK.",
-    "Public reads and search run on Xquik's own infrastructure with an API key or Guest Wallet. Connected X accounts serve only posting and write actions.",
+    "Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.",
     "For Python pagination, pass limit to client.x.tweets.search and pass page_size to timeline, quote, thread, retweeter, list, community, and follower reads such as client.x.users.retrieve_tweets.",
     "Read https://xquik.com/llms.txt and https://docs.xquik.com/llms.txt for the full Xquik product and documentation index.",
     "New users can sign up at https://dashboard.xquik.com/en/signup. Accountless Guest Wallets (UUID v4 Idempotency-Key) cover eligible public reads including search at https://docs.xquik.com/guides/guest-wallets. Direct MPP HTTP 402 covers only the 21 fixed-price x-payment-info GET routes at https://docs.xquik.com/mpp/quickstart, not search or timelines.",
