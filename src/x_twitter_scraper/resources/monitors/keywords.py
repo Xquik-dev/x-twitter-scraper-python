@@ -31,7 +31,7 @@ __all__ = ["KeywordsResource", "AsyncKeywordsResource"]
 
 
 class KeywordsResource(SyncAPIResource):
-    """X account monitoring with 1-second checks"""
+    """X keyword monitoring"""
 
     @cached_property
     def with_raw_response(self) -> KeywordsResourceWithRawResponse:
@@ -256,7 +256,7 @@ class KeywordsResource(SyncAPIResource):
 
 
 class AsyncKeywordsResource(AsyncAPIResource):
-    """X account monitoring with 1-second checks"""
+    """X keyword monitoring"""
 
     @cached_property
     def with_raw_response(self) -> AsyncKeywordsResourceWithRawResponse:
