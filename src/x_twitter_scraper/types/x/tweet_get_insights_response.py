@@ -13,31 +13,35 @@ __all__ = ["TweetGetInsightsResponse", "Insights", "InsightsMetrics"]
 
 
 class InsightsMetrics(BaseModel):
-    """The public counts of one tweet."""
+    """The public counts of one tweet.
 
-    bookmarks: float
-    """Bookmarks."""
+    Any of the 6 counts can be `None` when unavailable, including views on older posts. A real zero stays 0.
+    """
 
-    likes: float
-    """Likes."""
+    bookmarks: Optional[float]
+    """Bookmarks. `None` when unavailable. A real zero stays 0."""
 
-    quotes: float
-    """Quotes."""
+    likes: Optional[float]
+    """Likes. `None` when unavailable. A real zero stays 0."""
 
-    replies: float
-    """Replies."""
+    quotes: Optional[float]
+    """Quotes. `None` when unavailable. A real zero stays 0."""
 
-    reposts: float
-    """Reposts."""
+    replies: Optional[float]
+    """Replies. `None` when unavailable. A real zero stays 0."""
 
-    views: float
-    """Views."""
+    reposts: Optional[float]
+    """Reposts. `None` when unavailable. A real zero stays 0."""
+
+    views: Optional[float]
+    """Views. `None` when unavailable, including on older posts. A real zero stays 0."""
 
 
 class Insights(BaseModel):
     """Engagement insights of one tweet.
 
-    Engagements are likes, replies, reposts and quotes. A rate is null when nothing divides it, such as a tweet without views.
+    Engagements are likes, replies, reposts and quotes, and `None` when any of those 4 counts is missing.
+    A rate is `None` when a count it needs is missing or its divisor is 0.
     """
 
     age_hours: Optional[float] = FieldInfo(alias="ageHours", default=None)
@@ -64,8 +68,8 @@ class Insights(BaseModel):
     engagement_rate: Optional[float] = FieldInfo(alias="engagementRate", default=None)
     """Engagements as a percent of the author's followers."""
 
-    engagements: float
-    """Likes, replies, reposts and quotes."""
+    engagements: Optional[float]
+    """Likes, replies, reposts and quotes. `None` when any of those 4 counts is missing."""
 
     engagements_per_hour: Optional[float] = FieldInfo(alias="engagementsPerHour", default=None)
     """Engagements per hour since the tweet went up."""
@@ -81,6 +85,7 @@ class TweetGetInsightsResponse(BaseModel):
     insights: Insights
     """Engagement insights of one tweet.
 
-    Engagements are likes, replies, reposts and quotes. A rate is null when nothing
-    divides it, such as a tweet without views.
+    Engagements are likes, replies, reposts and quotes, and `None` when any of those 4
+    counts is missing. A rate is `None` when a count it needs is missing or its divisor
+    is 0.
     """

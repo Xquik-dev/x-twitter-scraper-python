@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+from typing import Optional
+
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
@@ -15,5 +17,8 @@ class CommunityAnalyticsMetric(BaseModel):
     change_percent: float = FieldInfo(alias="changePercent")
     """Change in percent from the same figure 1 day earlier. Values stay unrounded."""
 
-    count: int
-    """Total for this metric during X's latest period."""
+    count: Optional[int]
+    """Total for this metric during X's latest period.
+
+    `None` when unavailable. A real zero stays 0.
+    """

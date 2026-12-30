@@ -848,8 +848,10 @@ class TweetsResource(SyncAPIResource):
     ) -> TweetGetInsightsResponse:
         """
         Returns engagement insights for one tweet: engagements per hour since it went
-        up, per view and per follower of its author, and how far it spread. Each report
-        costs 1 credit, whatever it reads.
+        up, per view and per follower of its author, and how far it spread. Any of the 6
+        metric counts can be `None` when unavailable, including views on older posts. A
+        real zero stays 0. Complete reports cost 1 credit. Partial reports cost 0 credits
+        when any metric count is unavailable.
 
         Args:
           fields: Fields to keep in each row, comma-separated. Use dots for nested fields, such as
@@ -3299,8 +3301,10 @@ class AsyncTweetsResource(AsyncAPIResource):
     ) -> TweetGetInsightsResponse:
         """
         Returns engagement insights for one tweet: engagements per hour since it went
-        up, per view and per follower of its author, and how far it spread. Each report
-        costs 1 credit, whatever it reads.
+        up, per view and per follower of its author, and how far it spread. Any of the 6
+        metric counts can be `None` when unavailable, including views on older posts. A
+        real zero stays 0. Complete reports cost 1 credit. Partial reports cost 0 credits
+        when any metric count is unavailable.
 
         Args:
           fields: Fields to keep in each row, comma-separated. Use dots for nested fields, such as
