@@ -17,7 +17,7 @@ class CommunityAnalyticsMetric(BaseModel):
     change_percent: float = FieldInfo(alias="changePercent")
     """Change in percent from the same figure 1 day earlier. Values stay unrounded."""
 
-    count: Optional[int]
+    count: Optional[int] = FieldInfo(...)
     """Total for this metric during X's latest period.
 
     `None` when unavailable. A real zero stays 0.

@@ -18,22 +18,22 @@ class InsightsMetrics(BaseModel):
     Any of the 6 counts can be `None` when unavailable, including views on older posts. A real zero stays 0.
     """
 
-    bookmarks: Optional[float]
+    bookmarks: Optional[float] = FieldInfo(...)
     """Bookmarks. `None` when unavailable. A real zero stays 0."""
 
-    likes: Optional[float]
+    likes: Optional[float] = FieldInfo(...)
     """Likes. `None` when unavailable. A real zero stays 0."""
 
-    quotes: Optional[float]
+    quotes: Optional[float] = FieldInfo(...)
     """Quotes. `None` when unavailable. A real zero stays 0."""
 
-    replies: Optional[float]
+    replies: Optional[float] = FieldInfo(...)
     """Replies. `None` when unavailable. A real zero stays 0."""
 
-    reposts: Optional[float]
+    reposts: Optional[float] = FieldInfo(...)
     """Reposts. `None` when unavailable. A real zero stays 0."""
 
-    views: Optional[float]
+    views: Optional[float] = FieldInfo(...)
     """Views. `None` when unavailable, including on older posts. A real zero stays 0."""
 
 
@@ -68,7 +68,7 @@ class Insights(BaseModel):
     engagement_rate: Optional[float] = FieldInfo(alias="engagementRate", default=None)
     """Engagements as a percent of the author's followers."""
 
-    engagements: Optional[float]
+    engagements: Optional[float] = FieldInfo(...)
     """Likes, replies, reposts and quotes. `None` when any of those 4 counts is missing."""
 
     engagements_per_hour: Optional[float] = FieldInfo(alias="engagementsPerHour", default=None)

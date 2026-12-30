@@ -10,7 +10,6 @@ import pytest
 
 from tests.utils import send_with_mock_transport
 from x_twitter_scraper import APIResponseValidationError
-from x_twitter_scraper._compat import PYDANTIC_V1
 
 COMMUNITY_METRICS = ("likes", "newMembers", "posts", "replies", "uniquePosters")
 TWEET_METRICS = ("bookmarks", "likes", "quotes", "replies", "reposts", "views")
@@ -24,22 +23,20 @@ def community_payload(counts: Dict[str, Optional[int]]) -> Dict[str, object]:
     }
 
 
-def insights_payload(metrics: Dict[str, Optional[float]], engagements: Optional[float]) -> Dict[str, object]:
+def insights_row(metrics: Dict[str, Optional[float]], engagements: Optional[float]) -> Dict[str, object]:
     return {
-        "insights": {
-            "tweetId": "200",
-            "authorId": "300",
-            "authorUserName": "example",
-            "createdAt": "2026-10-16T12:00:00.000Z",
-            "ageHours": 2,
-            "metrics": metrics,
-            "engagements": engagements,
-            "engagementsPerHour": None if engagements is None else engagements / 2,
-            "engagementPerView": None,
-            "engagementRate": None,
-            "amplification": None,
-            "conversation": None,
-        }
+        "tweetId": "200",
+        "authorId": "300",
+        "authorUserName": "example",
+        "createdAt": "2026-10-16T12:00:00.000Z",
+        "ageHours": 2,
+        "metrics": metrics,
+        "engagements": engagements,
+        "engagementsPerHour": None if engagements is None else engagements / 2,
+        "engagementPerView": None,
+        "engagementRate": None,
+        "amplification": None,
+        "conversation": None,
     }
 
 
@@ -74,7 +71,7 @@ async def test_tweet_insights_keep_a_missing_count_apart_from_zero(missing: str,
     _, response = await send_with_mock_transport(
         lambda client: client.x.tweets.get_insights("200"),
         lambda client: client.x.tweets.get_insights("200"),
-        insights_payload(counts, engagements),
+        {"insights": insights_row(counts, engagements)},
         asynchronous,
     )
 
@@ -96,7 +93,7 @@ async def test_tweet_insights_read_a_complete_report() -> None:
     _, response = await send_with_mock_transport(
         lambda client: client.x.tweets.get_insights("200"),
         lambda client: client.x.tweets.get_insights("200"),
-        insights_payload(counts, 14),
+        {"insights": insights_row(counts, 14)},
         False,
     )
 
@@ -105,21 +102,30 @@ async def test_tweet_insights_read_a_complete_report() -> None:
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
-async def test_strict_validation_needs_every_count(asynchronous: bool) -> None:
-    metrics: Dict[str, Optional[float]] = {name: 1 for name in TWEET_METRICS if name != "views"}
-
-    async def read_views() -> Optional[float]:
-        _, response = await send_with_mock_transport(
-            lambda client: client.x.tweets.get_insights("200"),
-            lambda client: client.x.tweets.get_insights("200"),
-            insights_payload(metrics, 4),
+@pytest.mark.parametrize("missing", COMMUNITY_METRICS)
+async def test_strict_validation_needs_every_community_count(missing: str, asynchronous: bool) -> None:
+    metrics: Dict[str, Dict[str, float]] = {name: {"count": 1, "changePercent": 0.5} for name in COMMUNITY_METRICS}
+    del metrics[missing]["count"]
+    with pytest.raises(APIResponseValidationError):
+        await send_with_mock_transport(
+            lambda client: client.x.communities.retrieve_analytics("100"),
+            lambda client: client.x.communities.retrieve_analytics("100"),
+            {"id": "100", "periodEndsAt": "2026-10-16T23:59:59.999Z", "metrics": metrics},
             asynchronous,
         )
-        return response.insights.metrics.views
 
-    if PYDANTIC_V1:
-        # Pydantic 1 has no required field that allows None.
-        assert await read_views() is None
-    else:
-        with pytest.raises(APIResponseValidationError):
-            await read_views()
+
+@pytest.mark.parametrize("asynchronous", [False, True])
+@pytest.mark.parametrize("missing", [*TWEET_METRICS, "engagements"])
+async def test_strict_validation_needs_every_tweet_count(missing: str, asynchronous: bool) -> None:
+    metrics: Dict[str, Optional[float]] = {name: 1 for name in TWEET_METRICS if name != missing}
+    row = insights_row(metrics, 4)
+    if missing == "engagements":
+        del row["engagements"]
+    with pytest.raises(APIResponseValidationError):
+        await send_with_mock_transport(
+            lambda client: client.x.tweets.get_insights("200"),
+            lambda client: client.x.tweets.get_insights("200"),
+            {"insights": row},
+            asynchronous,
+        )
