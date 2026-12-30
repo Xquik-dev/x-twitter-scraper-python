@@ -52,11 +52,11 @@ __all__ = ["MonitorsResource", "AsyncMonitorsResource"]
 
 
 class MonitorsResource(SyncAPIResource):
-    """X account monitoring with 1-second checks"""
+    """X account monitoring"""
 
     @cached_property
     def keywords(self) -> KeywordsResource:
-        """X account monitoring with 1-second checks"""
+        """X keyword monitoring"""
         return KeywordsResource(self._client)
 
     @cached_property
@@ -95,10 +95,10 @@ class MonitorsResource(SyncAPIResource):
     ) -> MonitorCreateResponse:
         """Creates an account monitor, with no count limit.
 
-        Active account monitors check
-        every second for 40 credits an hour, events & webhook deliveries included. That
-        hourly price is a monitor's only charge. Creation needs the 40 credits of the
-        first hour.
+        Active account monitors check every 1 to 3 seconds for accounts that posted
+        within 2 hours and about every 10 seconds for quieter accounts, for 40 credits
+        an hour, events & webhook deliveries included. That hourly price is a
+        monitor's only charge. Creation needs the 40 credits of the first hour.
 
         Args:
           event_types: Array of event types to subscribe to.
@@ -343,11 +343,11 @@ class MonitorsResource(SyncAPIResource):
 
 
 class AsyncMonitorsResource(AsyncAPIResource):
-    """X account monitoring with 1-second checks"""
+    """X account monitoring"""
 
     @cached_property
     def keywords(self) -> AsyncKeywordsResource:
-        """X account monitoring with 1-second checks"""
+        """X keyword monitoring"""
         return AsyncKeywordsResource(self._client)
 
     @cached_property
@@ -386,10 +386,10 @@ class AsyncMonitorsResource(AsyncAPIResource):
     ) -> MonitorCreateResponse:
         """Creates an account monitor, with no count limit.
 
-        Active account monitors check
-        every second for 40 credits an hour, events & webhook deliveries included. That
-        hourly price is a monitor's only charge. Creation needs the 40 credits of the
-        first hour.
+        Active account monitors check every 1 to 3 seconds for accounts that posted
+        within 2 hours and about every 10 seconds for quieter accounts, for 40 credits
+        an hour, events & webhook deliveries included. That hourly price is a
+        monitor's only charge. Creation needs the 40 credits of the first hour.
 
         Args:
           event_types: Array of event types to subscribe to.
@@ -658,7 +658,7 @@ class MonitorsResourceWithRawResponse:
 
     @cached_property
     def keywords(self) -> KeywordsResourceWithRawResponse:
-        """X account monitoring with 1-second checks"""
+        """X keyword monitoring"""
         return KeywordsResourceWithRawResponse(self._monitors.keywords)
 
     @cached_property
@@ -692,7 +692,7 @@ class AsyncMonitorsResourceWithRawResponse:
 
     @cached_property
     def keywords(self) -> AsyncKeywordsResourceWithRawResponse:
-        """X account monitoring with 1-second checks"""
+        """X keyword monitoring"""
         return AsyncKeywordsResourceWithRawResponse(self._monitors.keywords)
 
     @cached_property
@@ -726,7 +726,7 @@ class MonitorsResourceWithStreamingResponse:
 
     @cached_property
     def keywords(self) -> KeywordsResourceWithStreamingResponse:
-        """X account monitoring with 1-second checks"""
+        """X keyword monitoring"""
         return KeywordsResourceWithStreamingResponse(self._monitors.keywords)
 
     @cached_property
@@ -760,7 +760,7 @@ class AsyncMonitorsResourceWithStreamingResponse:
 
     @cached_property
     def keywords(self) -> AsyncKeywordsResourceWithStreamingResponse:
-        """X account monitoring with 1-second checks"""
+        """X keyword monitoring"""
         return AsyncKeywordsResourceWithStreamingResponse(self._monitors.keywords)
 
     @cached_property
