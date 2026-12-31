@@ -2,8 +2,11 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+from typing import Optional
 from datetime import datetime
 from typing_extensions import Literal
+
+from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 from .guest_wallet_amount import GuestWalletAmount
@@ -33,7 +36,7 @@ class GuestWalletCreateResponse(BaseModel):
 
     authorization: Authorization
 
-    checkout_url: str
+    checkout_url: Optional[str] = FieldInfo(...)
     """Hosted checkout URL for user interaction."""
 
     credential_notice: Literal[
@@ -47,14 +50,14 @@ class GuestWalletCreateResponse(BaseModel):
     """Time when the pending checkout expires."""
 
     instructions: str
-    """Hosted checkout and status polling instructions."""
+    """Next-step instructions for completing checkout or checking wallet status."""
 
     poll_after_seconds: Literal[2]
     """Wait at least this long before polling status_url."""
 
     purchase_id: str
 
-    requires_user_interaction: Literal[True]
+    requires_user_interaction: bool
 
     status: Literal["creating", "pending", "paid", "expired", "failed", "refunded", "disputed"]
 
