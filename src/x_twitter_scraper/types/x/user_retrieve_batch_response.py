@@ -5,6 +5,8 @@
 from typing import List, Optional
 from typing_extensions import Literal
 
+from pydantic import Field as FieldInfo
+
 from ..._models import BaseModel
 from ..shared.user_profile import UserProfile
 
@@ -61,5 +63,26 @@ class UserRetrieveBatchResponse(BaseModel):
 
     users: List[UserProfile]
 
+    complete: Optional[Literal[False]] = None
+    """Present as `False` only when `unchecked_count` is positive because a loaded
+    profile lacked a count or creation date for the requested filters.
+
+    Confirmed matches stay in `users`. Omitted otherwise (`None`).
+    """
+
     filtered_count: Optional[int] = None
-    """Profiles rejected by the requested filters."""
+    """Profiles confirmed not to match the requested filters.
+
+    Present only when a profile filter is sent, and separate from `unchecked_count`.
+    """
+
+    unchecked_count: Optional[int] = FieldInfo(alias="uncheckedCount", default=None)
+    """Number of profiles the requested filters could not assess because a required
+    count or account creation date was missing.
+
+    Present only when at least 1 profile could not be checked, and separate from
+    `filtered_count` and `failed_ids`. Confirmed matches stay in `users` and count
+    in `returned_count`. Unchecked profiles are omitted and cost nothing. Retry
+    the lookup later to recover unchecked profiles and deduplicate recovered rows
+    by `id`.
+    """

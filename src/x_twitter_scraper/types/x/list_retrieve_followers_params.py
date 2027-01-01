@@ -65,7 +65,11 @@ class ListRetrieveFollowersParams(TypedDict, total=False):
     """Match a location substring, ignoring case."""
 
     max_followers: Annotated[int, PropertyInfo(alias="maxFollowers")]
-    """Maximum follower count. Missing counts pass this maximum."""
+    """Maximum follower count.
+
+    Profiles missing a follower count are omitted, cost nothing, and count toward
+    `uncheckedCount` with `complete` set to false.
+    """
 
     max_following: Annotated[int, PropertyInfo(alias="maxFollowing")]
     """Profiles may follow at most this many accounts."""
