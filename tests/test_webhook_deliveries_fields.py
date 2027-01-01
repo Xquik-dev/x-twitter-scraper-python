@@ -7,8 +7,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from x_twitter_scraper.types import Delivery
 from tests.utils import send_with_mock_transport
+from x_twitter_scraper.types import Delivery
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
