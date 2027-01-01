@@ -10,6 +10,9 @@ __all__ = ["WebhookListDeliveriesParams"]
 
 
 class WebhookListDeliveriesParams(TypedDict, total=False):
+    after: str
+    """Alias of cursor. Accepts the previous nextCursor value."""
+
     cursor: str
     """Previous nextCursor.
 
