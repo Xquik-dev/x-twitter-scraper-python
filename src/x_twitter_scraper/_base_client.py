@@ -360,7 +360,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         self._custom_headers: Mapping[str, str] = custom_headers or {}
         self._custom_query: Mapping[str, object] = custom_query or {}
         self._strict_response_validation = _strict_response_validation
-        self._idempotency_header = None
+        self._idempotency_header = "Idempotency-Key"
         self._platform: Platform | None = None
 
         if max_retries is None:  # pyright: ignore[reportUnnecessaryComparison]
@@ -712,7 +712,7 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
         return False
 
     def _idempotency_key(self) -> str:
-        return f"stainless-python-retry-{uuid.uuid4()}"
+        return str(uuid.uuid4())
 
 
 def _origin(url: URL) -> tuple[str, bytes | IPv6Address, int | None]:
@@ -885,7 +885,12 @@ class SyncAPIClient(BaseClient[httpx.Client, Stream[Any]]):
         cast_to = self._maybe_override_cast_to(cast_to, options)
 
         input_options = model_copy(options)
-        if input_options.idempotency_key is None and input_options.method.lower() != "get":
+        if input_options.idempotency_key is None and input_options.method.lower() not in (
+            "get",
+            "head",
+            "options",
+            "trace",
+        ):
             input_options.idempotency_key = self._idempotency_key()
 
         response: httpx.Response | None = None
@@ -1368,7 +1373,12 @@ class AsyncAPIClient(BaseClient[httpx.AsyncClient, AsyncStream[Any]]):
         cast_to = self._maybe_override_cast_to(cast_to, options)
 
         input_options = model_copy(options)
-        if input_options.idempotency_key is None and input_options.method.lower() != "get":
+        if input_options.idempotency_key is None and input_options.method.lower() not in (
+            "get",
+            "head",
+            "options",
+            "trace",
+        ):
             input_options.idempotency_key = self._idempotency_key()
 
         response: httpx.Response | None = None
