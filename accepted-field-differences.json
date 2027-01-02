@@ -60,6 +60,37 @@
     ]
   },
   {
+    "reason": "Live X write action responses serve optional billing.signInCredits when an X sign-in fee stays charged, which the pinned .spec-sha predates. Temporary until .spec-sha advances; scripts/check_api_fields.py will require removing these entries once .spec-sha updates.",
+    "differences": [
+      "DELETE /api/v1/x/communities/{id} response extra billing.signInCredits",
+      "DELETE /api/v1/x/communities/{id}/join response extra billing.signInCredits",
+      "DELETE /api/v1/x/dm/{userId}/messages/{messageId} response extra billing.signInCredits",
+      "DELETE /api/v1/x/tweets/{id} response extra billing.signInCredits",
+      "DELETE /api/v1/x/tweets/{id}/bookmark response extra billing.signInCredits",
+      "DELETE /api/v1/x/tweets/{id}/like response extra billing.signInCredits",
+      "DELETE /api/v1/x/tweets/{id}/retweet response extra billing.signInCredits",
+      "DELETE /api/v1/x/users/{id}/block response extra billing.signInCredits",
+      "DELETE /api/v1/x/users/{id}/follow response extra billing.signInCredits",
+      "DELETE /api/v1/x/users/{id}/mute response extra billing.signInCredits",
+      "GET /api/v1/x/write-actions/{id} response extra billing.signInCredits",
+      "PATCH /api/v1/x/profile response extra billing.signInCredits",
+      "PATCH /api/v1/x/profile/avatar response extra billing.signInCredits",
+      "PATCH /api/v1/x/profile/banner response extra billing.signInCredits",
+      "POST /api/v1/x/communities response extra billing.signInCredits",
+      "POST /api/v1/x/communities/{id}/join response extra billing.signInCredits",
+      "POST /api/v1/x/dm/{userId} response extra billing.signInCredits",
+      "POST /api/v1/x/media response extra billing.signInCredits",
+      "POST /api/v1/x/tweets response extra billing.signInCredits",
+      "POST /api/v1/x/tweets/{id}/bookmark response extra billing.signInCredits",
+      "POST /api/v1/x/tweets/{id}/like response extra billing.signInCredits",
+      "POST /api/v1/x/tweets/{id}/retweet response extra billing.signInCredits",
+      "POST /api/v1/x/users/{id}/block response extra billing.signInCredits",
+      "POST /api/v1/x/users/{id}/follow response extra billing.signInCredits",
+      "POST /api/v1/x/users/{id}/mute response extra billing.signInCredits",
+      "POST /api/v1/x/users/{id}/remove-follower response extra billing.signInCredits"
+    ]
+  },
+  {
     "reason": "The SDK keeps the text the API sent until 2026-10-14 beside the current text, so old comparisons still work.",
     "differences": [
       "POST /api/v1/compose response enum engagementMultipliers[].multiplier"
