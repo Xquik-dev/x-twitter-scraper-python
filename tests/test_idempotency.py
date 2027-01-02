@@ -9,7 +9,7 @@ import re
 import httpx
 import pytest
 
-from x_twitter_scraper import AsyncXTwitterScraper, ConflictError, XTwitterScraper
+from x_twitter_scraper import ConflictError, XTwitterScraper, AsyncXTwitterScraper
 
 UUID_V4 = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
 
