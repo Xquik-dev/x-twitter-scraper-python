@@ -10,7 +10,26 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = ["AccountRetrieveResponse", "MonitorBilling", "Subscription", "CreditInfo"]
+__all__ = [
+    "AccountRetrieveResponse",
+    "MonitorBilling",
+    "MonitorBillingCreditsPerMonitorHour",
+    "Subscription",
+    "CreditInfo",
+]
+
+
+class MonitorBillingCreditsPerMonitorHour(BaseModel):
+    """Hourly credits charged for 1 active monitor of each kind."""
+
+    account: str
+    """Hourly credits charged for 1 active account monitor."""
+
+    keyword: str
+    """Hourly credits charged for 1 active keyword monitor."""
+
+    post: str
+    """Hourly credits charged for 1 active post monitor."""
 
 
 class MonitorBilling(BaseModel):
@@ -20,11 +39,17 @@ class MonitorBilling(BaseModel):
     active_hourly_burn: str = FieldInfo(alias="activeHourlyBurn")
     """Credits charged each hour for currently active monitors."""
 
-    credits_per_active_monitor_day: Literal["720"] = FieldInfo(alias="creditsPerActiveMonitorDay")
-    """Daily credits charged for 1 active monitor."""
+    credits_per_active_monitor_day: str = FieldInfo(alias="creditsPerActiveMonitorDay")
+    """Highest daily credit rate across monitor kinds.
 
-    credits_per_active_monitor_hour: Literal["30"] = FieldInfo(alias="creditsPerActiveMonitorHour")
-    """Hourly credits charged for 1 active monitor. It is a monitor's only charge."""
+    Use `credits_per_monitor_hour` for each kind.
+    """
+
+    credits_per_active_monitor_hour: str = FieldInfo(alias="creditsPerActiveMonitorHour")
+    """Highest hourly credit rate across monitor kinds.
+
+    Use `credits_per_monitor_hour` for each kind.
+    """
 
     events_included: bool = FieldInfo(alias="eventsIncluded")
     """Webhook and event deliveries are included in monitor billing."""
@@ -34,6 +59,14 @@ class MonitorBilling(BaseModel):
 
     unlimited_slots: bool = FieldInfo(alias="unlimitedSlots")
     """Monitor slot count is unlimited."""
+
+    credits_per_monitor_hour: Optional[MonitorBillingCreditsPerMonitorHour] = FieldInfo(
+        alias="creditsPerMonitorHour", default=None
+    )
+    """Hourly credits charged for 1 active monitor of each kind.
+
+    It is a monitor's only charge.
+    """
 
 
 class Subscription(BaseModel):

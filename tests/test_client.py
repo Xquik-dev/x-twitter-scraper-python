@@ -47,6 +47,91 @@ api_key = "My API Key"
 bearer_token = "My Bearer Token"
 
 
+async def _send_request(backend: str, base: str, url: str, sent: list[httpx.Request]) -> None:
+    def respond(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(200)
+
+    transport = httpx.MockTransport(respond)
+    if backend == "sync":
+        with XTwitterScraper(
+            base_url=base,
+            api_key=api_key,
+            bearer_token=bearer_token,
+            http_client=httpx.Client(transport=transport),
+        ) as client:
+            client.get(url, cast_to=httpx.Response)
+    else:
+        async with AsyncXTwitterScraper(
+            base_url=base,
+            api_key=api_key,
+            bearer_token=bearer_token,
+            http_client=httpx.AsyncClient(transport=transport),
+        ) as async_client:
+            await async_client.get(url, cast_to=httpx.Response)
+
+
+@pytest.mark.parametrize("backend", ["sync", "async"])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://other.example.test/path",
+        "https://api.example.test.other.example.test/path",
+        "http://api.example.test/path",
+        "https://api.example.test:8443/path",
+        "https://api.example.test:0/path",
+        "https://api.example.test:invalid/path",
+        "ftp://api.example.test/path",
+        "https:/other.example.test/path",
+        "//other.example.test/path",
+        "//api.example.test/path",
+        "///other.example.test/path",
+        r"\\other.example.test\path",
+        r"/\other.example.test/path",
+        r"https://other.example.test\@api.example.test/path",
+        "https://api.example.test@other.example.test/path",
+        "https://user:password@api.example.test/path",
+        "https://@api.example.test/path",
+        " https://other.example.test/path",
+        "\t//other.example.test/path",
+        "https://api.example.test: 443/path",
+        "https://api.example.test/\r\npath",
+        "/path\x00",
+    ],
+)
+async def test_rejects_unsafe_request_url_before_send(backend: str, url: str) -> None:
+    sent: list[httpx.Request] = []
+    with pytest.raises(ValueError):
+        await _send_request(backend, "https://api.example.test/api/v1", url, sent)
+    assert sent == []
+
+
+@pytest.mark.parametrize("backend", ["sync", "async"])
+@pytest.mark.parametrize(
+    ("base", "url", "expected"),
+    [
+        ("https://api.example.test", "/api/v1/posts", "https://api.example.test/api/v1/posts"),
+        ("https://api.example.test", "api/v1/posts", "https://api.example.test/api/v1/posts"),
+        ("https://api.example.test/v1", "/a%2Fb?tag=a&tag=b", "https://api.example.test/v1/a%2Fb?tag=a&tag=b"),
+        ("https://api.example.test", "https://API.example.test:443/path", "https://api.example.test/path"),
+        ("http://api.example.test:80", "http://api.example.test/path", "http://api.example.test/path"),
+        ("HTTPS://api.example.test:443/", "https://api.example.test/path", "https://api.example.test/path"),
+        ("https://custom.test:8443/v1", "https://custom.test:8443/path", "https://custom.test:8443/path"),
+        ("https://[::1]:8443/v1", "https://[::1]:8443/path", "https://[::1]:8443/path"),
+        ("https://[0:0:0:0:0:0:0:1]/v1", "https://[::1]/path", "https://[::1]/path"),
+        ("https://[::1]/v1", "https://[::1]:443/path", "https://[::1]/path"),
+        ("https://api.example.test", "/@user?next=//other.test", "https://api.example.test/@user?next=//other.test"),
+    ],
+)
+async def test_authenticated_request_url(backend: str, base: str, url: str, expected: str) -> None:
+    sent: list[httpx.Request] = []
+    await _send_request(backend, base, url, sent)
+    (request,) = sent
+    assert request.url == httpx.URL(expected)
+    assert request.headers["x-api-key"] == api_key
+    assert request.headers["Authorization"] == f"Bearer {bearer_token}"
+
+
 def _get_params(client: BaseClient[Any, Any]) -> dict[str, str]:
     request = client._build_request(FinalRequestOptions(method="get", url="/foo"))
     url = httpx.URL(request.url)
@@ -852,11 +937,11 @@ class TestXTwitterScraper:
         request = client._build_request(
             FinalRequestOptions(
                 method="post",
-                url="https://myapi.com/foo",
+                url="http://localhost:5000/foo?key=value#part",
                 json_data={"foo": "bar"},
             ),
         )
-        assert request.url == "https://myapi.com/foo"
+        assert request.url == "http://localhost:5000/foo?key=value#part"
         client.close()
 
     def test_copied_client_does_not_close_http(self) -> None:
@@ -1781,11 +1866,11 @@ class TestAsyncXTwitterScraper:
         request = client._build_request(
             FinalRequestOptions(
                 method="post",
-                url="https://myapi.com/foo",
+                url="http://localhost:5000/foo?key=value#part",
                 json_data={"foo": "bar"},
             ),
         )
-        assert request.url == "https://myapi.com/foo"
+        assert request.url == "http://localhost:5000/foo?key=value#part"
         await client.close()
 
     async def test_copied_client_does_not_close_http(self) -> None:
