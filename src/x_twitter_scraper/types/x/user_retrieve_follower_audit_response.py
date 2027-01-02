@@ -184,6 +184,17 @@ class AuditSignal(BaseModel):
 
     points: int
 
+    unknown_counts: Optional[List[Literal["followers", "following", "likes", "listed", "posts"]]] = FieldInfo(
+        alias="unknownCounts", default=None
+    )
+    """
+    Counts this signal needs that are known for fewer than half of the followers
+    read. When present, count and percent read 0, so treat them as unknown rather
+    than zero. When omitted, count is the number of followers that match this
+    signal, and percent is their share of the followers whose needed counts are
+    known.
+    """
+
 
 class AuditVerified(BaseModel):
     count: int
@@ -222,6 +233,14 @@ class AuditedFollower(BaseModel):
 
     signals: List[str]
 
+    unknown_counts: Optional[List[Literal["followers", "following", "likes", "posts"]]] = FieldInfo(
+        alias="unknownCounts", default=None
+    )
+    """
+    Counts unavailable for this follower. Each listed count reads 0, so treat it
+    as unknown rather than zero. No audit signal or score uses a listed count.
+    """
+
     user_name: str = FieldInfo(alias="userName")
 
 
@@ -256,6 +275,15 @@ class Audit(BaseModel):
     cohorts: List[AuditCohort]
     """Followers who joined X in the same UTC week."""
 
+    copied_counts: Optional[List[Literal["likes"]]] = FieldInfo(alias="copiedCounts", default=None)
+    """
+    Counts in this audit that come from a stored copy that may be a few minutes
+    old, currently limited to likes. Present only when at least 1 follower's count
+    came from that copy, and omitted otherwise. All other fields are live. If a
+    follower's count is missing from the copy too, it appears in that follower's
+    unknown_counts as before.
+    """
+
     coverage: AuditCoverage
 
     followers: List[AuditedFollower]
@@ -264,7 +292,11 @@ class Audit(BaseModel):
 
     places: List[FollowerValueCount]
 
-    quality: AuditQuality
+    quality: Optional[AuditQuality] = None
+    """Overall quality score and grade for the followers read.
+
+    Omitted when there were no followers to read.
+    """
 
     signals: List[AuditSignal]
 
