@@ -357,5 +357,14 @@
       "POST /api/v1/x/users/{id}/remove-follower response required target",
       "POST /api/v1/x/users/{id}/remove-follower response required targetId"
     ]
+  },
+  {
+    "reason": "Live GET /api/v1/x/tweets/{id} omits TweetAuthor followers and verified when unavailable, which the pinned .spec-sha predates. Temporary until .spec-sha advances; scripts/check_api_fields.py will require removing these entries once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/x/tweets/{id} response required author.followers",
+      "GET /api/v1/x/tweets/{id} response required author.verified",
+      "GET /api/v1/x/tweets/{id} response required tweet.author.followers",
+      "GET /api/v1/x/tweets/{id} response required tweet.author.verified"
+    ]
   }
 ]
