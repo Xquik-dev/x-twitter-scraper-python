@@ -21,6 +21,6 @@ class TweetRetrieveResponse(BaseModel):
     author: Optional[TweetAuthor] = None
     """Author profile.
 
-    Lookups always include follower count & verification. Other fields depend on
-    availability.
+    Lookups fill a missing follower count from the author's profile when available,
+    and omit fields X does not send.
     """
