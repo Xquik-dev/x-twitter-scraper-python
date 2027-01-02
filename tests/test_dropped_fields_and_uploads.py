@@ -286,6 +286,25 @@ async def test_paused_monitors_say_why(asynchronous: bool) -> None:
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
+async def test_keyword_monitors_name_the_accounts_they_cannot_read(asynchronous: bool) -> None:
+    named = {
+        **minimal(KeywordMonitor),
+        "unreadableAuthors": [{"since": "2025-01-15T12:00:00Z", "username": "nasa"}],
+    }
+    _, page = await send_with_mock_transport(
+        lambda client: client.monitors.keywords.list(),
+        lambda client: client.monitors.keywords.list(),
+        {**minimal(KeywordListResponse), "monitors": [named, minimal(KeywordMonitor)]},
+        asynchronous,
+    )
+    authors = page.monitors[0].unreadable_authors
+    assert authors is not None
+    assert authors[0].since == datetime(2025, 1, 15, 12, tzinfo=timezone.utc)
+    assert authors[0].username == "nasa"
+    assert page.monitors[1].unreadable_authors is None
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
 async def test_listed_drafts_say_when_they_last_changed(asynchronous: bool) -> None:
     draft = {**minimal(DraftDetail), "updatedAt": "2025-01-16T09:30:00Z"}
     _, page = await send_with_mock_transport(
