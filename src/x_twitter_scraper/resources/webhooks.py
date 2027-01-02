@@ -272,6 +272,7 @@ class WebhooksResource(SyncAPIResource):
         self,
         id: str,
         *,
+        after: str | Omit = omit,
         cursor: str | Omit = omit,
         limit: int | Omit = omit,
         extra_headers: Headers | None = None,
@@ -283,6 +284,8 @@ class WebhooksResource(SyncAPIResource):
         Returns delivery attempts and response outcomes, newest first.
 
         Args:
+          after: Alias of cursor. Accepts the previous nextCursor value.
+
           cursor: Previous nextCursor. The after alias also works. Offset pagination is not
               supported.
 
@@ -308,6 +311,7 @@ class WebhooksResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "after": after,
                         "cursor": cursor,
                         "limit": limit,
                     },
@@ -666,6 +670,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
         self,
         id: str,
         *,
+        after: str | Omit = omit,
         cursor: str | Omit = omit,
         limit: int | Omit = omit,
         extra_headers: Headers | None = None,
@@ -677,6 +682,8 @@ class AsyncWebhooksResource(AsyncAPIResource):
         Returns delivery attempts and response outcomes, newest first.
 
         Args:
+          after: Alias of cursor. Accepts the previous nextCursor value.
+
           cursor: Previous nextCursor. The after alias also works. Offset pagination is not
               supported.
 
@@ -702,6 +709,7 @@ class AsyncWebhooksResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "after": after,
                         "cursor": cursor,
                         "limit": limit,
                     },
