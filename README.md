@@ -1,7 +1,7 @@
 # X (Twitter) API Python SDK and Twitter scraper
 
 Use this typed Python SDK for the X (Twitter) API to search tweets and posts, read profiles and timelines, export Twitter followers, and monitor accounts.
-Public reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
+Reads need no X developer account and no connected X account. Posting and other writes need a connected X account.
 
 Install [x-twitter-scraper on PyPI](https://pypi.org/project/x-twitter-scraper/) on Python 3.10 or later.
 
@@ -32,7 +32,7 @@ Read the [Python SDK guide](https://docs.xquik.com/sdks/python), [API map](api.m
 ## Tweepy alternative for Python
 
 Tweepy calls the official X API, which needs a developer account and bearer token.
-This Python SDK reads public tweets and public X (Twitter) data with 1 Xquik API key.
+This Python SDK reads tweets and X (Twitter) data with 1 Xquik API key.
 Replace Tweepy's `search_recent_tweets` with 1 SDK call.
 
 ```python
@@ -91,7 +91,7 @@ TwitterAPI.io permanently discontinued its API service on 2026-12-19 and now ret
 Migrate Python pipelines to Xquik with the same `x-api-key` authentication model and the same `has_next_page`, `next_cursor`, and `cursor` pagination loop.
 Pay-as-you-go reads cost USD 0.00015 per unique, delivered, filter-matching result.
 Empty searches, failed reads, and filtered rows cost 0 credits.
-Public reads require no proxies, login cookies, or connected X accounts.
+Reads require no proxies, login cookies, or connected X accounts.
 
 `client.x.tweets.search` takes `limit`.
 Timeline, quote, thread, retweeter, list, community, reply, following, and follower reads such as `client.x.users.retrieve_tweets`, `client.x.users.retrieve_followers`, `client.x.users.retrieve_following`, and `client.x.tweets.get_replies` take `page_size`.
@@ -154,14 +154,14 @@ Claude connects at `https://xquik.com/mcp?app=claude` and ChatGPT connects at `h
 Claude Code, Cursor, and Windsurf connect at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY`.
 In Claude Code, run `claude mcp login xquik` or `/mcp` to complete OAuth 2.1 sign-in.
 Codex connects at `https://xquik.com/mcp` with OAuth 2.1 or `XQUIK_API_KEY` as a fallback. In Codex, run `codex mcp add xquik --url https://xquik.com/mcp` and `codex mcp login xquik` to sign in.
-For public documentation search, use the Docs MCP server at `https://docs.xquik.com/mcp`.
+For documentation search, use the Docs MCP server at `https://docs.xquik.com/mcp`.
 AI agents can report bugs or request features through MCP or `POST /api/v1/support/tickets` (`client.support.tickets.create`), documented under [Create a support ticket](#create-a-support-ticket).
 Follow the [MCP guide](https://docs.xquik.com/mcp/overview) for setup details.
 
 ## Guest wallets & MPP accountless access
 
 Prepaid [Guest Wallets](https://docs.xquik.com/guides/guest-wallets) fund USD 10 to USD 250 with no signup.
-They cover eligible public reads, including tweet search (`GET /x/tweets/search`), user timelines, profiles, followers, replies, lists, communities, trends, articles, and the 6 POST analysis routes.
+They cover eligible reads, including tweet search (`GET /x/tweets/search`), user timelines, profiles, followers, replies, lists, communities, trends, articles, and the 6 POST analysis routes.
 Standard reads cost 1 credit per result, or USD 0.00015.
 Analyzed posts cost 2 credits, or USD 0.0003, and articles cost 5 credits, or USD 0.00075.
 
@@ -571,12 +571,12 @@ This Python SDK calls Xquik's REST API at USD 0.00015 per unique, delivered, fil
 
 ### Does snscrape still work for Twitter?
 
-No. Public Twitter scraping in `JustAnotherArchivist/snscrape` broke after X changed guest search endpoints, the repository has had no commits since 2023-11-15, and GitHub issue #996 remained open on 2026-12-30.
+No. Twitter scraping in `JustAnotherArchivist/snscrape` broke after X changed guest search endpoints, the repository has had no commits since 2023-11-15, and GitHub issue #996 remained open on 2026-12-30.
 Pass the same X (Twitter) search operators to `client.x.tweets.search(...)` instead.
 
 ### Do I need an X (Twitter) developer account or X API key?
 
-No. Public reads need only an Xquik API key or a prepaid Guest Wallet.
+No. Reads need only an Xquik API key or a prepaid Guest Wallet.
 Posting and other writes need a connected X account.
 Manage connected accounts in the [Xquik dashboard](https://dashboard.xquik.com/en/x-accounts).
 
@@ -608,7 +608,7 @@ Hosted Apify Actors require a paid Apify plan.
 | Pro | USD 99 a month | 770,000 credits | USD 0.000129 per result (USD 0.129 per 1,000, saves 14% versus PAYG), unused credits carry over |
 | Business | USD 199 a month | 1,670,000 credits (1.67M) | USD 0.00012 per result (USD 0.120 per 1,000, saves 20% versus PAYG), unused credits carry over |
 
-Standard public reads cost 1 credit per returned tweet, profile, or follower (USD 0.00015 PAYG), and trend reads (`/x/trends`, `/trends`) cost 1 credit per request.
+Standard reads cost 1 credit per returned tweet, profile, or follower (USD 0.00015 PAYG), and trend reads (`/x/trends`, `/trends`) cost 1 credit per request.
 On 2026-12-07, the official X API listed USD 0.005 per post read and USD 0.01 per user read.
 Articles cost 5 credits (USD 0.00075) and AI-analyzed posts cost 2 credits (USD 0.0003). Text tweets and replies cost 30 credits plus 2 credits per started media MB. DMs, media uploads, and standard writes cost 10 credits per completed write. Writes can require up to 2 fresh X sign-ins at 10 credits each. A failed sign-in is refunded, and failed writes cost 0 write credits. Completed sign-ins stay charged in `signInCredits` even if X refuses the write or the write fails.
 Active account and post monitors cost 40 credits per active monitor-hour, or USD 0.006 on PAYG, and active keyword monitors cost 60 credits per active monitor-hour, or USD 0.009 on PAYG, with webhooks included and unlimited monitor slots.
