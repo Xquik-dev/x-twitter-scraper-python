@@ -9,6 +9,7 @@ from typing_extensions import Literal, TypeAlias
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .user_insights import InsightsProfile
 
 __all__ = [
     "UserRetrieveFollowerAuditResponse",
@@ -75,7 +76,7 @@ class AuditAccountSample(BaseModel):
     """Posts read, reposts and the pinned post included."""
 
 
-class AuditAccount(BaseModel):
+class AuditAccount(InsightsProfile):
     """Engagement insights of 1 profile.
 
     Engagements are likes, replies, reposts and quotes. A rate is null when nothing divides it, such as a profile without posts of its own.
