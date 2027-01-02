@@ -148,7 +148,6 @@
       "DELETE /api/v1/x/users/{id}/mute response required result",
       "DELETE /api/v1/x/users/{id}/mute response required target",
       "DELETE /api/v1/x/users/{id}/mute response required targetId",
-      "GET /api/v1/account response required monitorBilling.creditsPerMonitorHour",
       "GET /api/v1/guest-wallets/status response required latest_purchase",
       "GET /api/v1/guest-wallets/status response required latest_purchase.checkout_url",
       "GET /api/v1/guest-wallets/status response required poll_after_seconds",
@@ -357,6 +356,21 @@
       "POST /api/v1/x/users/{id}/remove-follower response required result",
       "POST /api/v1/x/users/{id}/remove-follower response required target",
       "POST /api/v1/x/users/{id}/remove-follower response required targetId"
+    ]
+  },
+  {
+    "reason": "Live GET /api/v1/account serves monitorBilling.creditsPerMonitorHour, which the pinned .spec-sha predates. Temporary until .spec-sha advances; scripts/check_api_fields.py will require removing this entry once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/account response extra monitorBilling.creditsPerMonitorHour"
+    ]
+  },
+  {
+    "reason": "Live GET /api/v1/x/tweets/{id} omits TweetAuthor followers and verified when unavailable, which the pinned .spec-sha predates. Temporary until .spec-sha advances; scripts/check_api_fields.py will require removing these entries once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/x/tweets/{id} response required author.followers",
+      "GET /api/v1/x/tweets/{id} response required author.verified",
+      "GET /api/v1/x/tweets/{id} response required tweet.author.followers",
+      "GET /api/v1/x/tweets/{id} response required tweet.author.verified"
     ]
   }
 ]
