@@ -37,6 +37,12 @@
     ]
   },
   {
+    "reason": "Live GET /api/v1/x/articles/{tweetId} serves article.failedFields, which the pinned .spec-sha predates. Temporary until .spec-sha advances; scripts/check_api_fields.py will require removing this entry once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/x/articles/{tweetId} response extra article.failedFields"
+    ]
+  },
+  {
     "reason": "A response field the current spec no longer lists. The SDK keeps it, so code that reads it keeps working. It reads as None when the API leaves it out.",
     "differences": [
       "GET /api/v1/styles/{id}/performance response extra tweets[].createdAt"
