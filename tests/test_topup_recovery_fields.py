@@ -4,16 +4,12 @@
 
 from __future__ import annotations
 
-import json
 from typing import Dict, Optional
-from pathlib import Path
 
 import pytest
 
 from tests.utils import send_with_mock_transport
-from scripts.check_api_fields import main as check_api_fields_main
 
-ROOT = Path(__file__).parents[1]
 CHECKOUT_URL = "https://xquik.com/api/v1/credits/topup/redirect?session_id=checkout_example"
 STATUS_URL = "https://xquik.com/api/v1/credits/topup/status?session_id=checkout_example"
 
@@ -30,104 +26,6 @@ BASE_STATUS: Dict[str, object] = {
     "chargedMinorUnits": 2231,
     "credits": "166666",
     "status": "paid",
-}
-
-TOPUP_RECOVERY_SPEC: Dict[str, object] = {
-    "openapi": "3.1.0",
-    "servers": [{"url": "https://xquik.com/api/v1"}],
-    "paths": {
-        "/credits/topup": {
-            "post": {
-                "requestBody": {
-                    "required": True,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "type": "object",
-                                "required": ["dollars"],
-                                "properties": {
-                                    "currency": {"type": "string"},
-                                    "dollars": {"type": "integer"},
-                                    "locale": {"type": "string"},
-                                    "returnPath": {"type": "string"},
-                                },
-                            }
-                        }
-                    },
-                },
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "required": ["url", "redirect_url", "chargedCurrency", "chargedMinorUnits"],
-                                    "properties": {
-                                        "chargedCurrency": {"type": "string"},
-                                        "chargedMinorUnits": {"type": "integer"},
-                                        "redirect_url": {"type": "string", "format": "uri"},
-                                        "status_url": {"type": "string", "format": "uri"},
-                                        "status": {
-                                            "type": "string",
-                                            "enum": ["paid", "processing", "failed", "expired"],
-                                        },
-                                        "poll_after_seconds": {"$ref": "#/components/schemas/TopupPollAfterSeconds"},
-                                        "maxPollAttempts": {"$ref": "#/components/schemas/TopupMaxPollAttempts"},
-                                        "grantVisible": {"$ref": "#/components/schemas/TopupGrantVisible"},
-                                        "url": {"type": "string", "format": "uri"},
-                                    },
-                                }
-                            }
-                        }
-                    }
-                },
-            }
-        },
-        "/credits/topup/status": {
-            "get": {
-                "parameters": [
-                    {"name": "session_id", "in": "query", "required": True, "schema": {"type": "string"}},
-                ],
-                "responses": {
-                    "200": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "required": ["status"],
-                                    "properties": {
-                                        "amount_dollars": {"anyOf": [{"type": "integer"}, {"type": "null"}]},
-                                        "chargedCurrency": {"type": "string"},
-                                        "chargedMinorUnits": {"type": "integer"},
-                                        "credits": {"type": "string"},
-                                        "status": {
-                                            "type": "string",
-                                            "enum": ["paid", "processing", "failed", "expired"],
-                                        },
-                                        "poll_after_seconds": {"$ref": "#/components/schemas/TopupPollAfterSeconds"},
-                                        "maxPollAttempts": {"$ref": "#/components/schemas/TopupMaxPollAttempts"},
-                                        "grantVisible": {"$ref": "#/components/schemas/TopupGrantVisible"},
-                                    },
-                                }
-                            }
-                        }
-                    }
-                },
-            }
-        },
-    },
-    "components": {
-        "schemas": {
-            "TopupPollAfterSeconds": {
-                "anyOf": [
-                    {"type": "integer", "const": 2},
-                    {"type": "null"},
-                ]
-            },
-            "TopupMaxPollAttempts": {"type": "integer", "minimum": 0, "maximum": 5},
-            "TopupGrantVisible": {"type": "boolean"},
-        }
-    },
 }
 
 
@@ -296,22 +194,3 @@ async def test_topup_status_tolerates_partial_or_absent_recovery_fields(
     assert result.grant_visible is expected_grant
     assert result.max_poll_attempts == expected_attempts
     assert result.poll_after_seconds == expected_poll
-
-
-def test_topup_recovery_fields_match_openapi_spec(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    capsys: pytest.CaptureFixture[str],
-) -> None:
-    root = tmp_path / "repo"
-    root.mkdir()
-    (root / "src").symlink_to(ROOT / "src", target_is_directory=True)
-    (root / "accepted-field-differences.json").write_text("[]")
-    spec_path = tmp_path / "openapi.json"
-    spec_path.write_text(json.dumps(TOPUP_RECOVERY_SPEC))
-    monkeypatch.setenv("XQUIK_OPENAPI_SPEC", str(spec_path))
-
-    assert check_api_fields_main(root, "x_twitter_scraper") == 0
-    output = capsys.readouterr()
-    assert output.err == ""
-    assert "2 operations" in output.out

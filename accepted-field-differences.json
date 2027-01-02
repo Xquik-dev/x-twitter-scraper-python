@@ -43,6 +43,19 @@
     ]
   },
   {
+    "reason": "Live POST /api/v1/credits/topup and GET /api/v1/credits/topup/status serve optional top-up recovery and status fields, which the pinned .spec-sha predates. Temporary until .spec-sha advances; scripts/check_api_fields.py will require removing these entries once .spec-sha updates.",
+    "differences": [
+      "GET /api/v1/credits/topup/status response extra grantVisible",
+      "GET /api/v1/credits/topup/status response extra maxPollAttempts",
+      "GET /api/v1/credits/topup/status response extra poll_after_seconds",
+      "POST /api/v1/credits/topup response extra grantVisible",
+      "POST /api/v1/credits/topup response extra maxPollAttempts",
+      "POST /api/v1/credits/topup response extra poll_after_seconds",
+      "POST /api/v1/credits/topup response extra status",
+      "POST /api/v1/credits/topup response extra status_url"
+    ]
+  },
+  {
     "reason": "The spec renamed baseline_dataset_id to baselineDatasetId and always sends null. The SDK keeps baseline_dataset_id, so code that reads it keeps working, and a second always-null attribute would add nothing.",
     "differences": [
       "POST /api/v1/x/analysis/brand response extra results[].monitor.baseline_dataset_id",
