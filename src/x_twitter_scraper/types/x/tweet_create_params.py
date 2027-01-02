@@ -26,6 +26,9 @@ class TweetCreateParams(TypedDict, total=False):
     until `terminal` is true, and don't send the write again.
     """
 
+    attachment_url: str
+    """HTTP or HTTPS X post URL to quote in this post. Send `quote_tweet_id` or `attachment_url`, not both."""
+
     community_id: str
     """The Community to post into, from 1 to 19 digits.
 
@@ -49,6 +52,9 @@ class TweetCreateParams(TypedDict, total=False):
     IDs last 24 hours. Send up to 4 image IDs or exactly 1 video ID. Send `media` or
     `media_ids`, not both. Media adds 2 credits per started MB across all files.
     """
+
+    quote_tweet_id: str
+    """Post ID to quote in this post, from 1 to 19 digits. Send `quote_tweet_id` or `attachment_url`, not both."""
 
     reply_to_tweet_id: str
     """The post to reply to. Any X post ID works, from 1 to 19 digits."""
