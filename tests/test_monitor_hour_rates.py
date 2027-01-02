@@ -27,7 +27,7 @@ async def test_the_account_names_the_hourly_credits_of_each_monitor_kind(
         "unlimitedSlots": True,
     }
     if rates is not None:
-        billing["creditsPerMonitorHour"] = dict(zip(("account", "keyword", "post"), rates))
+        billing["creditsPerMonitorHour"] = dict(zip(("account", "keyword", "post"), rates, strict=True))
     _, account = await send_with_mock_transport(
         lambda client: client.account.retrieve(),
         lambda client: client.account.retrieve(),
