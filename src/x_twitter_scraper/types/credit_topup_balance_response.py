@@ -2,6 +2,9 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
+from typing import Optional
+from typing_extensions import Literal
+
 from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
@@ -28,3 +31,18 @@ class CreditTopupBalanceResponse(BaseModel):
 
     The response never exposes the hosted checkout URL.
     """
+
+    grant_visible: Optional[bool] = FieldInfo(alias="grantVisible", default=None)
+    """True only when the paid credit grant for the authenticated account is visible."""
+
+    max_poll_attempts: Optional[int] = FieldInfo(alias="maxPollAttempts", default=None)
+    """Maximum number of status_url poll attempts while processing, or 0 when terminal."""
+
+    poll_after_seconds: Optional[Literal[2]] = None
+    """Seconds to wait before polling status_url again while processing, or null when terminal."""
+
+    status: Optional[Literal["paid", "processing", "failed", "expired"]] = None
+    """Current checkout session status."""
+
+    status_url: Optional[str] = None
+    """Authenticated URL to poll for checkout session status."""

@@ -3199,6 +3199,15 @@ class QuotedTweetQuotedTweetQuotedTweet(BaseModel):
 
     interstitial: Optional[Interstitial] = None
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
@@ -3993,6 +4002,15 @@ class QuotedTweetQuotedTweetRetweetedTweet(BaseModel):
 
     interstitial: Optional[Interstitial] = None
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
@@ -4279,6 +4297,15 @@ class QuotedTweetQuotedTweet(BaseModel):
     in_reply_to_username: Optional[str] = FieldInfo(alias="inReplyToUsername", default=None)
 
     interstitial: Optional[Interstitial] = None
+
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
 
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
@@ -5547,6 +5574,15 @@ class QuotedTweetRetweetedTweetQuotedTweet(BaseModel):
 
     interstitial: Optional[Interstitial] = None
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
@@ -6341,6 +6377,15 @@ class QuotedTweetRetweetedTweetRetweetedTweet(BaseModel):
 
     interstitial: Optional[Interstitial] = None
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
@@ -6627,6 +6672,15 @@ class QuotedTweetRetweetedTweet(BaseModel):
     in_reply_to_username: Optional[str] = FieldInfo(alias="inReplyToUsername", default=None)
 
     interstitial: Optional[Interstitial] = None
+
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
 
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
@@ -6918,6 +6972,15 @@ class QuotedTweet(BaseModel):
     in_reply_to_username: Optional[str] = FieldInfo(alias="inReplyToUsername", default=None)
 
     interstitial: Optional[Interstitial] = None
+
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
 
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
@@ -8651,6 +8714,15 @@ class RetweetedTweetQuotedTweetQuotedTweet(BaseModel):
 
     interstitial: Optional[Interstitial] = None
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
@@ -9445,6 +9517,15 @@ class RetweetedTweetQuotedTweetRetweetedTweet(BaseModel):
 
     interstitial: Optional[Interstitial] = None
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
@@ -9731,6 +9812,15 @@ class RetweetedTweetQuotedTweet(BaseModel):
     in_reply_to_username: Optional[str] = FieldInfo(alias="inReplyToUsername", default=None)
 
     interstitial: Optional[Interstitial] = None
+
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
 
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
@@ -11001,6 +11091,15 @@ class RetweetedTweetRetweetedTweetQuotedTweet(BaseModel):
 
     interstitial: Optional[Interstitial] = None
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
@@ -11795,6 +11894,15 @@ class RetweetedTweetRetweetedTweetRetweetedTweet(BaseModel):
 
     interstitial: Optional[Interstitial] = None
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
@@ -12083,6 +12191,15 @@ class RetweetedTweetRetweetedTweet(BaseModel):
     in_reply_to_username: Optional[str] = FieldInfo(alias="inReplyToUsername", default=None)
 
     interstitial: Optional[Interstitial] = None
+
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
 
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
@@ -12376,6 +12493,15 @@ class RetweetedTweet(BaseModel):
     in_reply_to_username: Optional[str] = FieldInfo(alias="inReplyToUsername", default=None)
 
     interstitial: Optional[Interstitial] = None
+
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
 
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
@@ -12708,6 +12834,15 @@ class EmbeddedTweet(BaseModel):
     """
     The notice x.com covers the post with until the reader views it, such as X's
     public interest notice on a post that broke its rules but stays up.
+    """
+
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
     """
 
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)

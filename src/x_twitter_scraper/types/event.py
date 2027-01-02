@@ -1170,6 +1170,15 @@ class DataMonitorPost(EventDataDictAccess):
     public interest notice on a post that broke its rules but stays up.
     """
 
+    is_copy: Optional[bool] = FieldInfo(alias="isCopy", default=None)
+    """
+    True when this post row comes from a stored copy instead of a live read from X,
+    and omitted on live rows. The row shows the post as it was when copied. Text,
+    engagement counts, and whether the post still exists on X may have changed since
+    then. Unavailable counts appear in `unknownCounts`. Nested quoted or reposted
+    posts carry their own `isCopy`, and each row costs the same as a live row.
+    """
+
     is_limited_reply: Optional[bool] = FieldInfo(alias="isLimitedReply", default=None)
 
     is_note_tweet: Optional[bool] = FieldInfo(alias="isNoteTweet", default=None)
