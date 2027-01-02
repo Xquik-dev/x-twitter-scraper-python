@@ -23,11 +23,13 @@ from x_twitter_scraper.types import (
     MonitorCreateResponse,
     WebhookCreateResponse,
     AccountUpdateLocaleResponse,
+    draft_create_params,
 )
 from x_twitter_scraper._compat import PYDANTIC_V1
 from x_twitter_scraper._models import BaseModel
 from x_twitter_scraper.types.x import (
     MediaUploadResponse,
+    TweetCreateResponse,
     SpaceRetrieveResponse,
     TweetGetRepliesResponse,
     ProfileUpdateAvatarResponse,
@@ -298,6 +300,67 @@ async def test_listed_drafts_say_when_they_last_changed(asynchronous: bool) -> N
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])
+async def test_draft_composer_round_trip(asynchronous: bool) -> None:
+    data_url = "data:image/png;base64,AA=="
+    composer: draft_create_params.Composer = {
+        "mode": "Quote",
+        "target": "42",
+        "media_urls": [AVATAR],
+        "account_id": "7",
+        "audience": "developers",
+        "image": {"alt": "avatar", "data_url": data_url, "name": "avatar.png"},
+        "length": "short",
+        "opening": "Ship it",
+        "style_username": "example",
+        "tone": "direct",
+    }
+    wire = {
+        "mode": "Quote",
+        "target": "42",
+        "mediaUrls": [AVATAR],
+        "accountId": "7",
+        "audience": "developers",
+        "image": {"alt": "avatar", "dataUrl": data_url, "name": "avatar.png"},
+        "length": "short",
+        "opening": "Ship it",
+        "styleUsername": "example",
+        "tone": "direct",
+    }
+    draft = {**minimal(DraftDetail), "composer": wire, "hasComposer": True}
+    request, created = await send_with_mock_transport(
+        lambda client: client.drafts.create(text="Ship it", composer=composer),
+        lambda client: client.drafts.create(text="Ship it", composer=composer),
+        draft,
+        asynchronous,
+        method="POST",
+    )
+    assert json.loads(request.content) == {"text": "Ship it", "composer": wire}
+    _, retrieved = await send_with_mock_transport(
+        lambda client: client.drafts.retrieve("42"),
+        lambda client: client.drafts.retrieve("42"),
+        draft,
+        asynchronous,
+    )
+    _, page = await send_with_mock_transport(
+        lambda client: client.drafts.list(),
+        lambda client: client.drafts.list(),
+        {"drafts": [draft, {**minimal(DraftDetail), "hasComposer": False}], "hasMore": False},
+        asynchronous,
+    )
+    for result in (created, retrieved, page.drafts[0]):
+        assert result.has_composer is True
+        assert result.composer is not None
+        assert result.composer.to_dict() == wire
+        assert result.composer.account_id == "7"
+        assert result.composer.media_urls == [AVATAR]
+        assert result.composer.style_username == "example"
+        assert result.composer.image is not None
+        assert result.composer.image.data_url == data_url
+    assert page.drafts[1].has_composer is False
+    assert page.drafts[1].composer is None
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
 async def test_writes_report_the_fields_they_ignored(asynchronous: bool) -> None:
     _, account = await send_with_mock_transport(
         lambda client: client.account.update_locale(locale="tr"),
@@ -308,7 +371,7 @@ async def test_writes_report_the_fields_they_ignored(asynchronous: bool) -> None
     )
     assert account.ignored_fields == ["plan"]
 
-    _, draft = await send_with_mock_transport(
+    request, draft = await send_with_mock_transport(
         lambda client: client.drafts.create(text="Ship it"),
         lambda client: client.drafts.create(text="Ship it"),
         {**minimal(DraftCreateResponse), "ignoredFields": ["plan"]},
@@ -317,6 +380,9 @@ async def test_writes_report_the_fields_they_ignored(asynchronous: bool) -> None
     )
     assert isinstance(draft, DraftCreateResponse)
     assert draft.ignored_fields == ["plan"]
+    assert json.loads(request.content) == {"text": "Ship it"}
+    assert draft.composer is None
+    assert draft.has_composer is None
 
     _, webhook = await send_with_mock_transport(
         lambda client: client.webhooks.create(event_types=["follower.added"], url="https://example.com/hook"),
@@ -333,6 +399,34 @@ def multipart_parts(request: httpx.Request) -> List[Tuple[bytes, bytes]]:
     boundary = request.headers["Content-Type"].split("boundary=", 1)[1].encode()
     parts = request.content.split(b"--" + boundary)[1:-1]
     return [cast(Tuple[bytes, bytes], tuple(part.strip(b"\r\n").split(b"\r\n\r\n", 1))) for part in parts]
+
+
+@pytest.mark.parametrize("asynchronous", [False, True])
+async def test_alt_text_on_uploads_and_tweets(asynchronous: bool) -> None:
+    upload, _ = await send_with_mock_transport(
+        lambda client: client.x.media.upload(account="7", idempotency_key="a", file=FILE, alt_text="avatar"),
+        lambda client: client.x.media.upload(account="7", idempotency_key="a", file=FILE, alt_text="avatar"),
+        minimal(MediaUploadResponse),
+        asynchronous,
+        method="POST",
+    )
+    assert (b'Content-Disposition: form-data; name="alt_text"', b"avatar") in multipart_parts(upload)
+    url, _ = await send_with_mock_transport(
+        lambda client: client.x.media.upload(account="7", idempotency_key="b", url=AVATAR, alt_text="avatar"),
+        lambda client: client.x.media.upload(account="7", idempotency_key="b", url=AVATAR, alt_text="avatar"),
+        minimal(MediaUploadResponse),
+        asynchronous,
+        method="POST",
+    )
+    assert json.loads(url.content) == {"account": "7", "url": AVATAR, "alt_text": "avatar"}
+    tweet, _ = await send_with_mock_transport(
+        lambda client: client.x.tweets.create(account="7", idempotency_key="c", media=[AVATAR], alt_text="avatar"),
+        lambda client: client.x.tweets.create(account="7", idempotency_key="c", media=[AVATAR], alt_text="avatar"),
+        minimal(TweetCreateResponse),
+        asynchronous,
+        method="POST",
+    )
+    assert json.loads(tweet.content) == {"account": "7", "media": [AVATAR], "alt_text": "avatar"}
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])

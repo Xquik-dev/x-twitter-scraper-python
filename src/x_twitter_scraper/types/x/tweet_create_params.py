@@ -26,6 +26,8 @@ class TweetCreateParams(TypedDict, total=False):
     until `terminal` is true, and don't send the write again.
     """
 
+    alt_text: str
+
     community_id: str
     """The Community to post into, from 1 to 19 digits.
 

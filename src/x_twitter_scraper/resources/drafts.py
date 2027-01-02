@@ -52,6 +52,7 @@ class DraftsResource(SyncAPIResource):
         self,
         *,
         text: str,
+        composer: draft_create_params.Composer | Omit = omit,
         goal: Literal["engagement", "followers", "authority", "conversation"] | Omit = omit,
         topic: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -79,6 +80,7 @@ class DraftsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "text": text,
+                    "composer": composer,
                     "goal": goal,
                     "topic": topic,
                 },
@@ -226,6 +228,7 @@ class AsyncDraftsResource(AsyncAPIResource):
         self,
         *,
         text: str,
+        composer: draft_create_params.Composer | Omit = omit,
         goal: Literal["engagement", "followers", "authority", "conversation"] | Omit = omit,
         topic: str | Omit = omit,
         extra_headers: Headers | None = None,
@@ -253,6 +256,7 @@ class AsyncDraftsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "text": text,
+                    "composer": composer,
                     "goal": goal,
                     "topic": topic,
                 },
