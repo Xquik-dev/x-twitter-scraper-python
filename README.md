@@ -611,13 +611,14 @@ Hosted Apify Actors require a paid Apify plan.
 Standard public reads cost 1 credit per returned tweet, profile, or follower (USD 0.00015 PAYG), and trend reads (`/x/trends`, `/trends`) cost 1 credit per request.
 On 2026-12-07, the official X API listed USD 0.005 per post read and USD 0.01 per user read.
 Articles cost 5 credits (USD 0.00075) and AI-analyzed posts cost 2 credits (USD 0.0003). Text tweets and replies cost 30 credits plus 2 credits per started media MB. DMs, media uploads, and standard writes cost 10 credits per completed write. Writes can require up to 2 fresh X sign-ins at 10 credits each. A failed sign-in is refunded, and failed writes cost 0 write credits. Completed sign-ins stay charged in `signInCredits` even if X refuses the write or the write fails.
-Active monitors cost 30 credits per active monitor-hour (USD 0.0045 PAYG) with webhooks included and unlimited monitor slots.
+Active account and post monitors cost 40 credits per active monitor-hour, or USD 0.006 on PAYG, and active keyword monitors cost 60 credits per active monitor-hour, or USD 0.009 on PAYG, with webhooks included and unlimited monitor slots.
 Active account monitors check every 1 to 3 seconds for accounts that posted within 2 hours and about every 10 seconds for quieter accounts. Post monitors check every 2 to 4 seconds, and keyword searches can take an hour or more between checks.
 See [X (Twitter) API pricing](https://docs.xquik.com/guides/billing) or [billing](https://dashboard.xquik.com/en/billing).
 
 ### What are the X (Twitter) API rate limits?
 
-Standard buckets allow 500 reads per second, 6,000 resource changes per 60 seconds, and 120 connected X (Twitter) write actions per 60 seconds.
+Standard X (Twitter) API read rate limits allow 500 GET, HEAD, and OPTIONS requests per second per account across all API keys.
+Requests over the limit return HTTP `429` with a `Retry-After` header.
 Read the [X (Twitter) API rate limit guide](https://docs.xquik.com/guides/rate-limits) for 429 recovery.
 
 ## Create a support ticket
@@ -664,7 +665,7 @@ curl -fsS -X POST https://xquik.com/api/v1/support/tickets \
 - [X (Twitter) scraper API and MCP server](https://github.com/Xquik-dev/x-twitter-scraper)
 - SDKs for [TypeScript](https://github.com/Xquik-dev/x-twitter-scraper-typescript), [Go](https://github.com/Xquik-dev/x-twitter-scraper-go), [Ruby](https://github.com/Xquik-dev/x-twitter-scraper-ruby), [Java](https://github.com/Xquik-dev/x-twitter-scraper-java), [Kotlin](https://github.com/Xquik-dev/x-twitter-scraper-kotlin), [C#](https://github.com/Xquik-dev/x-twitter-scraper-csharp), and [PHP](https://github.com/Xquik-dev/x-twitter-scraper-php)
 - [Twitter CLI](https://github.com/Xquik-dev/x-twitter-scraper-cli), [Twitter advanced search operators](https://github.com/Xquik-dev/x-twitter-advanced-search), [OpenClaw plugin](https://github.com/Xquik-dev/tweetclaw), and [Hermes Agent plugin](https://github.com/Xquik-dev/hermes-tweet)
-- Integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase), [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik), [MCP](https://github.com/Xquik-dev/xquik-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast)
+- Integrations for [n8n](https://github.com/Xquik-dev/n8n-nodes-xquik), [Prefect](https://github.com/Xquik-dev/prefect-xquik), [Haystack](https://github.com/Xquik-dev/xquik-haystack), [Paperclip](https://github.com/Xquik-dev/paperclip-plugin-xquik), [Terraform](https://github.com/Xquik-dev/terraform-provider-x-twitter-scraper), [Convex](https://github.com/Xquik-dev/xquik-convex), [Supabase](https://github.com/Xquik-dev/xquik-supabase), [Strapi](https://github.com/Xquik-dev/strapi-plugin-xquik), [MCP](https://github.com/Xquik-dev/x-twitter-mcp), [VS Code](https://github.com/Xquik-dev/xquik-vscode), and [Raycast](https://github.com/Xquik-dev/xquik-raycast)
 - [Xquik home](https://xquik.com), [API docs](https://docs.xquik.com/api-reference/overview), [docs source](https://github.com/Xquik-dev/xquik-docs), [docs](https://docs.xquik.com), [xquik.com/llms.txt](https://xquik.com/llms.txt), and [docs.xquik.com/llms.txt](https://docs.xquik.com/llms.txt)
 
 ## Help & contributing
