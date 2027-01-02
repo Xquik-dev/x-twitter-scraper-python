@@ -489,7 +489,9 @@ class CommunitiesResource(SyncAPIResource):
         """Returns community activity for X's latest period.
 
         Includes likes, new members, posts, replies & unique posters. Each metric has a
-        count and a changePercent. Each request costs 1 credit.
+        count and a changePercent. Any of the 5 counts can be `None` when unavailable. A
+        real zero stays 0. Complete reports cost 1 credit. Partial reports cost 0 credits
+        when any metric count is unavailable.
 
         Args:
           fields: Fields to keep in each row, comma-separated. Use dots for nested fields, such as
@@ -1628,7 +1630,9 @@ class AsyncCommunitiesResource(AsyncAPIResource):
         """Returns community activity for X's latest period.
 
         Includes likes, new members, posts, replies & unique posters. Each metric has a
-        count and a changePercent. Each request costs 1 credit.
+        count and a changePercent. Any of the 5 counts can be `None` when unavailable. A
+        real zero stays 0. Complete reports cost 1 credit. Partial reports cost 0 credits
+        when any metric count is unavailable.
 
         Args:
           fields: Fields to keep in each row, comma-separated. Use dots for nested fields, such as
