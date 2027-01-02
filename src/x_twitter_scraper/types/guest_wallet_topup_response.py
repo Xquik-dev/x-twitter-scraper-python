@@ -6,6 +6,8 @@ from typing import Optional
 from datetime import datetime
 from typing_extensions import Literal
 
+from pydantic import Field as FieldInfo
+
 from .._models import BaseModel
 from .guest_wallet_amount import GuestWalletAmount
 
@@ -19,14 +21,14 @@ class Authorization(BaseModel):
 
 
 class GuestWalletTopupResponse(BaseModel):
-    """Pending hosted checkout and guest wallet purchase details."""
+    """Guest wallet checkout details for a pending or paid purchase."""
 
     account_required: Literal[False]
 
     amount: GuestWalletAmount
     """Confirmed USD amount for a guest wallet purchase."""
 
-    checkout_url: str
+    checkout_url: Optional[str] = FieldInfo(...)
     """Hosted checkout URL for user interaction."""
 
     credits: str
@@ -36,14 +38,14 @@ class GuestWalletTopupResponse(BaseModel):
     """Time when the pending checkout expires."""
 
     instructions: str
-    """Hosted checkout and status polling instructions."""
+    """Next-step instructions for completing checkout or checking wallet status."""
 
     poll_after_seconds: Literal[2]
     """Wait at least this long before polling status_url."""
 
     purchase_id: str
 
-    requires_user_interaction: Literal[True]
+    requires_user_interaction: bool
 
     status: Literal["creating", "pending", "paid", "expired", "failed", "refunded", "disputed"]
 
