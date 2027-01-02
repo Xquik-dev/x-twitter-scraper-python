@@ -61,9 +61,9 @@ class PostsResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PostMonitor:
         """
-        Creates a monitor for 1 X post. It tracks replies, quotes, edits, deletion & 6
-        metrics, for 30 credits an hour with events & webhook deliveries included. That
-        hourly price is a monitor's only charge. Creation needs the credits of the first
+        Creates a monitor for 1 X post. Tracks replies, quotes, edits, deletion & 6
+        metrics. Costs 40 credits an hour, including events & webhooks. That hourly
+        price is a monitor's only charge. Creation needs the 40 credits of the first
         hour & reads the post once.
 
         Args:
@@ -356,9 +356,9 @@ class AsyncPostsResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PostMonitor:
         """
-        Creates a monitor for 1 X post. It tracks replies, quotes, edits, deletion & 6
-        metrics, for 30 credits an hour with events & webhook deliveries included. That
-        hourly price is a monitor's only charge. Creation needs the credits of the first
+        Creates a monitor for 1 X post. Tracks replies, quotes, edits, deletion & 6
+        metrics. Costs 40 credits an hour, including events & webhooks. That hourly
+        price is a monitor's only charge. Creation needs the 40 credits of the first
         hour & reads the post once.
 
         Args:
